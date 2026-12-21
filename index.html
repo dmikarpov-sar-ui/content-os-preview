@@ -1614,14 +1614,14 @@
       </div>
 
       <div class="phone-wrap">
-        <div class="phone-frame" role="button" tabindex="0" aria-label="Смотреть видео STEP AUTO со звуком" onclick="openVideoModal('hero', 0)" onkeydown="if(event.key==='Enter') openVideoModal('hero', 0)">
+        <div class="phone-frame" role="button" tabindex="0" aria-label="Смотреть шоурил графики и анимации со звуком" onclick="openVideoModal('hero', 0)" onkeydown="if(event.key==='Enter') openVideoModal('hero', 0)">
           <div class="phone-screen">
-            <img class="phone-poster" src="media/posters/v_step_auto_v4.jpg" alt="Живой пример Reels STEP AUTO с 3D-разбором">
+            <video class="phone-poster" src="media/v_hero_showreel_2027.mp4?v=2" poster="media/posters/v_hero_showreel_2027.jpg?v=2" autoplay muted loop playsinline preload="metadata"></video>
             <div class="phone-shade"></div>
 
             <div class="phone-layer phone-top">
-              <span class="phone-pill">STEP AUTO</span>
-              <span class="phone-pill lime">0:37 · 9:16</span>
+              <span class="phone-pill">ШОУРИЛ РАБОТ</span>
+              <span class="phone-pill lime">0:25 · 9:16</span>
             </div>
 
             <div class="phone-layer phone-center">
@@ -1631,7 +1631,7 @@
             </div>
 
             <div class="phone-layer phone-bottom">
-              <div class="phone-title">3D-разбор трёх моделей авто</div>
+              <div class="phone-title">Графика, 3D и анимация</div>
               <div class="phone-sub">Нажмите: включить со звуком</div>
             </div>
           </div>
@@ -1932,7 +1932,7 @@
     <div class="grid-3">
       <button type="button" class="doc-card" onclick="openGalleryModal('research', 0)">
         <div class="doc-thumb">
-          <img src="media/cases/market_prices.jpg" alt="Таблица разбора цен и условий конкурентов">
+          <img src="media/cases/market_prices.jpg?v=2" alt="Таблица разбора цен и условий конкурентов">
           <span class="doc-badge">Открыть галерею</span>
         </div>
         <div class="doc-body">
@@ -1984,14 +1984,14 @@
       </button>
 
       <button type="button" class="video-card" onclick="openVideoModal('before_after', 0)">
-        <img src="media/posters/v_step_auto_ba.jpg" alt="Шторка Было - Стало STEP AUTO">
+        <img src="media/posters/v_step_auto_ba.jpg?v=2" alt="Сравнение Было - Стало STEP AUTO">
         <div class="video-shade"></div>
-        <div class="video-layer"><span class="video-tag">0:26</span></div>
+        <div class="video-layer"><span class="video-tag">0:28</span></div>
         <div class="video-layer video-play" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 21 12 7 20 7 4"/></svg>
         </div>
         <div class="video-layer">
-          <div class="video-meta-title">Шторка «Было - Стало»</div>
+          <div class="video-meta-title">Сравнение «Было - Стало»</div>
           <div class="video-meta-sub">STEP AUTO</div>
         </div>
       </button>
@@ -2423,18 +2423,18 @@
   /* ---------- Видео 9:16 и Галерея документов ---------- */
   const VIDEO_PACKS = {
     hero: [
-      { label: 'STEP AUTO · 3D-разбор (0:37)', src: 'media/v_step_auto_v4.mp4', poster: 'media/posters/v_step_auto_v4.jpg', desc: 'Плотный темп, 3D-карточки сравнения автомобилей, титры и чистый студийный звук.' }
+      { label: 'Шоурил графики и анимации (0:25)', src: 'media/v_hero_showreel_2027.mp4?v=2', poster: 'media/posters/v_hero_showreel_2027.jpg?v=2', desc: 'Нарезка проектов STEP AUTO, CHLN TALL и студии дизайна Лейсан: 3D-разборы, инфографика и анимация.' }
     ],
     motion: [
       { label: 'XT TUNING (1:05)', src: 'media/v_xt_choice.mp4', poster: 'media/posters/v_xt_choice.jpg', desc: 'Живая съёмка в техцентре и салоне авто: чистый звук и динамичный монтаж.' },
       { label: 'CHLN (0:55)', src: 'media/v_chln_nba.mp4', poster: 'media/posters/v_chln_nba.jpg', desc: 'Разговорный ролик в студии с наглядными вставками и титрами.' }
     ],
     before_after: [
-      { label: 'STEP AUTO · Было - Стало (0:26)', src: 'media/v_step_auto_ba.mp4', poster: 'media/posters/v_step_auto_ba.jpg', desc: 'Один и тот же исходник: сырая запись против нашей упаковки с 3D-графикой и чистым звуком.' }
+      { label: 'STEP AUTO · Было - Стало (0:28)', src: 'media/v_step_auto_ba.mp4?v=2', poster: 'media/posters/v_step_auto_ba.jpg?v=2', desc: 'Одни и те же реплики спикера: сначала сырой кадр и звук с камеры, следом тот же кусок с графикой, 3D и студийным звуком.' }
     ],
     avatar: [
       { label: 'Мебель на заказ (0:49)', src: 'media/v_dorofey_ai.mp4', poster: 'media/posters/v_dorofey_ai.jpg', desc: '0 часов перед камерой: ролик собран по фото объектов и образцу голоса.' },
-      { label: 'Дизайн интерьеров (0:35)', src: 'media/v_leysan_ai.mp4', poster: 'media/posters/v_leysan_ai.jpg', desc: '0 часов перед камерой: экспертный ролик по реальным фотографиям проектов.' }
+      { label: 'Дизайн интерьеров (0:35)', src: 'media/v_leysan_ai.mp4?v=2', poster: 'media/posters/v_leysan_ai.jpg?v=2', desc: '0 часов перед камерой: экспертный ролик по реальным фотографиям проектов со студийной озвучкой.' }
     ],
     brand: [
       { label: 'STEP AUTO 3D (0:37)', src: 'media/v_step_auto_v4.mp4', poster: 'media/posters/v_step_auto_v4.jpg', desc: 'Наглядное 3D-сравнение моделей и понятная графика.' },
@@ -2445,8 +2445,8 @@
 
   const GALLERY_PACKS = {
     research: [
-      { label: '1. Цены конкурентов', src: 'media/cases/market_prices.jpg', desc: 'Сравнение 10-15 прямых конкурентов: цены, скрытые доплаты и ваши сильные стороны.' },
-      { label: '2. Отличия от рынка', src: 'media/cases/market_arguments.jpg', desc: 'Твёрдые факты из отзывов и условий компании вместо общих фраз.' }
+      { label: '1. Цены конкурентов', src: 'media/cases/market_prices.jpg?v=2', desc: 'Сравнение 10-15 прямых конкурентов: цены, скрытые доплаты и ваши сильные стороны.' },
+      { label: '2. Отличия от рынка', src: 'media/cases/market_arguments.jpg?v=2', desc: 'Твёрдые факты из отзывов и условий компании вместо общих фраз.' }
     ],
     funnel: [
       { label: '1. PDF-памятка (6 экранов)', src: 'media/cases/lead_magnet_6.jpg', desc: 'Полезный файл, который переводит зрителя из ролика к диалогу о заказе.' },
