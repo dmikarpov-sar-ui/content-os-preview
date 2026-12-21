@@ -3,27 +3,33 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CONTENT OS · Забираем на себя анализ рынка, съёмки, монтаж и заявки</title>
-<meta name="description" content="Изучаем конкурентов и покупателей, пишем сценарии, снимаем или делаем ролики по вашим фото и доводим зрителей до заявок. Москва и вся РФ.">
+<title>KARPOV PRODUCTION · Ведение соцсетей и Reels для бизнеса под ключ</title>
+<meta name="description" content="Ведение соцсетей и Reels для бизнеса под ключ в Москве и удалённо по всему миру. Строим контент на цифрах конкурентов: 1 день вашего участия в месяц даёт 33 единицы контента на 30 дней.">
+<meta property="og:title" content="KARPOV PRODUCTION · Ведение соцсетей и Reels для бизнеса под ключ">
+<meta property="og:description" content="Строим контент на цифрах конкурентов. 1 день вашего участия в месяц - 33 единицы контента на 30 дней.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Manrope:wght@500;600;700;800&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg-dark: #060a14;
-    --bg-dark-card: #0f1626;
-    --bg-light: #ffffff;
-    --bg-soft: #f5f7fb;
-    --ink: #0f172a;
-    --ink-muted: #475569;
-    --ink-light: #f8fafc;
-    --ink-light-muted: #94a3b8;
-    --border-light: #e2e8f0;
-    --border-dark: rgba(255, 255, 255, 0.12);
-    --blue: #2563eb;
-    --blue-bright: #3b82f6;
-    --blue-soft: #eff6ff;
-    --cyan: #38bdf8;
-    --green: #10b981;
-    --amber: #f59e0b;
-    --radius: 16px;
+    --bg: #101215;
+    --bg-alt: #14181E;
+    --card: #181C22;
+    --card-2: #1E242E;
+    --border: #28303B;
+    --border-strong: #384352;
+    --text: #F5F7FA;
+    --muted: #9AA4B2;
+    --lime: #C8FF2E;
+    --lime-ink: #101215;
+    --lime-dim: rgba(200, 255, 46, 0.11);
+    --lime-border: rgba(200, 255, 46, 0.42);
+    --danger: #EF4444;
+    --danger-dim: rgba(239, 68, 68, 0.11);
+    --danger-border: rgba(239, 68, 68, 0.35);
+    --radius: 18px;
+    --radius-sm: 12px;
   }
 
   * {
@@ -33,28 +39,237 @@
   }
 
   html {
-    scroll-behavior: smooth;
-    font-family: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
     font-size: 16px;
-    line-height: 1.48;
-    color: var(--ink);
-    background: var(--bg-light);
-    overflow-x: hidden;
+    line-height: 1.45;
+    color: var(--text);
+    background: var(--bg);
+    scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   body {
-    overflow-x: hidden;
+    background: var(--bg);
+    color: var(--text);
     width: 100%;
-    background: var(--bg-light);
-    color: var(--ink);
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
   }
 
+  .mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  .display {
+    font-family: 'Unbounded', 'Manrope', sans-serif;
+  }
+
   .container {
-    max-width: 1200px;
+    max-width: 1180px;
     width: 100%;
     margin: 0 auto;
     padding: 0 24px;
+  }
+
+  /* Липкая шапка */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: rgba(16, 18, 21, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 13px 0;
+  }
+
+  .header-row {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 0.03em;
+    color: var(--text);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .logo-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--lime);
+    box-shadow: 0 0 12px rgba(200, 255, 46, 0.7);
+    flex-shrink: 0;
+  }
+
+  .nav {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 24px;
+    list-style: none;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .nav a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .nav a:hover {
+    color: var(--text);
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+  }
+
+  .header-contacts {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    font-size: 12px;
+    line-height: 1.3;
+  }
+
+  .header-contacts a {
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.15s ease;
+  }
+
+  .header-contacts a:hover {
+    color: var(--lime);
+  }
+
+  /* Секции */
+  section {
+    padding: 68px 0;
+    border-bottom: 1px solid rgba(40, 48, 59, 0.7);
+    position: relative;
+  }
+
+  section.alt-bg {
+    background: var(--bg-alt);
+  }
+
+  #hero {
+    padding: 54px 0 68px;
+    background:
+      radial-gradient(620px 420px at 84% 38%, rgba(200, 255, 46, 0.09), transparent 72%),
+      linear-gradient(to right, rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+      var(--bg);
+    background-size: auto, 48px 48px, 48px 48px, auto;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--lime);
+    margin-bottom: 14px;
+  }
+
+  .eyebrow.danger {
+    color: var(--danger);
+  }
+
+  .geo-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(24, 28, 34, 0.9);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+
+  .geo-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--lime);
+    flex-shrink: 0;
+  }
+
+  h1 {
+    font-family: 'Unbounded', 'Manrope', sans-serif;
+    font-size: clamp(27px, 3.6vw, 44px);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    font-family: 'Unbounded', 'Manrope', sans-serif;
+    font-size: clamp(21px, 2.5vw, 31px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    color: var(--text);
+    margin-bottom: 22px;
+  }
+
+  h3 {
+    font-size: 17.5px;
+    font-weight: 800;
+    line-height: 1.28;
+    color: var(--text);
+  }
+
+  .sub-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: clamp(16px, 1.8vw, 19px);
+    font-weight: 700;
+    color: var(--text);
+    padding-left: 14px;
+    border-left: 3px solid var(--lime);
+    margin-bottom: 24px;
+  }
+
+  .muted {
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  /* Кнопки */
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
   }
 
   .btn {
@@ -63,252 +278,192 @@
     justify-content: center;
     gap: 8px;
     padding: 14px 22px;
-    border-radius: 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
     font-family: inherit;
-    font-size: 15px;
-    font-weight: 700;
+    font-size: 14.5px;
+    font-weight: 800;
     text-decoration: none;
     cursor: pointer;
-    border: 1px solid transparent;
-    transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
     text-align: center;
+    line-height: 1.2;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease, border-color 0.16s ease;
   }
 
-  .btn:hover {
+  .btn-lime {
+    background: var(--lime);
+    color: var(--lime-ink);
+    box-shadow: 0 8px 24px rgba(200, 255, 46, 0.18);
+  }
+
+  .btn-lime:hover {
     transform: translateY(-1px);
+    box-shadow: 0 12px 30px rgba(200, 255, 46, 0.3);
+    background: #d3ff52;
   }
 
-  .btn-primary {
-    background: var(--blue);
-    color: #ffffff;
-    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.28);
+  .btn-ghost {
+    background: rgba(24, 28, 34, 0.85);
+    color: var(--text);
+    border-color: var(--border-strong);
   }
 
-  .btn-primary:hover {
-    background: #1d4ed8;
+  .btn-ghost:hover {
+    border-color: var(--lime);
+    color: var(--lime);
+    background: rgba(200, 255, 46, 0.06);
   }
 
-  .btn-outline-light {
-    background: rgba(255, 255, 255, 0.08);
-    color: #ffffff;
-    border-color: rgba(255, 255, 255, 0.24);
+  .btn-sm {
+    padding: 9px 15px;
+    font-size: 13.5px;
+    border-radius: 10px;
   }
 
-  .btn-outline-light:hover {
-    background: rgba(255, 255, 255, 0.16);
+  .btn-full {
+    width: 100%;
   }
 
-  .btn-outline-dark {
-    background: #ffffff;
-    color: var(--ink);
-    border-color: #cbd5e1;
-  }
-
-  .btn-outline-dark:hover {
-    border-color: var(--blue);
-    color: var(--blue);
-  }
-
-  /* Шапка */
-  .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 90;
-    background: rgba(6, 10, 20, 0.94);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border-dark);
-    padding: 13px 0;
-    color: #ffffff;
-  }
-
-  .header-inner {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
+  /* Сетки */
+  .grid-hero {
+    display: grid;
+    grid-template-columns: 1.42fr 0.58fr;
+    gap: 36px;
     align-items: center;
+  }
+
+  .grid-quiz {
+    display: grid;
+    grid-template-columns: 0.88fr 1.12fr;
+    gap: 30px;
+    align-items: start;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
     gap: 16px;
   }
 
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-weight: 800;
-    font-size: 16px;
-    color: #ffffff;
-    text-decoration: none;
-    white-space: nowrap;
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
   }
 
-  .brand-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 3px;
-    background: var(--blue-bright);
-    box-shadow: 0 0 12px var(--blue-bright);
-  }
-
-  .brand-geo {
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--ink-light-muted);
-  }
-
-  .nav-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    list-style: none;
-  }
-
-  .nav-links a {
-    color: #cbd5e1;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 500;
-  }
-
-  .nav-links a:hover {
-    color: #ffffff;
-  }
-
-  .header-cta {
-    display: flex;
-    align-items: center;
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
     gap: 14px;
   }
 
-  .header-tg {
-    color: #93c5fd;
-    font-size: 13.5px;
-    font-weight: 600;
-    text-decoration: none;
-  }
-
-  /* 01. ПЕРВЫЙ ЭКРАН */
-  .hero-section {
-    background:
-      radial-gradient(circle at 80% 20%, rgba(37, 99, 235, 0.24) 0%, transparent 45%),
-      radial-gradient(circle at 12% 85%, rgba(56, 189, 248, 0.12) 0%, transparent 40%),
-      var(--bg-dark);
-    color: #ffffff;
-    padding: 50px 0 62px;
-    border-bottom: 1px solid var(--border-dark);
-  }
-
-  .hero-grid {
+  .grid-founder {
     display: grid;
-    grid-template-columns: 1.25fr 0.85fr;
-    gap: 44px;
-    align-items: center;
+    grid-template-columns: 0.86fr 1.14fr;
+    gap: 20px;
+    align-items: start;
   }
 
-  .hero-badge {
-    display: inline-flex;
-    align-items: center;
-    background: rgba(37, 99, 235, 0.16);
-    border: 1px solid rgba(96, 165, 250, 0.35);
-    color: #93c5fd;
-    padding: 6px 14px;
-    border-radius: 999px;
-    font-size: 12.5px;
-    font-weight: 700;
-    margin-bottom: 18px;
+  .grid-hero > *,
+  .grid-quiz > *,
+  .grid-2 > *,
+  .grid-3 > *,
+  .grid-4 > *,
+  .grid-founder > * {
+    min-width: 0;
   }
 
-  .hero-section h1 {
-    font-size: clamp(29px, 3.85vw, 46px);
-    font-weight: 800;
-    line-height: 1.09;
-    letter-spacing: -0.028em;
-    margin-bottom: 16px;
-    color: #ffffff;
-  }
-
-  .hero-lead {
-    font-size: clamp(16px, 1.4vw, 18.5px);
-    color: #cbd5e1;
-    line-height: 1.48;
-    margin-bottom: 22px;
-    max-width: 600px;
-  }
-
-  .hero-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+  /* 3 счётчика на 1-м экране */
+  .counter-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
     margin-bottom: 26px;
   }
 
-  .hero-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 10px;
-    padding: 8px 13px;
-    font-size: 13.5px;
-    font-weight: 600;
-    color: #e2e8f0;
+  .counter-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px 15px;
   }
 
-  .hero-chip span {
-    color: var(--green);
+  .counter-box.accent {
+    background: linear-gradient(155deg, rgba(200, 255, 46, 0.14), rgba(24, 28, 34, 0.96) 65%);
+    border-color: var(--lime-border);
+  }
+
+  .counter-num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(19px, 1.9vw, 24px);
     font-weight: 800;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 5px;
+    white-space: nowrap;
   }
 
-  .hero-actions {
+  .counter-box.accent .counter-num {
+    color: var(--lime);
+  }
+
+  .counter-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    line-height: 1.3;
+  }
+
+  /* Смартфон 9:16 в Hero */
+  .phone-wrap {
     display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
+    justify-content: center;
   }
 
-  /* Телефон-плеер 9:16 в первом экране */
   .phone-frame {
-    max-width: 318px;
     width: 100%;
-    margin: 0 auto;
-    background: linear-gradient(160deg, #131c31 0%, #090e1a 100%);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 28px;
-    padding: 12px;
-    box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55);
+    max-width: 288px;
+    aspect-ratio: 9 / 15.6;
+    border-radius: 34px;
+    padding: 9px;
+    background: linear-gradient(150deg, #2C3442, #151920 55%, #232A36);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(200, 255, 46, 0.12);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .phone-frame:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 34px 72px rgba(0, 0, 0, 0.72), 0 0 28px rgba(200, 255, 46, 0.18);
   }
 
   .phone-screen {
     position: relative;
-    border-radius: 20px;
+    width: 100%;
+    height: 100%;
+    border-radius: 26px;
     overflow: hidden;
-    aspect-ratio: 9 / 15;
-    background: #0c1324;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    padding: 16px;
+    background: #0b0d10;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    padding: 14px;
   }
 
-  .phone-poster-img {
+  .phone-poster {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    z-index: 0;
+    display: block;
   }
 
   .phone-shade {
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      180deg,
-      rgba(6, 10, 20, 0.72) 0%,
-      rgba(6, 10, 20, 0.25) 45%,
-      rgba(6, 10, 20, 0.88) 100%
-    );
-    z-index: 1;
+    background: linear-gradient(180deg, rgba(16, 18, 21, 0.55) 0%, rgba(16, 18, 21, 0.18) 42%, rgba(16, 18, 21, 0.88) 100%);
   }
 
   .phone-layer {
@@ -320,1030 +475,1164 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 11px;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
     font-weight: 700;
-    color: #e2e8f0;
   }
 
-  .live-pill {
-    background: rgba(16, 185, 129, 0.24);
-    border: 1px solid rgba(52, 211, 153, 0.55);
-    color: #a7f3d0;
-    padding: 3px 9px;
+  .phone-pill {
+    background: rgba(16, 18, 21, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 4px 8px;
     border-radius: 999px;
-    font-size: 10.5px;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
+    color: var(--text);
+  }
+
+  .phone-pill.lime {
+    color: var(--lime);
+    border-color: var(--lime-border);
   }
 
   .phone-center {
-    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
   }
 
-  .play-circle {
-    width: 62px;
-    height: 62px;
-    border-radius: 999px;
-    background: rgba(37, 99, 235, 0.94);
-    border: 2px solid rgba(255, 255, 255, 0.65);
-    color: #ffffff;
+  .play-orb {
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    border: none;
+    background: var(--lime);
+    color: var(--lime-ink);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 12px;
     cursor: pointer;
-    box-shadow: 0 0 0 10px rgba(37, 99, 235, 0.24);
-    transition: transform 0.15s;
+    box-shadow: 0 0 0 10px rgba(200, 255, 46, 0.18), 0 12px 30px rgba(200, 255, 46, 0.35);
+    transition: transform 0.18s ease;
   }
 
-  .play-circle:hover {
+  .phone-frame:hover .play-orb {
     transform: scale(1.06);
   }
 
-  .reel-caption-box {
-    background: rgba(6, 10, 20, 0.82);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 12px;
-    padding: 9px 11px;
-    font-size: 13px;
+  .phone-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .phone-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.25;
+  }
+
+  .phone-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--lime);
     font-weight: 700;
-    color: #ffffff;
-    line-height: 1.3;
-    margin-bottom: 8px;
   }
 
-  /* Секции */
-  .section {
-    padding: 62px 0;
-  }
-
-  .section-soft {
-    background: var(--bg-soft);
-    border-top: 1px solid var(--border-light);
-    border-bottom: 1px solid var(--border-light);
-  }
-
-  .section-dark {
-    background: var(--bg-dark);
-    color: #ffffff;
-  }
-
-  .section-eyebrow {
-    display: inline-block;
-    font-size: 12px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--blue);
-    margin-bottom: 8px;
-  }
-
-  .section-dark .section-eyebrow {
-    color: #60a5fa;
-  }
-
-  .section h2 {
-    font-size: clamp(24px, 3vw, 35px);
-    font-weight: 800;
-    line-height: 1.15;
-    letter-spacing: -0.022em;
-    margin-bottom: 10px;
-  }
-
-  .section-lead {
-    font-size: 16.5px;
-    color: var(--ink-muted);
-    max-width: 720px;
-    margin-bottom: 26px;
-  }
-
-  .section-dark .section-lead {
-    color: var(--ink-light-muted);
-  }
-
-  .grid-2 {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-  }
-
-  .grid-3 {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-  }
-
-  .grid-4 {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
-  }
-
-  .calc-grid {
-    display: grid;
-    grid-template-columns: 1.35fr 0.9fr;
-    gap: 22px;
-    align-items: stretch;
-  }
-
-  .hero-grid > *,
-  .grid-2 > *,
-  .grid-3 > *,
-  .grid-4 > *,
-  .calc-grid > * {
-    min-width: 0;
-  }
-
-  /* Карточки */
+  /* Общие карточки */
   .card {
-    background: #ffffff;
-    border: 1px solid var(--border-light);
+    background: var(--card);
+    border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 22px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    gap: 12px;
+    transition: border-color 0.18s ease, transform 0.18s ease;
   }
 
-  .card-pain {
-    border-top: 3px solid #ef4444;
+  .card:hover {
+    border-color: var(--border-strong);
   }
 
-  .card-mkt {
-    border-top: 3px solid var(--blue);
+  .card.featured {
+    border: 2px solid var(--lime);
+    background: linear-gradient(180deg, rgba(200, 255, 46, 0.08), var(--card) 34%);
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42);
   }
 
-  .mkt-num {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
-    background: var(--blue-soft);
-    color: var(--blue);
+  /* Блок 02: Календарь недели Пн - Вс */
+  .week-strip {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    margin-bottom: 18px;
+  }
+
+  .week-strip-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .week-strip-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .week-strip-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--lime);
+  }
+
+  .week-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+  }
+
+  .day-card {
+    background: #13161B;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 8px;
+    text-align: center;
+  }
+
+  .day-card.active {
+    background: var(--lime-dim);
+    border-color: var(--lime-border);
+  }
+
+  .day-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+
+  .day-card.active .day-name {
+    color: var(--lime);
+  }
+
+  .day-val {
     font-size: 13px;
     font-weight: 800;
-    margin-bottom: 10px;
+    color: var(--text);
+    line-height: 1.2;
   }
 
-  .card h3 {
-    font-size: 18px;
+  .day-card.active .day-val {
+    color: var(--lime);
+  }
+
+  /* Кейсы + анимированные мини-графики */
+  .case-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+  }
+
+  .giant-num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(25px, 2.7vw, 34px);
+    font-weight: 800;
+    color: var(--lime);
+    line-height: 1.08;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+
+  .case-title-big {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(17px, 1.8vw, 20px);
     font-weight: 700;
+    color: var(--text);
     line-height: 1.25;
-    margin-bottom: 7px;
+    margin-bottom: 8px;
   }
 
-  .card p {
+  .mini-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 5px;
+    height: 54px;
+    padding: 6px 8px;
+    background: #12151A;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    flex-shrink: 0;
+  }
+
+  .mini-bar {
+    width: 10px;
+    border-radius: 4px 4px 2px 2px;
+    background: #2C3542;
+    transform-origin: bottom;
+    transform: scaleY(0.15);
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .mini-bar.lime {
+    background: linear-gradient(180deg, var(--lime), rgba(200, 255, 46, 0.55));
+    box-shadow: 0 0 12px rgba(200, 255, 46, 0.3);
+  }
+
+  .in-view .mini-bar,
+  .mini-chart.ready .mini-bar {
+    transform: scaleY(1);
+  }
+
+  /* Блок 03: Шаги + Квиз */
+  .steps-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .steps-list li {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px 15px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
     font-size: 14.5px;
-    color: var(--ink-muted);
-    line-height: 1.45;
+    font-weight: 700;
   }
 
-  /* Витрина видео-кейсов и материалов */
-  .showcase-card {
-    background: #ffffff;
-    border: 1px solid var(--border-light);
+  .step-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 12.5px;
+    padding: 4px 8px;
+    border-radius: 8px;
+    background: var(--lime);
+    color: var(--lime-ink);
+    flex-shrink: 0;
+  }
+
+  .quiz-box {
+    background: var(--card);
+    border: 1px solid var(--lime-border);
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
+  }
+
+  .quiz-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .quiz-top #quiz-step-percent {
+    color: var(--lime);
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: #232A35;
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--lime);
+    width: 20%;
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+
+  .quiz-context-pill {
+    display: none;
+    background: var(--lime-dim);
+    border: 1px solid var(--lime-border);
+    color: var(--lime);
+    border-radius: 10px;
+    padding: 6px 11px;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .quiz-context-pill.visible {
+    display: inline-block;
+  }
+
+  .quiz-step {
+    display: none;
+  }
+
+  .quiz-step.active {
+    display: block;
+  }
+
+  .quiz-q {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 14px;
+    color: var(--text);
+  }
+
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 14px;
+  }
+
+  .quiz-opt {
+    width: 100%;
+    text-align: left;
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    background: #13171D;
+    color: var(--text);
+    padding: 13px 15px;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+  }
+
+  .quiz-opt:hover {
+    border-color: var(--lime);
+    background: var(--lime-dim);
+    color: var(--lime);
+  }
+
+  .field {
+    margin-bottom: 12px;
+  }
+
+  .field input[type="text"] {
+    width: 100%;
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    padding: 13px 14px;
+    font-family: inherit;
+    font-size: 15px;
+    background: #12151B;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
+
+  .field input[type="text"]:focus {
+    border-color: var(--lime);
+  }
+
+  .field input[type="text"]::placeholder {
+    color: #778294;
+  }
+
+  .checkbox-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 12px 0 16px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+
+  .checkbox-row input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 1px;
+    flex-shrink: 0;
+    accent-color: var(--lime);
+    cursor: pointer;
+  }
+
+  .checkbox-row a {
+    color: var(--text);
+    font-weight: 700;
+    text-decoration: underline;
+  }
+
+  .quiz-error {
+    display: none;
+    border: 1px solid var(--danger-border);
+    background: var(--danger-dim);
+    color: #FCA5A5;
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .quiz-error.show {
+    display: block;
+  }
+
+  .result-badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    background: var(--lime);
+    color: var(--lime-ink);
+    padding: 4px 10px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+
+  /* Блок 04: Потери бюджета (кораллово-красный #EF4444) */
+  .pain-card {
+    background: linear-gradient(180deg, rgba(239, 68, 68, 0.08), var(--card) 48%);
+    border: 1px solid var(--danger-border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .pain-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .pain-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: #FCA5A5;
+    background: var(--danger-dim);
+    border: 1px solid var(--danger-border);
+    padding: 3px 9px;
+    border-radius: 8px;
+  }
+
+  .drop-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    height: 24px;
+  }
+
+  .drop-bars span {
+    width: 6px;
+    border-radius: 3px 3px 1px 1px;
+    background: var(--danger);
+    display: block;
+    opacity: 0.9;
+  }
+
+  /* Блок 05: 4 шага + Галерея реальных скриншотов */
+  #prep .grid-4 .card {
+    justify-content: flex-start;
+    padding: 18px;
+  }
+
+  .step-pill {
+    display: inline-block;
+    width: fit-content;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--lime);
+    background: var(--lime-dim);
+    border: 1px solid var(--lime-border);
+    padding: 3px 9px;
+    border-radius: 8px;
+  }
+
+  .sub-section-head {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text);
+    margin: 26px 0 14px;
+  }
+
+  .doc-card {
+    background: var(--card);
+    border: 1px solid var(--border);
     border-radius: var(--radius);
     overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    transition: transform 0.15s, box-shadow 0.15s;
-  }
-
-  .showcase-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
-  }
-
-  .video-thumb {
-    position: relative;
-    aspect-ratio: 9 / 14;
-    background: #0a101f;
-    padding: 14px;
-    color: #ffffff;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
     cursor: pointer;
-    overflow: hidden;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.18s ease, border-color 0.18s ease;
+    color: var(--text);
+    font-family: inherit;
+    width: 100%;
   }
 
-  .video-thumb-img {
+  .doc-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--lime-border);
+  }
+
+  .doc-thumb {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background: #12151B;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .doc-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.25s ease;
+  }
+
+  .doc-card:hover .doc-thumb img {
+    transform: scale(1.03);
+  }
+
+  .doc-badge {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    background: rgba(16, 18, 21, 0.88);
+    border: 1px solid var(--lime-border);
+    color: var(--lime);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 8px;
+  }
+
+  .doc-body {
+    padding: 16px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  /* Блок 06: 4 живых видео 9:16 */
+  .video-card {
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    aspect-ratio: 9 / 15.2;
+    background: #0d1015;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 14px;
+    text-align: left;
+    color: var(--text);
+    font-family: inherit;
+    width: 100%;
+    transition: transform 0.18s ease, border-color 0.18s ease;
+  }
+
+  .video-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--lime-border);
+  }
+
+  .video-card img {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    z-index: 0;
-    transition: transform 0.25s ease;
+    display: block;
   }
 
-  .showcase-card:hover .video-thumb-img {
-    transform: scale(1.03);
-  }
-
-  .video-thumb-shade {
+  .video-shade {
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      180deg,
-      rgba(6, 10, 20, 0.62) 0%,
-      rgba(6, 10, 20, 0.18) 46%,
-      rgba(6, 10, 20, 0.86) 100%
-    );
-    z-index: 1;
+    background: linear-gradient(180deg, rgba(16, 18, 21, 0.62) 0%, rgba(16, 18, 21, 0.12) 44%, rgba(16, 18, 21, 0.92) 100%);
   }
 
-  .video-thumb > .thumb-tag,
-  .video-thumb > .thumb-play,
-  .video-thumb > .thumb-caption {
+  .video-layer {
     position: relative;
     z-index: 2;
   }
 
-  .thumb-tag {
-    align-self: flex-start;
-    background: rgba(6, 10, 20, 0.72);
-    backdrop-filter: blur(6px);
-    border: 1px solid rgba(255, 255, 255, 0.26);
-    border-radius: 999px;
-    padding: 4px 10px;
+  .video-tag {
+    display: inline-block;
+    background: rgba(16, 18, 21, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
     font-size: 11px;
     font-weight: 700;
-    color: #f8fafc;
+    padding: 4px 9px;
+    border-radius: 8px;
   }
 
-  .thumb-play {
-    width: 54px;
-    height: 54px;
-    border-radius: 999px;
-    background: rgba(37, 99, 235, 0.92);
-    border: 2px solid rgba(255, 255, 255, 0.65);
-    color: #ffffff;
-    display: flex;
+  .video-play {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--lime);
+    color: var(--lime-ink);
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    margin: 0 auto;
-    box-shadow: 0 0 0 8px rgba(37, 99, 235, 0.25);
+    margin: auto;
+    box-shadow: 0 0 0 8px rgba(200, 255, 46, 0.16);
+    transition: transform 0.18s ease;
   }
 
-  .thumb-caption {
-    background: rgba(6, 10, 20, 0.82);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 10px;
-    padding: 8px 10px;
-    font-size: 12.5px;
-    font-weight: 600;
-    line-height: 1.3;
+  .video-card:hover .video-play {
+    transform: scale(1.08);
   }
 
-  .showcase-body {
-    padding: 15px 17px 17px;
-  }
-
-  .showcase-body h3 {
-    font-size: 16.5px;
+  .video-meta-title {
+    font-size: 15.5px;
     font-weight: 800;
-    margin-bottom: 5px;
+    line-height: 1.25;
+    margin-bottom: 4px;
   }
 
-  .showcase-body p {
-    font-size: 13.5px;
-    color: var(--ink-muted);
-    line-height: 1.4;
+  .video-meta-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--lime);
+    font-weight: 700;
   }
 
-  /* Карточки маркетинга и визуала под видео */
-  .visual-thumb {
-    position: relative;
-    aspect-ratio: 16 / 10;
-    background: #0f172a;
-    overflow: hidden;
-    cursor: pointer;
-    border-bottom: 1px solid var(--border-light);
-  }
-
-  .visual-thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top center;
-    display: block;
-    transition: transform 0.25s ease;
-  }
-
-  .showcase-card:hover .visual-thumb img {
-    transform: scale(1.03);
-  }
-
-  .visual-badge {
-    position: absolute;
-    left: 12px;
-    bottom: 10px;
-    background: rgba(6, 10, 20, 0.86);
-    color: #ffffff;
+  /* Блоки 07-08: Списки и Форматы */
+  .pill-tag {
+    display: inline-block;
+    width: fit-content;
+    font-family: 'JetBrains Mono', monospace;
     font-size: 11.5px;
     font-weight: 700;
-    padding: 5px 10px;
-    border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-  }
-
-  .mid-banner {
-    margin-top: 26px;
-    background: linear-gradient(120deg, #0f172a 0%, #1e3a8a 100%);
-    color: #ffffff;
-    border-radius: var(--radius);
-    padding: 20px 26px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-  }
-
-  /* Тарифы и умный калькулятор */
-  .price-card {
-    background: #ffffff;
-    border: 1px solid var(--border-light);
-    border-radius: var(--radius);
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-
-  .price-card.featured {
-    border: 2px solid var(--blue);
-    box-shadow: 0 18px 40px rgba(37, 99, 235, 0.12);
-  }
-
-  .hit-badge {
-    display: inline-block;
-    background: var(--blue);
-    color: #ffffff;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
     padding: 4px 10px;
-    border-radius: 999px;
+    border-radius: 8px;
+    background: #232A35;
+    color: var(--text);
+    text-transform: uppercase;
   }
 
-  .tier-essence {
-    font-size: 13.5px;
-    font-weight: 600;
-    color: var(--blue);
-    margin: 4px 0 8px;
+  .pill-tag.lime {
+    background: var(--lime);
+    color: var(--lime-ink);
   }
 
-  .price-val {
-    font-size: 32px;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    margin: 6px 0 14px;
-    color: var(--ink);
-  }
-
-  .price-val span {
-    font-size: 15px;
-    font-weight: 500;
-    color: var(--ink-muted);
-  }
-
-  .check-list {
+  .clean-list {
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    margin-bottom: 20px;
-    font-size: 14px;
-    color: var(--ink-muted);
+    gap: 9px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #DCE2EB;
   }
 
-  .check-list li {
+  .clean-list li {
     padding-left: 20px;
     position: relative;
   }
 
-  .check-list li::before {
-    content: "✓";
+  .clean-list li::before {
+    content: "+";
     position: absolute;
     left: 0;
     top: 0;
-    color: var(--green);
+    color: var(--lime);
     font-weight: 800;
+    font-family: 'JetBrains Mono', monospace;
   }
 
-  .check-list strong {
-    color: var(--ink);
-  }
-
-  .calc-wrap {
-    margin-top: 26px;
-    background: #ffffff;
-    border: 1px solid var(--border-light);
-    border-radius: var(--radius);
-    padding: 26px;
-  }
-
-  .calc-group {
-    border: 1px solid var(--border-light);
-    border-radius: 12px;
-    padding: 14px 16px;
-    margin-bottom: 14px;
-  }
-
-  .calc-step-label {
-    font-size: 12px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--blue);
-    margin-bottom: 10px;
-  }
-
-  .calc-tier-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-    margin-bottom: 18px;
-  }
-
-  .calc-tile {
-    border: 1.5px solid #cbd5e1;
-    border-radius: 12px;
-    padding: 12px 14px;
-    background: #ffffff;
-    text-align: left;
-    cursor: pointer;
-    font-family: inherit;
-    transition: 0.15s;
-  }
-
-  .calc-tile:hover {
-    border-color: var(--blue-bright);
-  }
-
-  .calc-tile.active {
-    border-color: var(--blue);
-    background: var(--blue-soft);
-    box-shadow: 0 0 0 1px var(--blue);
-  }
-
-  .calc-tile-title {
-    font-size: 14.5px;
-    font-weight: 800;
-    color: var(--ink);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .calc-tile-price {
-    font-size: 13px;
+  .format-subtitle {
+    font-size: 13.5px;
     font-weight: 700;
-    color: var(--blue);
-    margin: 3px 0 4px;
+    color: var(--muted);
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
   }
 
-  .calc-tile-sub {
-    font-size: 12px;
-    color: var(--ink-muted);
-    line-height: 1.3;
-  }
-
-  .calc-mode-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
+  .tags-bar {
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     gap: 8px;
-    margin-bottom: 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--muted);
   }
 
-  .calc-shoot-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin-bottom: 12px;
-  }
-
-  .calc-chip-btn {
-    border: 1px solid #cbd5e1;
-    background: #ffffff;
-    border-radius: 10px;
-    padding: 9px 11px;
-    font-family: inherit;
+  .tag-chip {
+    background: var(--card);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 6px 13px;
     font-size: 13px;
     font-weight: 600;
-    color: var(--ink);
-    cursor: pointer;
-    text-align: left;
-    line-height: 1.3;
   }
 
-  .calc-chip-btn.active {
-    background: var(--ink);
-    color: #ffffff;
-    border-color: var(--ink);
-  }
-
-  .calc-chip-btn span {
-    display: block;
-    font-size: 11.5px;
-    font-weight: 500;
-    opacity: 0.8;
-    margin-top: 2px;
-  }
-
-  .stepper-row {
+  /* Блок 09 и 11: Горизонтальные полосы */
+  .strip-bar {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    background: var(--bg-soft);
-    border: 1px solid var(--border-light);
-    border-radius: 10px;
-    padding: 10px 12px;
-  }
-
-  .stepper-ctrl {
-    display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 18px;
+    background: var(--card);
+    border: 1px solid var(--lime-border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
   }
 
-  .stepper-btn {
-    width: 34px;
-    height: 34px;
-    border-radius: 8px;
-    border: 1px solid #cbd5e1;
-    background: #ffffff;
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--ink);
-    cursor: pointer;
+  .strip-bar.sub {
+    margin-top: 12px;
+    border-color: var(--border);
+    background: #14181F;
+    padding: 16px 22px;
   }
 
-  .stepper-val {
-    min-width: 34px;
-    text-align: center;
-    font-size: 16px;
-    font-weight: 800;
-  }
-
-  .preset-row {
+  /* Блок 10: Основатель и FAQ */
+  .founder-top {
     display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
+    gap: 16px;
+    align-items: center;
   }
 
-  .preset-btn {
-    border: 1px solid #cbd5e1;
-    background: #ffffff;
-    border-radius: 8px;
-    padding: 5px 10px;
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--ink);
-    cursor: pointer;
-  }
-
-  .preset-btn.active {
-    background: var(--blue);
-    border-color: var(--blue);
-    color: #ffffff;
-  }
-
-  .calc-subpanel {
-    margin-top: 10px;
-    padding: 10px 12px;
-    border-radius: 10px;
-    background: var(--bg-soft);
-    border: 1px solid var(--border-light);
-    display: none;
-  }
-
-  .calc-subpanel.open {
+  .founder-photo {
+    width: 112px;
+    height: 112px;
+    border-radius: 18px;
+    object-fit: cover;
     display: block;
+    border: 1px solid var(--border-strong);
+    flex-shrink: 0;
+    background: #12151B;
   }
 
-  .calc-option {
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  details.faq-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  details.faq-item summary {
+    padding: 15px 18px;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    list-style: none;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 12px;
-    padding: 8px 0;
-    border-top: 1px solid #f1f5f9;
-    font-size: 13.5px;
+    color: var(--text);
   }
 
-  .calc-option:first-of-type {
-    border-top: none;
-  }
-
-  .calc-option label {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
-  }
-
-  .calc-total-box {
-    background: var(--bg-soft);
-    border: 1px solid #cbd5e1;
-    border-radius: 14px;
-    padding: 22px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-
-  .calc-breakdown {
-    font-size: 13px;
-    color: var(--ink-muted);
-    background: #ffffff;
-    border: 1px solid var(--border-light);
-    border-radius: 10px;
-    padding: 10px 12px;
-    margin: 12px 0;
-    line-height: 1.45;
-  }
-
-  .calc-warn {
-    font-size: 12px;
-    color: #92400e;
-    background: #fffbeb;
-    border: 1px solid #fde68a;
-    border-radius: 8px;
-    padding: 8px 10px;
-    margin-top: 10px;
+  details.faq-item summary::-webkit-details-marker {
     display: none;
   }
 
-  .calc-warn.open {
-    display: block;
-  }
-
-  .smart-tip {
-    display: none;
-    margin-top: 14px;
-    background: #ecfdf5;
-    border: 1.5px solid #10b981;
-    border-radius: 12px;
-    padding: 14px;
-    color: #064e3b;
-    font-size: 13.5px;
-    line-height: 1.4;
-  }
-
-  .smart-tip.open {
-    display: block;
-  }
-
-  .smart-tip-btn {
-    margin-top: 10px;
-    width: 100%;
-    padding: 9px 12px;
-    border-radius: 8px;
-    border: none;
-    background: #059669;
-    color: #ffffff;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  .start-strip {
-    margin-top: 22px;
-    background: #0f172a;
-    border: 1px solid rgba(245, 158, 11, 0.45);
-    border-radius: var(--radius);
-    padding: 22px 26px;
-    color: #ffffff;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 18px;
-  }
-
-  /* Форма и контакты */
-  .form-card {
-    background: #ffffff;
-    color: var(--ink);
-    border-radius: var(--radius);
-    padding: 26px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-  }
-
-  .form-field {
-    margin-bottom: 13px;
-  }
-
-  .form-field label {
-    display: block;
-    font-size: 13px;
-    font-weight: 700;
-    margin-bottom: 5px;
-  }
-
-  .form-field input,
-  .form-field select {
-    width: 100%;
-    border: 1px solid #cbd5e1;
-    border-radius: 10px;
-    padding: 11px 13px;
-    font-family: inherit;
-    font-size: 16px;
-    background: #ffffff;
-    color: var(--ink);
-  }
-
-  .form-status {
-    margin-top: 12px;
-    border-radius: 10px;
-    background: #ecfdf5;
-    border: 1px solid #6ee7b7;
-    color: #065f46;
-    padding: 11px 14px;
-    font-size: 13.5px;
-    display: none;
-  }
-
-  .founder-card {
-    background: var(--bg-dark-card);
-    border: 1px solid var(--border-dark);
-    border-radius: var(--radius);
-    padding: 26px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 18px;
-  }
-
-  .avatar-monogram {
-    width: 56px;
-    height: 56px;
-    border-radius: 14px;
-    background: linear-gradient(135deg, var(--blue), #1e40af);
-    color: #ffffff;
-    font-size: 20px;
-    font-weight: 800;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  details.faq-item summary::after {
+    content: "+";
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px;
+    color: var(--lime);
     flex-shrink: 0;
   }
 
-  .sticky-mobile-cta {
-    display: none;
+  details.faq-item[open] summary::after {
+    content: "-";
   }
 
-  /* Модалки (заявка + медиа плеер и галерея) */
-  .modal-backdrop {
+  details.faq-item[open] summary {
+    border-bottom: 1px solid var(--border);
+    background: rgba(200, 255, 46, 0.04);
+  }
+
+  .faq-body {
+    padding: 14px 18px 16px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: #CBD5E1;
+  }
+
+  /* Подвал 152-ФЗ */
+  footer {
+    background: #0C0E11;
+    padding: 36px 0 42px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 14px;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  footer a {
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  footer a:hover {
+    color: var(--lime);
+    text-decoration: underline;
+  }
+
+  .legal-footnote {
+    font-size: 11.5px;
+    color: #6E7887;
+    margin-top: 12px;
+  }
+
+  /* Модальное окно медиа (видео 9:16 и галерея документов) */
+  .modal-bg {
+    display: none;
     position: fixed;
     inset: 0;
-    background: rgba(6, 10, 20, 0.82);
-    backdrop-filter: blur(6px);
+    background: rgba(8, 10, 13, 0.9);
+    backdrop-filter: blur(8px);
     z-index: 200;
-    display: none;
     align-items: center;
     justify-content: center;
-    padding: 14px;
+    padding: 16px;
   }
 
-  .modal-backdrop.open {
+  .modal-bg.open {
     display: flex;
   }
 
-  .modal-window {
+  .modal-card {
     width: 100%;
-    max-width: 460px;
+    max-width: 720px;
     max-height: 92vh;
     overflow-y: auto;
-    background: #ffffff;
-    color: var(--ink);
-    border-radius: 18px;
-    padding: 22px;
-    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+    background: var(--card);
+    border: 1px solid var(--border-strong);
+    border-radius: 22px;
+    padding: 20px;
+    box-shadow: 0 32px 80px rgba(0, 0, 0, 0.75);
   }
 
-  .modal-media-window {
-    max-width: 780px;
-    background: #0b1222;
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .modal-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--lime);
+    text-transform: uppercase;
+  }
+
+  .media-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 14px;
+  }
+
+  .media-tab {
+    background: #12151B;
+    border: 1px solid var(--border-strong);
+    color: var(--muted);
+    border-radius: 9px;
+    padding: 7px 11px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .media-tab.active {
+    background: var(--lime);
+    border-color: var(--lime);
+    color: var(--lime-ink);
   }
 
   .media-stage {
-    background: #050811;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 12px;
+    background: #0A0C0F;
+    border: 1px solid var(--border);
+    border-radius: 16px;
     overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 12px;
+    min-height: 280px;
+    max-height: 62vh;
+    margin-bottom: 14px;
   }
 
   .media-stage video {
-    max-height: 62vh;
-    width: auto;
+    max-height: 60vh;
     max-width: 100%;
     display: block;
     background: #000000;
   }
 
   .media-stage img {
-    max-height: 62vh;
-    width: auto;
+    max-height: 60vh;
     max-width: 100%;
-    display: block;
     object-fit: contain;
+    display: block;
   }
 
-  .media-tabs {
+  .modal-foot {
     display: flex;
+    justify-content: space-between;
+    align-items: center;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 12px;
+    gap: 12px;
   }
 
-  .media-tab-btn {
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    background: rgba(255, 255, 255, 0.06);
-    color: #e2e8f0;
-    padding: 7px 12px;
-    border-radius: 9px;
-    font-family: inherit;
-    font-size: 12.5px;
-    font-weight: 700;
-    cursor: pointer;
+  .modal-desc {
+    font-size: 13.5px;
+    color: #CBD5E1;
+    flex: 1;
+    min-width: 220px;
   }
 
-  .media-tab-btn.active {
-    background: var(--blue);
-    border-color: var(--blue-bright);
-    color: #ffffff;
-  }
-
-  footer {
-    background: #04070f;
-    color: #94a3b8;
-    border-top: 1px solid var(--border-dark);
-    padding: 26px 0;
-    font-size: 13px;
-  }
-
-  footer a {
-    color: #93c5fd;
-    text-decoration: none;
+  /* Липкая нижняя мобильная плашка */
+  .mobile-sticky {
+    display: none;
   }
 
   @media (max-width: 960px) {
-    .hero-grid,
-    .grid-4,
+    .grid-hero,
+    .grid-quiz,
+    .grid-founder,
     .grid-3,
-    .grid-2,
-    .calc-grid {
+    .grid-4,
+    .counter-row {
       grid-template-columns: 1fr;
     }
-    .nav-links {
+    .header-contacts {
       display: none;
+    }
+    .phone-frame {
+      max-width: 268px;
+    }
+    .video-card {
+      aspect-ratio: 9 / 13.5;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+    .strip-bar {
+      flex-direction: column;
+      align-items: stretch;
     }
   }
 
-  @media (max-width: 720px) {
-    body {
-      padding-bottom: 68px;
-    }
+  @media (max-width: 860px) {
     .container {
       padding: 0 16px;
     }
-    .section {
+    .header-row {
+      gap: 8px;
+    }
+    .logo {
+      font-size: 12.5px;
+      gap: 7px;
+    }
+    .header-right .btn-sm {
+      font-size: 12px;
+      padding: 8px 11px;
+      white-space: nowrap;
+    }
+    .nav {
+      display: none;
+    }
+    section, #hero {
       padding: 42px 0;
     }
-    .hero-section {
-      padding: 32px 0 44px;
-    }
-    .hero-actions .btn,
-    .mid-banner .btn,
-    .start-strip .btn {
-      width: 100%;
-    }
-    .calc-option {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 4px;
-    }
-    .calc-tier-grid,
-    .calc-mode-grid,
-    .calc-shoot-grid {
+    .grid-2,
+    .footer-grid {
       grid-template-columns: 1fr;
     }
-    .sticky-mobile-cta {
+    .week-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .day-card:last-child {
+      grid-column: 1 / -1;
+    }
+    .btn-row .btn {
+      width: 100%;
+    }
+    .quiz-box {
+      padding: 18px;
+    }
+    .mobile-sticky {
+      display: flex;
       position: fixed;
-      bottom: 0;
       left: 0;
       right: 0;
-      z-index: 95;
-      background: rgba(6, 10, 20, 0.96);
-      backdrop-filter: blur(10px);
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      bottom: 0;
+      z-index: 90;
+      background: rgba(16, 18, 21, 0.94);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-strong);
       padding: 10px 16px;
-      display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
-      color: #ffffff;
+    }
+    .mobile-sticky-text {
+      min-width: 0;
+      font-size: 12.5px;
+      line-height: 1.25;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .mobile-sticky-text span {
+      display: block;
+      color: var(--lime);
+      font-size: 11.5px;
+    }
+    .mobile-sticky .btn {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    footer {
+      padding-bottom: 92px;
     }
   }
 </style>
 </head>
 <body>
 
-<!-- ШАПКА -->
-<header class="site-header">
+<header>
   <div class="container">
-    <div class="header-inner">
-      <a href="#" class="brand">
-        <span class="brand-dot"></span>
-        <span>CONTENT OS</span>
-        <span class="brand-geo">• Москва и вся РФ</span>
+    <div class="header-row">
+      <a href="#hero" class="logo">
+        <span class="logo-dot"></span>
+        <span>KARPOV PRODUCTION</span>
       </a>
-      <ul class="nav-links">
-        <li><a href="#pain">Боли</a></li>
-        <li><a href="#marketing">Анализ рынка</a></li>
-        <li><a href="#cases">Примеры работ</a></li>
-        <li><a href="#pricing">Тарифы</a></li>
-        <li><a href="#calculator">Калькулятор</a></li>
+
+      <ul class="nav">
+        <li><a href="#cases">Кейсы</a></li>
+        <li><a href="#videos">Видео</a></li>
+        <li><a href="#formats">Форматы</a></li>
         <li><a href="#faq">Вопросы</a></li>
       </ul>
-      <div class="header-cta">
-        <a href="https://t.me/frankiemoor" class="header-tg">@frankiemoor</a>
-        <button type="button" class="btn btn-primary" style="padding:9px 16px; font-size:13.5px;" onclick="openModal('Бесплатный разбор вашей ниши (0 ₽)')">Забрать разбор</button>
+
+      <div class="header-right">
+        <div class="header-contacts">
+          <a href="https://t.me/frankiemoor" target="_blank" rel="noopener">@frankiemoor</a>
+          <a href="tel:+79649999443">+7 964 999-94-43</a>
+        </div>
+        <button type="button" class="btn btn-lime btn-sm" onclick="goToQuiz()">Разобрать профиль</button>
       </div>
     </div>
   </div>
 </header>
 
-<!-- 01. ПЕРВЫЙ ЭКРАН -->
-<section class="hero-section">
+<!-- 01. ГЛАВНЫЙ ЭКРАН -->
+<section id="hero">
   <div class="container">
-    <div class="hero-grid">
+    <div class="grid-hero">
       <div>
-        <div class="hero-badge">Москва (выезд) и вся РФ (удалённо) • Запуск за 72 часа</div>
-        <h1>Хватит самому работать SMM-щиком. Сначала разберём ваш рынок, потом запустим Reels на поток</h1>
-        <p class="hero-lead">
-          Изучаем цены конкурентов и реальные страхи покупателей. На базе этого пишем сценарии, снимаем или собираем ролики по вашим фото и доводим зрителей до заявок в личку за 0-3 часа вашего времени в месяц.
-        </p>
+        <div class="geo-pill">
+          <span class="geo-dot"></span>
+          <span>Москва (наш оператор) · Весь мир (удалённо)</span>
+        </div>
+        <h1>Ведение соцсетей и Reels для бизнеса под ключ</h1>
+        <p class="sub-line">Строим контент на цифрах конкурентов</p>
 
-        <div class="hero-chips">
-          <div class="hero-chip"><span>✓</span> Полный разбор рынка до съёмок</div>
-          <div class="hero-chip"><span>✓</span> От 0 ч перед камерой</div>
-          <div class="hero-chip"><span>✓</span> Поток заявок в личку</div>
+        <div class="counter-row">
+          <div class="counter-box">
+            <div class="counter-num"><span data-count="1">1</span> ДЕНЬ</div>
+            <div class="counter-label">вашего участия в месяц</div>
+          </div>
+          <div class="counter-box accent">
+            <div class="counter-num"><span data-count="33">33</span> ЕДИНИЦЫ</div>
+            <div class="counter-label">контента на 30 дней</div>
+          </div>
+          <div class="counter-box">
+            <div class="counter-num"><span data-count="7">7</span> ДНЕЙ</div>
+            <div class="counter-label">шаг замера статистики</div>
+          </div>
         </div>
 
-        <div class="hero-actions">
-          <button type="button" class="btn btn-primary" onclick="openModal('Бесплатный 3-минутный видеоразбор вашей ниши (0 ₽)')">Получить видеоразбор ниши (0 ₽)</button>
-          <a href="#cases" class="btn btn-outline-light">Смотреть живые примеры</a>
+        <div class="btn-row">
+          <button type="button" class="btn btn-lime" onclick="goToQuiz()">Бесплатный разбор (3 слайда)</button>
+          <a href="#videos" class="btn btn-ghost">Примеры видео</a>
         </div>
       </div>
 
-      <!-- Телефон 9:16 с реальным примером ролика -->
-      <div>
-        <div class="phone-frame">
+      <div class="phone-wrap">
+        <div class="phone-frame" role="button" tabindex="0" aria-label="Смотреть видео STEP AUTO со звуком" onclick="openVideoModal('hero', 0)" onkeydown="if(event.key==='Enter') openVideoModal('hero', 0)">
           <div class="phone-screen">
-            <img class="phone-poster-img" data-media-src="media/posters/v_step_auto_v4.jpg" alt="Пример ролика STEP AUTO с 3D-сравнением авто">
+            <img class="phone-poster" src="media/posters/v_step_auto_v4.jpg" alt="Живой пример Reels STEP AUTO с 3D-разбором">
             <div class="phone-shade"></div>
 
             <div class="phone-layer phone-top">
-              <span>KARPOV PRODUCTION</span>
-              <span class="live-pill">Пример 9:16</span>
+              <span class="phone-pill">STEP AUTO</span>
+              <span class="phone-pill lime">0:37 · 9:16</span>
             </div>
 
             <div class="phone-layer phone-center">
-              <button type="button" class="play-circle" aria-label="Смотреть видео STEP AUTO" onclick="openCasePack('hero_show', 0)">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-              </button>
-              <div class="reel-caption-box">
-                Живой пример: разбор 3 моделей авто с графикой и 3D-вставками
-              </div>
+              <span class="play-orb" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 21 12 7 20 7 4"/></svg>
+              </span>
             </div>
 
-            <div class="phone-layer" style="display:flex; flex-direction:column; gap:7px;">
-              <button type="button" class="btn btn-primary" style="width:100%; padding:10px 12px; font-size:13px;" onclick="openCasePack('hero_show', 0)">
-                Смотреть ролик со звуком (37 сек)
-              </button>
-              <a href="#cases" class="btn btn-outline-light" style="width:100%; padding:9px 12px; font-size:12.5px;">
-                Ещё 6 примеров ниже ↓
-              </a>
+            <div class="phone-layer phone-bottom">
+              <div class="phone-title">3D-разбор трёх моделей авто</div>
+              <div class="phone-sub">Нажмите: включить со звуком</div>
             </div>
           </div>
         </div>
@@ -1352,1171 +1641,967 @@
   </div>
 </section>
 
-<!-- 02. 4 КОРОТКИЕ БОЛИ -->
-<section id="pain" class="section">
+<!-- 02. КАЛЕНДАРЬ НЕДЕЛИ И РЕАЛЬНЫЕ КЕЙСЫ -->
+<section id="cases" class="alt-bg">
   <div class="container">
-    <span class="section-eyebrow">Знакомая ситуация?</span>
-    <h2>Почему сейчас соцсети забирают время, но не приносят клиентов</h2>
+    <div class="eyebrow">Цифры и реальные проекты</div>
+    <h2>1-2 заявки окупают месяц работы при чеке от 50 000 ₽</h2>
 
-    <div class="grid-4" style="margin-top:22px;">
-      <div class="card card-pain">
-        <div>
-          <h3>1. Сами как SMM-щик</h3>
-          <p>Тратите вечера на придумывание тем и правки монтажёрам вместо развития бизнеса.</p>
+    <div class="week-strip">
+      <div class="week-strip-head">
+        <div class="week-strip-title">Пример вашей недели: профиль живой каждый день</div>
+        <div class="week-strip-meta">За месяц: 15 Reels • 6 каруселей • 12 серий Stories</div>
+      </div>
+      <div class="week-grid">
+        <div class="day-card active">
+          <div class="day-name">Пн</div>
+          <div class="day-val">Reels</div>
+        </div>
+        <div class="day-card">
+          <div class="day-name">Вт</div>
+          <div class="day-val">Stories</div>
+        </div>
+        <div class="day-card active">
+          <div class="day-name">Ср</div>
+          <div class="day-val">Reels</div>
+        </div>
+        <div class="day-card">
+          <div class="day-name">Чт</div>
+          <div class="day-val">Карусель</div>
+        </div>
+        <div class="day-card active">
+          <div class="day-name">Пт</div>
+          <div class="day-val">Reels</div>
+        </div>
+        <div class="day-card">
+          <div class="day-name">Сб</div>
+          <div class="day-val">Stories</div>
+        </div>
+        <div class="day-card">
+          <div class="day-name">Вс</div>
+          <div class="day-val">Карусель + Stories</div>
         </div>
       </div>
-      <div class="card card-pain">
-        <div>
-          <h3>2. Мало контента и нет идей</h3>
-          <p>Как только начинается завал по заказам, аккаунт замирает на недели.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card anim-chart">
+        <div class="case-row">
+          <div>
+            <div class="giant-num"><span data-count="60000" data-space="1">60 000</span> ₽</div>
+            <h3>Не школа Kids</h3>
+            <div class="muted" style="margin-top:4px;">В кассу с 1 заявки из Instagram*</div>
+          </div>
+          <div class="mini-chart" aria-hidden="true">
+            <span class="mini-bar" style="height:14px;"></span>
+            <span class="mini-bar" style="height:22px;"></span>
+            <span class="mini-bar lime" style="height:40px;"></span>
+          </div>
         </div>
       </div>
-      <div class="card card-pain">
-        <div>
-          <h3>3. Обычные видео не продают</h3>
-          <p>Снимаете процесс работы в лоб без цепляющего начала. Охваты низкие, заявок нет.</p>
+
+      <div class="card anim-chart">
+        <div class="case-row">
+          <div>
+            <div class="giant-num"><span data-count="160000" data-space="1">160 000</span>+</div>
+            <h3>@leysanhafizova.design</h3>
+            <div class="muted" style="margin-top:4px;">Холодных просмотров в пробном режиме</div>
+          </div>
+          <div class="mini-chart" aria-hidden="true">
+            <span class="mini-bar" style="height:12px;"></span>
+            <span class="mini-bar" style="height:20px;"></span>
+            <span class="mini-bar lime" style="height:31px;"></span>
+            <span class="mini-bar lime" style="height:42px;"></span>
+          </div>
         </div>
       </div>
-      <div class="card card-pain">
+
+      <div class="card">
         <div>
-          <h3>4. Подрядчики льют воду</h3>
-          <p>Берут шаблонные тексты из интернета, путают ваши цены, сроки и суть продукта.</p>
+          <div class="case-title-big">Автобизнес на потоке</div>
+          <h3>Автоподбор STEP AUTO и техцентр XT TUNING</h3>
+          <div class="muted" style="margin-top:6px;">Постоянные съёмки в цеху и авто, чистый звук и наглядная графика</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="case-title-big">Опыт крупных объектов</div>
+          <h3>Застройщик Capital Group, заводы SISECAM и RUSCAM, университет МАИ</h3>
+          <div class="muted" style="margin-top:6px;">Снимаем на производствах и стройках строго по правилам объекта</div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 03. ГЛУБОКИЙ МАРКЕТИНГ ДО СЪЁМОК -->
-<section id="marketing" class="section section-soft">
+<!-- 03. ИНТЕРАКТИВНЫЙ ОПРОС НА 30 СЕКУНД -->
+<section id="quiz">
   <div class="container">
-    <span class="section-eyebrow">Что под капотом перед стартом</span>
-    <h2>Почему наши ролики приводят покупателей, а не пустые просмотры</h2>
-    <p class="section-lead">До записи первого видео мы перепахиваем весь ваш рынок. Вы не тратите бюджет на съёмки наугад.</p>
-
-    <div class="grid-4">
-      <div class="card card-mkt">
-        <div>
-          <span class="mkt-num">01</span>
-          <h3>Цены и фишки конкурентов</h3>
-          <p>Разбираем 10-15 компаний в вашем городе: их прайсы, доплаты и слабые места. Видим, как выделиться и продавать дорого без скидок.</p>
-        </div>
-      </div>
-      <div class="card card-mkt">
-        <div>
-          <span class="mkt-num">02</span>
-          <h3>Реальные страхи покупателей</h3>
-          <p>Изучаем живые отзывы, форумы и вопросы клиентов в вашей теме. Берём точные слова, из-за которых люди сомневаются до покупки.</p>
-        </div>
-      </div>
-      <div class="card card-mkt">
-        <div>
-          <span class="mkt-num">03</span>
-          <h3>Темы, где люди просят цену</h3>
-          <p>Находим у других игроков в вашей нише те ролики, под которыми клиенты реально оставляют заявки, и делаем под ваш продукт.</p>
-        </div>
-      </div>
-      <div class="card card-mkt">
-        <div>
-          <span class="mkt-num">04</span>
-          <h3>Понятный путь до заявки</h3>
-          <p>Собираем подарочный PDF-гайд и пошаговый план на месяц. Зритель пишет простое слово в личку, получает расчёт и идёт на созвон.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 04. ЖИВЫЕ ПРИМЕРЫ РАБОТ (ВИДЕО + МАРКЕТИНГ И ВИЗУАЛ) -->
-<section id="cases" class="section">
-  <div class="container">
-    <span class="section-eyebrow">Реальные работы, можно нажать и посмотреть</span>
-    <h2>Примеры видео: со съёмками, без съёмок и «Было → Стало»</h2>
-    <p class="section-lead">Нажмите на любую карточку, ролик откроется прямо здесь со звуком.</p>
-
-    <div class="grid-4">
-      <!-- Видео 1: Живой спикер и графика -->
-      <div class="showcase-card" data-video-slot="motion">
-        <div class="video-thumb" onclick="openCasePack('motion', 0)">
-          <img class="video-thumb-img" data-media-src="media/posters/v_xt_choice.jpg" alt="Живая съёмка XT TUNING">
-          <div class="video-thumb-shade"></div>
-          <span class="thumb-tag">Живая съёмка • 2 примера</span>
-          <div class="thumb-play">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-          </div>
-          <div class="thumb-caption">Живой диалог в цеху и в авто: звук, темп и крупные титры</div>
-        </div>
-        <div class="showcase-body">
-          <h3>Спикер + живой монтаж</h3>
-          <p>Снимаем за 1 выезд в Москве или собираем по вашим видео с телефона.</p>
-        </div>
-      </div>
-
-      <!-- Видео 2: Было -> Стало монтажа -->
-      <div class="showcase-card" data-video-slot="before_after">
-        <div class="video-thumb" onclick="openCasePack('before_after', 0)">
-          <img class="video-thumb-img" data-media-src="media/posters/v_step_auto_ba.jpg" alt="Сравнение Было и Стало">
-          <div class="video-thumb-shade"></div>
-          <span class="thumb-tag">Было → Стало</span>
-          <div class="thumb-play">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-          </div>
-          <div class="thumb-caption">Шторка прямо в кадре: обычный монтаж против нашей упаковки</div>
-        </div>
-        <div class="showcase-body">
-          <h3>Было → Стало на одном кадре</h3>
-          <p>Наглядно видно за 26 секунд, за что клиенты досматривают до конца.</p>
-        </div>
-      </div>
-
-      <!-- Видео 3: По фото и голосовому (0 ч съёмок) -->
-      <div class="showcase-card" data-video-slot="avatar">
-        <div class="video-thumb" onclick="openCasePack('avatar', 0)">
-          <img class="video-thumb-img" data-media-src="media/posters/v_dorofey_ai.jpg" alt="Ролики по фото и голосовому без съёмок">
-          <div class="video-thumb-shade"></div>
-          <span class="thumb-tag">0 ч съёмок • 2 примера</span>
-          <div class="thumb-play">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-          </div>
-          <div class="thumb-caption">Из фото в Telegram и голосового: мебель на заказ и ремонты</div>
-        </div>
-        <div class="showcase-body">
-          <h3>Ролик без единой съёмки</h3>
-          <p>Оживляем вас и ваши объекты по фото из телефона и родному голосу из Telegram.</p>
-        </div>
-      </div>
-
-      <!-- Видео 4: Товарные и брендовые ролики -->
-      <div class="showcase-card" data-video-slot="brand">
-        <div class="video-thumb" onclick="openCasePack('brand', 0)">
-          <img class="video-thumb-img" data-media-src="media/posters/v_chln_sizes.jpg" alt="Товарный бренд CHLN">
-          <div class="video-thumb-shade"></div>
-          <span class="thumb-tag">Магазины и бренды</span>
-          <div class="thumb-play">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-          </div>
-          <div class="thumb-caption">Показываем товар, посадку и ценность бренда</div>
-        </div>
-        <div class="showcase-body">
-          <h3>Товарные и брендовые Reels</h3>
-          <p>Форматы для одежды, товаров и магазинов с акцентом на покупку.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Под видео: что ещё получает клиент (маркетинг, PDF, карусели) -->
-    <div style="margin-top:34px;">
-      <h3 style="font-size:21px; font-weight:800; margin-bottom:6px;">Плюс сам маркетинг и оформление ленты, которые вы получаете на руки</h3>
-      <p style="font-size:15px; color:var(--ink-muted); margin-bottom:18px;">Живые страницы готовых документов на реальном проекте. Нажмите на карточку, чтобы полистать в большом размере.</p>
-
-      <div class="grid-3">
-        <!-- Карточка маркетинга 1 -->
-        <div class="showcase-card">
-          <div class="visual-thumb" onclick="openGalleryPack('research', 0)">
-            <img data-media-src="media/cases/market_prices.jpg" alt="Таблица сравнения цен конкурентов">
-            <span class="visual-badge">2 слайда • Открыть</span>
-          </div>
-          <div class="showcase-body">
-            <h3>Срез цен конкурентов и отличия</h3>
-            <p>Живая таблица: кто сколько берёт, за что ставят скрытые доплаты и за счёт чего клиенты выберут именно вас.</p>
-          </div>
-        </div>
-
-        <!-- Карточка маркетинга 2 -->
-        <div class="showcase-card">
-          <div class="visual-thumb" onclick="openGalleryPack('funnel', 0)">
-            <img data-media-src="media/cases/lead_magnet_6.jpg" alt="Подарочный PDF-гайд и схема заявок">
-            <span class="visual-badge">Схема + PDF-гайд • Открыть</span>
-          </div>
-          <div class="showcase-body">
-            <h3>Схема заявок и PDF-подарок</h3>
-            <p>Готовый полезный файл на 6 экранов, который клиенты забирают за простое слово в личку и сразу переходят к заказу.</p>
-          </div>
-        </div>
-
-        <!-- Карточка маркетинга 3 -->
-        <div class="showcase-card">
-          <div class="visual-thumb" onclick="openGalleryPack('carousel', 0)">
-            <img data-media-src="media/cases/ref_vs_carousel.jpg" alt="Было: пример клиента. Стало: оформление под ваш бизнес">
-            <span class="visual-badge">Референс → Результат • 8 слайдов</span>
-          </div>
-          <div class="showcase-body">
-            <h3>Дизайн 1 в 1 по вашему примеру</h3>
-            <p>Присылаете понравившиеся картинки из любой ниши, и мы повторяем стиль для ваших каруселей и Историй.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Полезный PDF без звонков -->
-    <div class="mid-banner">
+    <div class="eyebrow">Бесплатный первый шаг</div>
+    <div class="grid-quiz">
       <div>
-        <div style="font-size:12px; text-transform:uppercase; letter-spacing:0.08em; color:#93c5fd; font-weight:700; margin-bottom:3px;">Бесплатно и без созвонов • Готовый файл 7 стр.</div>
-        <div style="font-size:17px; font-weight:700;">Скачайте PDF «10 связок Reels, которые приносят заявки на высокий чек»</div>
+        <h2>Бесплатный разбор профиля на 3 слайдах</h2>
+        <ul class="steps-list">
+          <li><span class="step-num">01</span><span>4 вопроса за 30 секунд</span></li>
+          <li><span class="step-num">02</span><span>3 слайда разбора + 3 ролика конкурентов</span></li>
+          <li><span class="step-num">03</span><span>10-15 мин онлайн показ макета и сметы</span></li>
+        </ul>
       </div>
-      <div style="display:flex; flex-wrap:wrap; gap:10px;">
-        <a data-media-href="media/10_svyazok_reels_karpov_production.pdf" target="_blank" download="10_svyazok_Reels_KARPOV_PRODUCTION.pdf" class="btn btn-primary">Открыть / Скачать PDF (0 ₽)</a>
-        <button type="button" class="btn btn-outline-light" onclick="openModal('Запрос разбора + PDF «10 связок Reels» в Telegram')">Забрать в Telegram</button>
+
+      <div class="quiz-box" id="quiz-card">
+        <div class="quiz-top">
+          <span id="quiz-step-label">Шаг 1 из 5</span>
+          <span id="quiz-step-percent">20%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="quiz-progress"></div>
+        </div>
+
+        <div id="quiz-format-pill" class="quiz-context-pill"></div>
+        <div id="quiz-error" class="quiz-error"></div>
+
+        <div class="quiz-step active" id="q-step-1">
+          <div class="quiz-q">Ссылка на профиль или сайт</div>
+          <div class="field">
+            <input type="text" id="q-link" placeholder="@vash_profil или сайт.рф">
+          </div>
+          <button type="button" class="btn btn-lime btn-full" onclick="nextFromStep1()">Далее -&gt;</button>
+        </div>
+
+        <div class="quiz-step" id="q-step-2">
+          <div class="quiz-q">Где ваш бизнес?</div>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="pickGeo('Москва (с нашим оператором)')">
+              <span>Москва (с нашим оператором)</span><span class="mono">-&gt;</span>
+            </button>
+            <button type="button" class="quiz-opt" onclick="pickGeo('МО или другой город РФ')">
+              <span>МО или другой город РФ</span><span class="mono">-&gt;</span>
+            </button>
+            <button type="button" class="quiz-opt" onclick="pickGeo('Другая страна')">
+              <span>Другая страна</span><span class="mono">-&gt;</span>
+            </button>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="goStep(1)">&lt;- Назад</button>
+        </div>
+
+        <div class="quiz-step" id="q-step-3">
+          <div class="quiz-q">Ваша роль?</div>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="pickRole('owner', 'Собственник бизнеса')">
+              <span>Собственник бизнеса</span><span class="mono">-&gt;</span>
+            </button>
+            <button type="button" class="quiz-opt" onclick="pickRole('manager', 'Руководитель / маркетолог')">
+              <span>Руководитель / маркетолог</span><span class="mono">-&gt;</span>
+            </button>
+            <button type="button" class="quiz-opt" onclick="pickRole('self', 'Веду соцсети сам')">
+              <span>Веду соцсети сам</span><span class="mono">-&gt;</span>
+            </button>
+            <button type="button" class="quiz-opt" onclick="pickRole('partner', 'Партнёр / агентство (15%)')">
+              <span>Партнёр / агентство (15%)</span><span class="mono">-&gt;</span>
+            </button>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="goStep(2)">&lt;- Назад</button>
+        </div>
+
+        <div class="quiz-step" id="q-step-4">
+          <div class="quiz-q">Оборот в месяц?</div>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="pickRevenue('under300', 'До 300 000 ₽')">
+              <span>До 300 000 ₽</span><span class="mono">-&gt;</span>
+            </button>
+            <button type="button" class="quiz-opt" onclick="pickRevenue('300to1000', '300 000 - 1 000 000 ₽')">
+              <span>300 000 - 1 000 000 ₽</span><span class="mono">-&gt;</span>
+            </button>
+            <button type="button" class="quiz-opt" onclick="pickRevenue('over1000', 'От 1 000 000 ₽')">
+              <span>От 1 000 000 ₽</span><span class="mono">-&gt;</span>
+            </button>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="goStep(3)">&lt;- Назад</button>
+        </div>
+
+        <div class="quiz-step" id="q-step-5">
+          <div class="quiz-q">Куда прислать 3 слайда?</div>
+          <div class="field">
+            <input type="text" id="q-name" placeholder="Ваше имя">
+          </div>
+          <div class="field">
+            <input type="text" id="q-contact" placeholder="Telegram (@ник) или телефон">
+          </div>
+          <label class="checkbox-row">
+            <input type="checkbox" id="q-consent">
+            <span>Даю <a href="consent.html" target="_blank" rel="noopener">согласие на обработку данных</a> и принимаю <a href="privacy.html" target="_blank" rel="noopener">Политику</a></span>
+          </label>
+          <button type="button" class="btn btn-lime btn-full" onclick="submitQuiz()">Получить 3 слайда</button>
+          <div style="margin-top:10px;">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="backFromStep5()">&lt;- Назад</button>
+          </div>
+        </div>
+
+        <div class="quiz-step" id="q-result">
+          <span class="result-badge" id="q-result-badge">Готово</span>
+          <h3 id="q-result-title" style="margin-bottom:8px;"></h3>
+          <p id="q-result-text" class="muted" style="color:#DCE2EB; margin-bottom:16px;"></p>
+          <a id="q-result-btn" href="https://t.me/karpov_razbor_bot" target="_blank" rel="noopener" class="btn btn-lime btn-full"></a>
+          <div style="margin-top:10px;">
+            <button type="button" class="btn btn-ghost btn-sm btn-full" onclick="resetQuiz()">Отправить ещё один запрос</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 05. ТАРИФЫ + УМНЫЙ КАЛЬКУЛЯТОР + СТАРТ СНИЗУ -->
-<section id="pricing" class="section section-soft">
+<!-- 04. ПОТЕРИ БЮДЖЕТА (КОРАЛЛОВО-КРАСНЫЙ АКЦЕНТ) -->
+<section id="pains" class="alt-bg">
   <div class="container">
-    <span class="section-eyebrow">Понятные пакеты</span>
-    <h2>Тарифы и удобный калькулятор под ваш объём</h2>
-    <p class="section-lead">При среднем чеке от 100 тыс. ₽ основной тариф окупается с <strong>одной сделки</strong> и выходит дешевле найма одного сотрудника.</p>
+    <div class="eyebrow danger">Потери бюджета</div>
+    <h2>Почему бюджет на контент уходит впустую</h2>
+
+    <div class="grid-2">
+      <div class="pain-card">
+        <div class="pain-head">
+          <span class="pain-num">01</span>
+          <div class="drop-bars" aria-hidden="true">
+            <span style="height:22px;"></span><span style="height:14px;"></span><span style="height:7px;"></span><span style="height:3px;"></span>
+          </div>
+        </div>
+        <h3>Реклама встала - поток заявок сразу ноль</h3>
+      </div>
+
+      <div class="pain-card">
+        <div class="pain-head">
+          <span class="pain-num">02</span>
+          <div class="drop-bars" aria-hidden="true">
+            <span style="height:20px;"></span><span style="height:13px;"></span><span style="height:8px;"></span><span style="height:4px;"></span>
+          </div>
+        </div>
+        <h3>Вечерами сами правите тексты за подрядчиков</h3>
+      </div>
+
+      <div class="pain-card">
+        <div class="pain-head">
+          <span class="pain-num">03</span>
+          <div class="drop-bars" aria-hidden="true">
+            <span style="height:22px;"></span><span style="height:19px;"></span><span style="height:5px;"></span><span style="height:3px;"></span>
+          </div>
+        </div>
+        <h3>Шутки собирают зевак, а касса пустая</h3>
+      </div>
+
+      <div class="pain-card">
+        <div class="pain-head">
+          <span class="pain-num">04</span>
+          <div class="drop-bars" aria-hidden="true">
+            <span style="height:18px;"></span><span style="height:9px;"></span><span style="height:3px;"></span><span style="height:3px;"></span>
+          </div>
+        </div>
+        <h3>Профиль молчит неделями - клиенты уходят</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05. ДО СЪЁМОК + РЕАЛЬНЫЕ СКРИНШОТЫ ДОКУМЕНТОВ -->
+<section id="prep">
+  <div class="container">
+    <div class="eyebrow">Подготовка до съёмок</div>
+    <h2>До съёмок разбираем 10-15 конкурентов</h2>
+
+    <div class="grid-4">
+      <div class="card">
+        <span class="step-pill">01</span>
+        <h3>Срез цен и доплат конкурентов</h3>
+      </div>
+      <div class="card">
+        <span class="step-pill">02</span>
+        <h3>Вопросы и страхи покупателей</h3>
+      </div>
+      <div class="card">
+        <span class="step-pill">03</span>
+        <h3>Отбор уже залетевших тем</h3>
+      </div>
+      <div class="card">
+        <span class="step-pill">04</span>
+        <h3>Упаковка шапки, закрепов и памятки</h3>
+      </div>
+    </div>
+
+    <div class="sub-section-head">Что вы получаете на руки до съёмок (нажмите, чтобы полистать):</div>
 
     <div class="grid-3">
-      <div class="price-card">
-        <div>
-          <span class="section-eyebrow" style="color:var(--ink-muted);">Тариф 01</span>
-          <h3>Присутствие</h3>
-          <div class="tier-essence">Суть: упакованный профиль и постоянный прогрев без съёмки Reels.</div>
-          <div class="price-val">29 990 ₽ <span>/ мес</span></div>
-          <ul class="check-list">
-            <li>Упаковка аккаунта + план на 30 дней</li>
-            <li><strong>6 каруселей</strong> или постов в ленту</li>
-            <li><strong>10 серий Историй</strong> с прогревом к покупке</li>
-            <li>Выкладка материалов по расписанию</li>
+      <button type="button" class="doc-card" onclick="openGalleryModal('research', 0)">
+        <div class="doc-thumb">
+          <img src="media/cases/market_prices.jpg" alt="Таблица разбора цен и условий конкурентов">
+          <span class="doc-badge">Открыть галерею</span>
+        </div>
+        <div class="doc-body">
+          <h3>Таблица разбора цен и условий конкурентов</h3>
+        </div>
+      </button>
+
+      <button type="button" class="doc-card" onclick="openGalleryModal('funnel', 0)">
+        <div class="doc-thumb">
+          <img src="media/cases/lead_magnet_6.jpg" alt="Готовая PDF-памятка для ваших покупателей">
+          <span class="doc-badge">Открыть галерею</span>
+        </div>
+        <div class="doc-body">
+          <h3>Готовая PDF-памятка для ваших покупателей</h3>
+        </div>
+      </button>
+
+      <button type="button" class="doc-card" onclick="openGalleryModal('carousel', 0)">
+        <div class="doc-thumb">
+          <img src="media/cases/ref_vs_carousel.jpg" alt="Дизайн каруселей и Stories под ваш стиль">
+          <span class="doc-badge">Открыть галерею</span>
+        </div>
+        <div class="doc-body">
+          <h3>Дизайн каруселей и Stories под ваш стиль</h3>
+        </div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- 06. ПРИМЕРЫ ВИДЕО 9:16 СО ЗВУКОМ -->
+<section id="videos" class="alt-bg">
+  <div class="container">
+    <div class="eyebrow">Реальные работы 9:16</div>
+    <h2>Живые примеры роликов со звуком</h2>
+
+    <div class="grid-4" style="margin-bottom:24px;">
+      <button type="button" class="video-card" onclick="openVideoModal('motion', 0)">
+        <img src="media/posters/v_xt_choice.jpg" alt="Живая съёмка на объекте XT TUNING">
+        <div class="video-shade"></div>
+        <div class="video-layer"><span class="video-tag">2 примера</span></div>
+        <div class="video-layer video-play" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 21 12 7 20 7 4"/></svg>
+        </div>
+        <div class="video-layer">
+          <div class="video-meta-title">Живая съёмка на объекте</div>
+          <div class="video-meta-sub">XT TUNING • CHLN</div>
+        </div>
+      </button>
+
+      <button type="button" class="video-card" onclick="openVideoModal('before_after', 0)">
+        <img src="media/posters/v_step_auto_ba.jpg" alt="Шторка Было - Стало STEP AUTO">
+        <div class="video-shade"></div>
+        <div class="video-layer"><span class="video-tag">0:26</span></div>
+        <div class="video-layer video-play" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 21 12 7 20 7 4"/></svg>
+        </div>
+        <div class="video-layer">
+          <div class="video-meta-title">Шторка «Было - Стало»</div>
+          <div class="video-meta-sub">STEP AUTO</div>
+        </div>
+      </button>
+
+      <button type="button" class="video-card" onclick="openVideoModal('avatar', 0)">
+        <img src="media/posters/v_dorofey_ai.jpg" alt="0 часов перед камерой по фото и голосу">
+        <div class="video-shade"></div>
+        <div class="video-layer"><span class="video-tag">2 примера</span></div>
+        <div class="video-layer video-play" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 21 12 7 20 7 4"/></svg>
+        </div>
+        <div class="video-layer">
+          <div class="video-meta-title">0 часов перед камерой</div>
+          <div class="video-meta-sub">По фото и голосу</div>
+        </div>
+      </button>
+
+      <button type="button" class="video-card" onclick="openVideoModal('brand', 0)">
+        <img src="media/posters/v_chln_sizes.jpg" alt="Экспертные и 3D-разборы STEP AUTO и CHLN">
+        <div class="video-shade"></div>
+        <div class="video-layer"><span class="video-tag">3 примера</span></div>
+        <div class="video-layer video-play" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 21 12 7 20 7 4"/></svg>
+        </div>
+        <div class="video-layer">
+          <div class="video-meta-title">Экспертные и 3D-разборы</div>
+          <div class="video-meta-sub">STEP AUTO 3D • CHLN</div>
+        </div>
+      </button>
+    </div>
+
+    <button type="button" class="btn btn-lime" onclick="goToQuiz()">Хочу такой же уровень - получить разбор</button>
+  </div>
+</section>
+
+<!-- 07. СЪЁМКА В МОСКВЕ И УДАЛЁННО -->
+<section id="shooting">
+  <div class="container">
+    <div class="eyebrow">Формат записи</div>
+    <h2>1 день съёмки без зубрёжки текста</h2>
+
+    <div class="grid-2">
+      <div class="card">
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <span class="pill-tag lime">Москва (в пределах города)</span>
+          <h3>Приезжает наш оператор</h3>
+          <ul class="clean-list">
+            <li>Петлички, стабилизатор и штатив</li>
+            <li>По 1-2 фразы живьём без зубрёжки</li>
+            <li>Студии и выезд за МКАД - отдельно</li>
           </ul>
         </div>
-        <button type="button" class="btn btn-outline-dark" style="width:100%;" onclick="openModal('Тариф «Присутствие» (29 990 ₽/мес)')">Выбрать «Присутствие»</button>
       </div>
 
-      <div class="price-card featured">
-        <div>
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-            <span class="section-eyebrow" style="margin:0;">Тариф 02</span>
-            <span class="hit-badge">ХИТ</span>
-          </div>
-          <h3>Оптимальный</h3>
-          <div class="tier-essence">Суть: полноценный отдел контента и стабильный поток заявок.</div>
-          <div class="price-val">59 990 ₽ <span>/ мес</span></div>
-          <ul class="check-list">
-            <li><strong>Анализ рынка и стратегия бесплатно</strong> (вместо 29 900 ₽)</li>
-            <li><strong>10 Reels под ключ</strong> (сценарии, монтаж, обложки)</li>
-            <li><strong>6 каруселей</strong> + <strong>12 серий Историй</strong></li>
-            <li>Выкладка + понятный отчёт по заявкам</li>
+      <div class="card">
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <span class="pill-tag">МО, Россия и весь мир</span>
+          <h3>Удалённо по памятке</h3>
+          <ul class="clean-list">
+            <li>Те же 15 или 25 Reels в месяц</li>
+            <li>Пошаговая памятка и покадровый план</li>
+            <li>Весь монтаж, звук и выкладка на нас</li>
           </ul>
         </div>
-        <button type="button" class="btn btn-primary" style="width:100%;" onclick="openModal('Тариф «Оптимальный» (59 990 ₽/мес)')">Выбрать «Оптимальный»</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08. 3 ФОРМАТА РАБОТЫ НА 30 ДНЕЙ -->
+<section id="formats" class="alt-bg">
+  <div class="container">
+    <div class="eyebrow">Состав работ на месяц</div>
+    <h2>3 формата работы на 30 дней</h2>
+    <p class="muted" style="margin:-10px 0 22px;">Точную смету открываем на 10-15 мин онлайн Тест-драйве.</p>
+
+    <div class="grid-3">
+      <div class="card">
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <span class="pill-tag">Формат 01</span>
+          <h3>«Присутствие»</h3>
+          <div class="format-subtitle">Без видео</div>
+          <ul class="clean-list">
+            <li>Упаковка и план 30 дней</li>
+            <li>6 каруселей / постов</li>
+            <li>10 серий Stories</li>
+            <li>Выкладка и статистика</li>
+          </ul>
+        </div>
+        <button type="button" class="btn btn-ghost btn-full" onclick="goToQuiz('«Присутствие»')">Узнать условия</button>
       </div>
 
-      <div class="price-card">
-        <div>
-          <span class="section-eyebrow" style="color:#d97706;">Тариф 03</span>
-          <h3>Максимальный</h3>
-          <div class="tier-essence">Суть: быстрый рост охватов сразу на двух площадках.</div>
-          <div class="price-val">99 990 ₽ <span>/ мес</span></div>
-          <ul class="check-list">
-            <li>Стратегия + готовый <strong>подарочный PDF-гайд для заявок</strong></li>
-            <li><strong>20 Reels под ключ</strong> (почти каждый будний день)</li>
-            <li><strong>10 каруселей</strong> + <strong>20 серий Историй</strong></li>
-            <li><strong>Бонус: адаптация и выпуск во 2-ю соцсеть</strong></li>
+      <div class="card featured">
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <span class="pill-tag lime">Формат 02 · Основной</span>
+          <h3>«Оптимальный»</h3>
+          <div class="format-subtitle">33 единицы / мес</div>
+          <ul class="clean-list">
+            <li>Разбор конкурентов и стратегия</li>
+            <li>1 день съёмки в Москве (или по памятке)</li>
+            <li>15 Reels (каждые 2 дня)</li>
+            <li>6 каруселей</li>
+            <li>12 серий Stories</li>
+            <li>Статистика каждые 7 дней</li>
           </ul>
         </div>
-        <button type="button" class="btn btn-outline-dark" style="width:100%;" onclick="openModal('Тариф «Максимальный» (99 990 ₽/мес)')">Выбрать «Максимальный»</button>
+        <button type="button" class="btn btn-lime btn-full" onclick="goToQuiz('«Оптимальный»')">Примерить формат</button>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <span class="pill-tag">Формат 03</span>
+          <h3>«Максимальный»</h3>
+          <div class="format-subtitle">Каждый день + сети</div>
+          <ul class="clean-list">
+            <li>Стратегия + PDF-памятка</li>
+            <li>2 дня съёмки в Москве (или по памятке)</li>
+            <li>25 Reels</li>
+            <li>8 каруселей</li>
+            <li>20 серий Stories</li>
+            <li>3 доп. соцсети или 4 статьи Дзен</li>
+          </ul>
+        </div>
+        <button type="button" class="btn btn-ghost btn-full" onclick="goToQuiz('«Максимальный»')">Обсудить формат</button>
       </div>
     </div>
 
-    <!-- Умный калькулятор -->
-    <div class="calc-wrap" id="calculator">
-      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:10px; margin-bottom:18px;">
-        <div>
-          <span class="section-eyebrow" style="margin-bottom:4px;">Удобный конструктор</span>
-          <h3 style="font-size:22px;">Соберите нужный объём и формат под себя</h3>
-        </div>
-        <span style="font-size:13px; color:var(--ink-muted);">Можно выбрать тариф и докупить ролики, только монтаж или только сценарии</span>
-      </div>
+    <div class="tags-bar">
+      <span>Доп. опции:</span>
+      <span class="tag-chip">5-6 соцсетей</span>
+      <span class="tag-chip">Threads</span>
+      <span class="tag-chip">Яндекс Дзен</span>
+      <span class="tag-chip">Автовыдача в Telegram</span>
+      <span class="tag-chip">Цифровой образ</span>
+    </div>
+  </div>
+</section>
 
-      <div class="calc-grid">
-        <div>
-          <div class="calc-group">
-            <div class="calc-step-label">Шаг 1. Выберите основу (или соберите с нуля)</div>
-            <div class="calc-tier-grid">
-              <button type="button" class="calc-tile" id="tile-custom" onclick="setBase('custom')">
-                <div class="calc-tile-title">Свой набор с нуля</div>
-                <div class="calc-tile-price">0 ₽ база</div>
-                <div class="calc-tile-sub">Только нужные ролики, монтаж или сценарии поштучно</div>
-              </button>
-              <button type="button" class="calc-tile" id="tile-presence" onclick="setBase('presence')">
-                <div class="calc-tile-title">Присутствие</div>
-                <div class="calc-tile-price">29 990 ₽ / мес</div>
-                <div class="calc-tile-sub">Упаковка + 6 каруселей + 10 серий Историй (без Reels)</div>
-              </button>
-              <button type="button" class="calc-tile active" id="tile-optimal" onclick="setBase('optimal')">
-                <div class="calc-tile-title">Оптимальный <span class="hit-badge" style="font-size:10px; padding:2px 7px;">ХИТ</span></div>
-                <div class="calc-tile-price">59 990 ₽ / мес</div>
-                <div class="calc-tile-sub">Стратегия 0 ₽ + 10 Reels под ключ + 6 каруселей + 12 Историй</div>
-              </button>
-              <button type="button" class="calc-tile" id="tile-max" onclick="setBase('max')">
-                <div class="calc-tile-title">Максимальный</div>
-                <div class="calc-tile-price">99 990 ₽ / мес</div>
-                <div class="calc-tile-sub">Стратегия + PDF-гайд + 20 Reels + 10 каруселей + 20 Историй + 2-я сеть</div>
-              </button>
-            </div>
+<!-- 09. PDF-ПАМЯТКА И ПАРТНЁРКА 15% -->
+<section id="magnet">
+  <div class="container">
+    <div class="eyebrow">Бесплатный материал и партнёрство</div>
+    <div class="strip-bar">
+      <h3>Бесплатная PDF-памятка: как получать заявки из Reels</h3>
+      <a href="https://t.me/karpov_razbor_bot?start=site_pdf" target="_blank" rel="noopener" class="btn btn-lime" style="flex-shrink:0;">Забрать в @karpov_razbor_bot</a>
+    </div>
+    <div class="strip-bar sub">
+      <span style="font-weight:700; font-size:14.5px;">Партнёрам и маркетологам: 15% с первого месяца за рекомендацию</span>
+      <a href="https://t.me/karpov_razbor_bot?start=site_partner" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" style="flex-shrink:0;">Условия 15%</a>
+    </div>
+  </div>
+</section>
 
-            <div class="calc-step-label">Шаг 2. Добавить Reels сверх тарифа (или поштучно)</div>
-            <div class="calc-mode-grid">
-              <button type="button" class="calc-chip-btn active" id="mode-full" onclick="setExtraType('full')">
-                Reels «под ключ»
-                <span>4 900 ₽/шт. • идея, сценарий, монтаж</span>
-              </button>
-              <button type="button" class="calc-chip-btn" id="mode-basic_montage" onclick="setExtraType('basic_montage')">
-                Только базовый монтаж
-                <span>2 900 ₽/шт. • ваш сценарий и видео</span>
-              </button>
-              <button type="button" class="calc-chip-btn" id="mode-motion_montage" onclick="setExtraType('motion_montage')">
-                Сложный монтаж с графикой
-                <span>4 900 ₽/шт. • титры, эффекты, звук</span>
-              </button>
-              <button type="button" class="calc-chip-btn" id="mode-script" onclick="setExtraType('script')">
-                Только сценарии Reels
-                <span>1 900 ₽/шт. • от 10 шт. по 1 500 ₽</span>
-              </button>
-            </div>
+<!-- 10. ОСНОВАТЕЛЬ, ДОГОВОР И 5 ВОПРОСОВ -->
+<section id="faq" class="alt-bg">
+  <div class="container">
+    <div class="eyebrow">Договор и гарантии</div>
+    <h2>Договор ИП, 2 круга правок, права ваши</h2>
 
-            <div class="stepper-row">
-              <div style="font-size:13.5px; font-weight:700;">Сколько доп. штук:</div>
-              <div class="stepper-ctrl">
-                <button type="button" class="stepper-btn" onclick="changeExtraQty(-1)">-</button>
-                <span class="stepper-val" id="extra-qty-val">0</span>
-                <button type="button" class="stepper-btn" onclick="changeExtraQty(1)">+</button>
-              </div>
-              <div class="preset-row">
-                <button type="button" class="preset-btn active" id="pre-0" onclick="setExtraQty(0)">0</button>
-                <button type="button" class="preset-btn" id="pre-5" onclick="setExtraQty(5)">+5</button>
-                <button type="button" class="preset-btn" id="pre-10" onclick="setExtraQty(10)">+10</button>
-                <button type="button" class="preset-btn" id="pre-20" onclick="setExtraQty(20)">+20</button>
-                <button type="button" class="preset-btn" id="pre-30" onclick="setExtraQty(30)">+30</button>
-              </div>
-            </div>
-
-            <div style="margin-top:10px;">
-              <button type="button" class="preset-btn" style="width:100%; padding:8px; text-align:left;" onclick="toggleMoreContent()">
-                + Добавить отдельно карусели (3 000 ₽), серии Историй (2 000 ₽) или стратегию (29 900 ₽) ▾
-              </button>
-              <div id="more-content-panel" class="calc-subpanel">
-                <div class="calc-option">
-                  <label>Доп. дизайнерские карусели (до 8 слайдов, 3 000 ₽)</label>
-                  <div class="stepper-ctrl">
-                    <button type="button" class="stepper-btn" onclick="changeOther('carousels', -1)">-</button>
-                    <span class="stepper-val" id="qty-carousels">0</span>
-                    <button type="button" class="stepper-btn" onclick="changeOther('carousels', 1)">+</button>
-                  </div>
-                </div>
-                <div class="calc-option">
-                  <label>Доп. серии Историй (до 6 слайдов, 2 000 ₽)</label>
-                  <div class="stepper-ctrl">
-                    <button type="button" class="stepper-btn" onclick="changeOther('stories', -1)">-</button>
-                    <span class="stepper-val" id="qty-stories">0</span>
-                    <button type="button" class="stepper-btn" onclick="changeOther('stories', 1)">+</button>
-                  </div>
-                </div>
-                <div class="calc-option" id="row-strategy">
-                  <label><input type="checkbox" id="opt-strategy" onchange="recalc()"> Отдельный разбор рынка и стратегия (разово)</label>
-                  <strong>+29 900 ₽</strong>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="calc-group" style="margin-bottom:0;">
-            <div class="calc-step-label">Шаг 3. Кто снимает видео и доп. площадки</div>
-            <div class="calc-shoot-grid">
-              <button type="button" class="calc-chip-btn active" id="shoot-self" onclick="setShootMode('self')">
-                Сам / ваши фото и видео
-                <span>0 ₽ доплат</span>
-              </button>
-              <button type="button" class="calc-chip-btn" id="shoot-avatar" onclick="setShootMode('avatar')">
-                Цифровой двойник
-                <span>от 19 900 ₽ разово</span>
-              </button>
-              <button type="button" class="calc-chip-btn" id="shoot-crew" onclick="setShootMode('crew')">
-                Выезд в Москве
-                <span>от 14 900 ₽ смена</span>
-              </button>
-            </div>
-
-            <div id="sub-avatar" class="calc-subpanel">
-              <div class="calc-option"><label><input type="radio" name="avatar_type" value="19900" checked onchange="recalc()"> Удалённо (по вашему фото и голосу или 1 записи)</label><strong>+19 900 ₽ разово</strong></div>
-              <div class="calc-option"><label><input type="radio" name="avatar_type" value="49900" onchange="recalc()"> Под ключ в Москве (студия 2 ч, камера, свет)</label><strong>+49 900 ₽ разово</strong></div>
-            </div>
-
-            <div id="sub-crew" class="calc-subpanel">
-              <div class="calc-option"><label><input type="radio" name="crew_type" value="14900" checked onchange="recalc()"> iPhone со светом: полусмена 2-3 ч (до 4-5 Reels)</label><strong>+14 900 ₽ разово</strong></div>
-              <div class="calc-option"><label><input type="radio" name="crew_type" value="27900" onchange="recalc()"> iPhone со светом: полная смена 7-8 ч (10-12 Reels)</label><strong>+27 900 ₽ разово</strong></div>
-              <div class="calc-option"><label><input type="radio" name="crew_type" value="24900" onchange="recalc()"> Проф. камера: полусмена до 4 ч (до 4-5 Reels)</label><strong>+24 900 ₽ разово</strong></div>
-              <div class="calc-option"><label><input type="radio" name="crew_type" value="49900" onchange="recalc()"> Проф. камера: полная смена 8-10 ч (10-12 Reels)</label><strong>+49 900 ₽ разово</strong></div>
-            </div>
-
-            <div style="margin-top:10px;">
-              <div class="calc-option"><label><input type="checkbox" id="opt-multi1" onchange="toggleMulti(1)"> +1 доп. соцсеть (Telegram / ВК / Shorts)</label><strong id="price-multi1">+4 900 ₽/мес</strong></div>
-              <div class="calc-option"><label><input type="checkbox" id="opt-multi4" onchange="toggleMulti(4)"> Все сети сразу (Telegram + ВК + Shorts + Threads)</label><strong>+9 900 ₽/мес</strong></div>
-              <div class="calc-option"><label><input type="checkbox" id="opt-prepay3" onchange="recalc()"> Предоплата сразу за 3 месяца</label><strong>-10% к ведению</strong></div>
-              <div class="calc-option"><label><input type="checkbox" id="opt-credit" onchange="recalc()"> Зачёт «Стратегического старта» в 1-й месяц</label><strong>-14 900 ₽</strong></div>
-              <div class="calc-option"><label><input type="checkbox" id="opt-b2b" onchange="recalc()"> Оплата на расчётный счёт ИП/ООО</label><strong>+10%</strong></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="calc-total-box">
+    <div class="grid-founder">
+      <div class="card">
+        <div class="founder-top">
+          <img class="founder-photo" src="media/dmitrij_portrait.jpg" alt="Дмитрий Карпов, основатель KARPOV PRODUCTION">
           <div>
-            <span class="section-eyebrow">Ваш итоговый расчёт</span>
-            <div style="margin-bottom:8px; font-size:13.5px; color:var(--ink-muted);">Ежемесячно: <strong id="calc-monthly" style="display:block; font-size:26px; color:var(--ink);">59 990 ₽/мес</strong></div>
-            <div style="margin-bottom:10px; font-size:13.5px; color:var(--ink-muted);">Разовые опции: <strong id="calc-onetime" style="display:block; font-size:20px; color:var(--ink);">0 ₽</strong></div>
-            <div style="border-top:1px solid #cbd5e1; padding-top:10px; font-size:13.5px; color:var(--ink-muted);">К оплате за 1-й месяц: <strong id="calc-first" style="display:block; font-size:32px; color:var(--blue);">59 990 ₽</strong></div>
-
-            <div id="calc-breakdown" class="calc-breakdown"></div>
-            <div id="calc-hint" style="font-size:12.5px; color:var(--green); font-weight:600;"></div>
-            <div id="calc-warn" class="calc-warn"></div>
-
-            <div id="smart-tip" class="smart-tip">
-              <strong style="display:block; margin-bottom:4px;">💡 Подсказка: можно выгоднее!</strong>
-              <div id="smart-tip-text"></div>
-              <button type="button" class="smart-tip-btn" id="smart-tip-btn" onclick="applyBestDeal()">Применить выгодный вариант</button>
-            </div>
+            <h3>Дмитрий Карпов</h3>
+            <div class="muted" style="margin:3px 0 8px;">Основатель KARPOV PRODUCTION</div>
+            <div style="font-size:14px; color:#DCE2EB;">«До оплаты разбираем конкурентов и показываем макет вашей страницы».</div>
           </div>
-
-          <button type="button" class="btn btn-primary" style="width:100%; margin-top:16px;" onclick="openModalWithCalc()">Зафиксировать расчёт и забрать разбор</button>
+        </div>
+        <div class="btn-row">
+          <a href="https://t.me/frankiemoor" target="_blank" rel="noopener" class="btn btn-lime btn-sm">@frankiemoor</a>
+          <a href="tel:+79649999443" class="btn btn-ghost btn-sm">+7 964 999-94-43</a>
         </div>
       </div>
-    </div>
 
-    <!-- Безопасный вход: Стратегический старт -->
-    <div class="start-strip">
-      <div style="max-width:740px;">
-        <div style="font-size:12px; font-weight:800; letter-spacing:0.06em; text-transform:uppercase; color:#fbbf24; margin-bottom:4px;">Сомневаетесь заходить сразу на месяц? Проверьте нас за 72 часа</div>
-        <div style="font-size:20px; font-weight:800; margin-bottom:6px;">«Стратегический старт»: <span style="color:#fbbf24;">14 900 ₽</span> <span style="font-size:14px; color:#94a3b8; text-decoration:line-through; font-weight:500;">19 900 ₽</span></div>
-        <p style="font-size:14px; color:#cbd5e1;">Глубокий анализ рынка и конкурентов + готовая стратегия продаж + план на 30 дней + 10 сценариев Reels. <strong style="color:#fff;">100% суммы зачитываются в 1-й месяц ведения за 7 дней.</strong></p>
-      </div>
-      <button type="button" class="btn btn-primary" onclick="openModal('Бронь «Стратегического старта» за 14 900 ₽')">Начать с 14 900 ₽</button>
-    </div>
-  </div>
-</section>
-
-<!-- 06. КОРОТКИЕ ОТВЕТЫ НА ВОПРОСЫ -->
-<section id="faq" class="section">
-  <div class="container">
-    <span class="section-eyebrow">Частые вопросы</span>
-    <h2>Коротко о главном</h2>
-
-    <div class="grid-2" style="margin-top:20px;">
-      <div class="card">
-        <h3>Сработает в узкой теме или не в Москве?</h3>
-        <p>Да. Работаем по всей РФ: разбираем конкурентов и подбираем подачу строго под ваш город, чек и реальный продукт.</p>
-      </div>
-      <div class="card">
-        <h3>Если уже снято много видео на точке?</h3>
-        <p>Сразу пересобираем ваши старые видео из телефона под цепляющее начало и титры без лишних съёмок.</p>
-      </div>
-      <div class="card">
-        <h3>Как не запутаетесь в наших ценах и сроках?</h3>
-        <p>Перед стартом записываем все ваши реальные цены, сроки и факты о компании, чтобы в сценариях и постах не было ни одной выдумки.</p>
-      </div>
-      <div class="card">
-        <h3>Правки, сроки и оплата по счёту?</h3>
-        <p>Сдаём материалы готовыми пачками на 1-2 недели вперёд, 2 круга правок бесплатно, есть оплата на счёт ИП/ООО (+10%).</p>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>1. Сработает ли в узкой нише?</summary>
+          <div class="faq-body">До оплаты проверяем спрос и ролики конкурентов именно в вашей нише. Ролики также дублируются в ВК, YouTube Shorts, Telegram, TikTok и Дзен.</div>
+        </details>
+        <details class="faq-item">
+          <summary>2. Не перепутаете цены и детали?</summary>
+          <div class="faq-body">Фиксируем паспорт ваших цен и условий под запись. Сдаём материалы на проверку пачками на 1-2 недели вперёд.</div>
+        </details>
+        <details class="faq-item">
+          <summary>3. Кто отвечает клиентам в чатах?</summary>
+          <div class="faq-body">Переписку ведёт ваша сторона. Мы настраиваем понятную ссылку в шапке и при желании автовыдачу памятки в Telegram.</div>
+        </details>
+        <details class="faq-item">
+          <summary>4. Сколько правок и чьи права?</summary>
+          <div class="faq-body">2 бесплатных круга правок на каждый материал по договору. Все права на ролики и макеты переходят вам навсегда.</div>
+        </details>
+        <details class="faq-item">
+          <summary>5. Работаете с ИП и ООО по счёту?</summary>
+          <div class="faq-body">Да, по договору ИП с закрывающими актами и ЭДО, безнал на расчётный счёт.</div>
+        </details>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 07. ФИНАЛЬНЫЙ ЗАХВАТ -->
-<section id="lead" class="section section-dark">
+<!-- 11. ФИНАЛЬНЫЙ ШАГ -->
+<section id="final-action">
   <div class="container">
-    <span class="section-eyebrow">Первый шаг (0 ₽)</span>
-    <h2>Заберите бесплатный 3-минутный видеоразбор вашей ниши</h2>
-    <p class="section-lead">Получите на руки: <strong style="color:#fff;">3</strong> примера роликов ваших конкурентов с заявками • <strong style="color:#fff;">2</strong> ошибки вашего профиля • <strong style="color:#fff;">1</strong> готовый сценарий под ваш чек.</p>
-
-    <div class="grid-2" style="align-items:stretch;">
-      <div class="form-card">
-        <h3 style="font-size:20px; margin-bottom:16px;">Заявка на видеоразбор</h3>
-        <form onsubmit="submitMainForm(event)">
-          <div class="form-field">
-            <label for="m-niche">1. Чем занимаетесь и главный товар/услуга *</label>
-            <input id="m-niche" type="text" required placeholder="Например: производство мебели / детейлинг / клиника">
-          </div>
-          <div class="form-field">
-            <label for="m-link">2. Ссылка на Instagram или сайт *</label>
-            <input id="m-link" type="text" required placeholder="@профиль или ссылка">
-          </div>
-          <div class="form-field">
-            <label for="m-check">3. Средний чек и как удобно снимать *</label>
-            <select id="m-check" required>
-              <option value="">Выберите вариант...</option>
-              <option>Чек от 50 000 ₽ • Готов сниматься сам</option>
-              <option>Чек от 50 000 ₽ • Нужен цифровой двойник / работа по фото</option>
-              <option>Нужен сразу «Стратегический старт» за 14 900 ₽</option>
-            </select>
-          </div>
-          <div class="form-field">
-            <label for="m-tg">Telegram или телефон для отправки разбора *</label>
-            <input id="m-tg" type="text" required placeholder="@username или +7 ...">
-          </div>
-          <button type="submit" class="btn btn-primary" style="width:100%;">Получить видеоразбор + 1 сценарий</button>
-          <div id="m-status" class="form-status"></div>
-        </form>
-      </div>
-
-      <div class="founder-card">
-        <div>
-          <div style="display:flex; align-items:center; gap:14px; margin-bottom:16px;">
-            <div class="avatar-monogram">ДК</div>
-            <div>
-              <div style="font-size:18px; font-weight:800; color:#fff;">Дмитрий Карпов</div>
-              <div style="font-size:13.5px; color:#94a3b8;">Руководитель KARPOV PRODUCTION / CONTENT OS</div>
-            </div>
-          </div>
-          <p style="font-size:15px; color:#cbd5e1; margin-bottom:18px;">Работаем в Москве (выездные съёмки) и удалённо по всей РФ. Не берём инфобизнес без твёрдого продукта и проекты с чеком 500 ₽.</p>
-          <div style="display:flex; flex-direction:column; gap:12px;">
-            <a href="https://t.me/frankiemoor" class="btn btn-primary" style="width:100%;">Написать в Telegram: @frankiemoor</a>
-            <a href="tel:+79649999443" class="btn btn-outline-light" style="width:100%;">Позвонить / WhatsApp / TG: +7 964 999-94-43</a>
-          </div>
-        </div>
-        <div style="border-top:1px solid var(--border-dark); padding-top:14px; font-size:13px; color:#94a3b8;">
-          2 круга правок бесплатно • Сдача готовыми пачками на 1-2 недели • Оплата напрямую или на счёт ИП/ООО (+10%)
-        </div>
+    <div class="strip-bar" style="padding:28px 26px; background:linear-gradient(135deg, rgba(200,255,46,0.09), var(--card) 55%);">
+      <h2 style="margin-bottom:0;">Получите разбор вашей страницы на 3 слайдах</h2>
+      <div class="btn-row" style="flex-shrink:0;">
+        <button type="button" class="btn btn-lime" onclick="goToQuiz()">Пройти опрос за 30 сек</button>
+        <a href="https://t.me/frankiemoor" target="_blank" rel="noopener" class="btn btn-ghost">Telegram @frankiemoor</a>
       </div>
     </div>
   </div>
 </section>
 
 <footer>
-  <div class="container" style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px;">
-    <div><strong style="color:#fff;">CONTENT OS • KARPOV PRODUCTION</strong>, Москва и вся РФ</div>
-    <div style="display:flex; flex-wrap:wrap; gap:16px;">
-      <a href="#marketing">Анализ рынка</a>
-      <a href="#cases">Примеры работ</a>
-      <a href="#calculator">Калькулятор</a>
-      <a href="javascript:void(0)" onclick="openModal('Подписка на полезные разборы для бизнеса')">Полезные разборы для бизнеса</a>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <strong style="color:var(--text);">KARPOV PRODUCTION</strong> · ИП Карпов Дмитрий Владимирович · ИНН 645207077868 · ОГРНИП 322645700010076
+        <div style="margin-top:6px;">
+          <a href="tel:+79649999443">+7 964 999-94-43</a> ·
+          <a href="https://t.me/frankiemoor" target="_blank" rel="noopener">@frankiemoor</a> ·
+          <a href="mailto:karpovproductionspace@yandex.ru">karpovproductionspace@yandex.ru</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-links">
+          <a href="https://www.instagram.com/karpov_prod/" target="_blank" rel="noopener">Instagram*</a>
+          <a href="https://t.me/karpov_production" target="_blank" rel="noopener">Telegram</a>
+          <a href="https://www.youtube.com/@karpovproduction" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://vk.ru/karpovprod" target="_blank" rel="noopener">ВК</a>
+          <a href="https://dzen.ru/karpov_prod" target="_blank" rel="noopener">Дзен</a>
+        </div>
+      </div>
     </div>
+
+    <div class="footer-links">
+      <a href="privacy.html">Политика обработки данных</a>
+      <a href="consent.html">Согласие 152-ФЗ</a>
+      <a href="#articles" onclick="openArticlesNote(event)">Статьи для бизнеса</a>
+    </div>
+
+    <p class="legal-footnote">*Компания Meta Platforms Inc. (Instagram, Threads) признана экстремистской организацией и запрещена на территории РФ.</p>
   </div>
 </footer>
 
-<!-- ЛИПКАЯ КНОПКА НА ТЕЛЕФОНЕ -->
-<div class="sticky-mobile-cta">
-  <div style="font-size:12.5px; line-height:1.2;">
-    <strong style="display:block;">Видеоразбор ниши</strong>
-    <span style="color:#94a3b8;">3 примера + 1 сценарий (0 ₽)</span>
+<div class="mobile-sticky">
+  <div class="mobile-sticky-text">
+    Разбор профиля
+    <span>3 слайда бесплатно</span>
   </div>
-  <button type="button" class="btn btn-primary" style="padding:9px 14px; font-size:13px; white-space:nowrap;" onclick="openModal('Быстрая заявка с мобильного экрана')">Забрать</button>
+  <button type="button" class="btn btn-lime btn-sm" onclick="goToQuiz()">Пройти опрос</button>
 </div>
 
-<!-- 2-ШАГОВОЕ МОДАЛЬНОЕ ОКНО ЗАЯВКИ -->
-<div id="lead-modal" class="modal-backdrop">
-  <div class="modal-window">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-      <span class="section-eyebrow" style="margin:0;">Быстрая заявка</span>
-      <button type="button" class="btn btn-outline-dark" style="padding:5px 10px; font-size:12px;" onclick="closeModal()">✕ Закрыть</button>
+<!-- МОДАЛЬНОЕ ОКНО ДЛЯ ВИДЕО 9:16 И ГАЛЕРЕИ ДОКУМЕНТОВ -->
+<div id="media-modal" class="modal-bg" onclick="if(event.target.id==='media-modal') closeMediaModal()">
+  <div class="modal-card">
+    <div class="modal-head">
+      <span id="mmodal-title" class="modal-title">Пример работы</span>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="closeMediaModal()">Закрыть</button>
     </div>
-    <h3 id="modal-title" style="font-size:20px; margin-bottom:14px;">Заявка</h3>
-    <form onsubmit="submitModalForm(event)">
-      <div class="form-field">
-        <label>Шаг 1: Чем занимаетесь и ссылка на Instagram / сайт *</label>
-        <input id="modal-niche" type="text" required placeholder="Например: автосервис в Москве, @account">
-      </div>
-      <div class="form-field">
-        <label>Шаг 2: Telegram или телефон для ответа *</label>
-        <input id="modal-contact" type="text" required placeholder="@username или +7 ...">
-      </div>
-      <div id="modal-calc-summary" style="font-size:13px; color:var(--blue); font-weight:600; margin-bottom:14px;"></div>
-      <button type="submit" class="btn btn-primary" style="width:100%;">Отправить заявку</button>
-      <div id="modal-status" class="form-status"></div>
-    </form>
-  </div>
-</div>
-
-<!-- МОДАЛКА ЖИВЫХ ВИДЕО И ГАЛЕРЕИ СЛАЙДОВ -->
-<div id="media-modal" class="modal-backdrop">
-  <div class="modal-window modal-media-window">
-    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
-      <span id="mmodal-title" style="font-size:13px; font-weight:800; color:#60a5fa; text-transform:uppercase;">Пример работы</span>
-      <button type="button" class="btn btn-outline-light" style="padding:5px 10px; font-size:12px;" onclick="closeMediaModal()">✕ Закрыть</button>
-    </div>
-
     <div id="mmodal-tabs" class="media-tabs"></div>
-
-    <div class="media-stage" id="mmodal-stage"></div>
-
-    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-      <p id="mmodal-desc" style="font-size:13.5px; color:#cbd5e1; flex:1; min-width:200px;"></p>
+    <div id="mmodal-stage" class="media-stage"></div>
+    <div class="modal-foot">
+      <p id="mmodal-desc" class="modal-desc"></p>
       <div id="mmodal-nav" style="display:none; gap:8px;">
-        <button type="button" class="btn btn-outline-light" style="padding:7px 12px; font-size:12.5px;" onclick="stepMedia(-1)">← Назад</button>
-        <button type="button" class="btn btn-outline-light" style="padding:7px 12px; font-size:12.5px;" onclick="stepMedia(1)">Дальше →</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="stepMedia(-1)">&lt;- Назад</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="stepMedia(1)">Дальше -&gt;</button>
       </div>
     </div>
-
-    <button type="button" class="btn btn-primary" style="width:100%;" onclick="closeMediaModal(); openModal('Хочу такой же формат под свой бизнес (разбор 0 ₽)');">Хочу так же, забрать разбор (0 ₽)</button>
+    <div style="margin-top:14px;">
+      <button type="button" class="btn btn-lime btn-full" onclick="closeMediaModal(); goToQuiz();">Хочу такой же уровень - пройти опрос</button>
+    </div>
   </div>
 </div>
 
 <script>
-  const REMOTE_MEDIA_BASE = 'https://dmikarpov-sar-ui.github.io/content-os-preview/';
-  function resolveMedia(relPath) {
-    if (!relPath) return '';
-    if (window.location.protocol === 'file:') {
-      return REMOTE_MEDIA_BASE + relPath;
+  /* ---------- Квиз ---------- */
+  const quizState = {
+    step: 1, selectedFormat: '', link: '', geo: '', roleKey: '', roleLabel: '',
+    revenueKey: '', revenueLabel: '', name: '', contact: ''
+  };
+
+  function goToQuiz(formatName) {
+    if (formatName) {
+      quizState.selectedFormat = formatName;
+      const pill = document.getElementById('quiz-format-pill');
+      pill.textContent = 'Ориентир: ' + formatName;
+      pill.classList.add('visible');
     }
-    return relPath;
+    const target = document.getElementById('quiz');
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(function () {
+      if (quizState.step === 1) {
+        const input = document.getElementById('q-link');
+        if (input) input.focus({ preventScroll: true });
+      }
+    }, 400);
   }
 
-  // Hydrate all static posters and PDF links on load
-  document.querySelectorAll('[data-media-src]').forEach((el) => {
-    el.src = resolveMedia(el.getAttribute('data-media-src'));
-  });
-  document.querySelectorAll('[data-media-href]').forEach((el) => {
-    el.href = resolveMedia(el.getAttribute('data-media-href'));
-  });
+  function showError(msg) {
+    const el = document.getElementById('quiz-error');
+    el.textContent = msg || '';
+    el.classList.toggle('show', Boolean(msg));
+  }
 
+  function goStep(stepNum) {
+    showError('');
+    quizState.step = stepNum;
+    ['q-step-1', 'q-step-2', 'q-step-3', 'q-step-4', 'q-step-5', 'q-result'].forEach(function (id) {
+      document.getElementById(id).classList.remove('active');
+    });
+    document.getElementById('q-step-' + stepNum).classList.add('active');
+    const isShortPath = (quizState.roleKey === 'self' || quizState.roleKey === 'partner') && stepNum === 5;
+    const totalSteps = isShortPath ? 4 : 5;
+    const displayStep = isShortPath ? 4 : stepNum;
+    const percent = isShortPath ? 90 : Math.min(stepNum * 20, 95);
+    document.getElementById('quiz-step-label').textContent = 'Шаг ' + displayStep + ' из ' + totalSteps;
+    document.getElementById('quiz-step-percent').textContent = percent + '%';
+    document.getElementById('quiz-progress').style.width = percent + '%';
+  }
+
+  function nextFromStep1() {
+    const val = document.getElementById('q-link').value.trim();
+    if (!val) {
+      showError('Укажите ссылку на профиль, сайт или просто напишите нишу и город.');
+      return;
+    }
+    quizState.link = val;
+    goStep(2);
+  }
+
+  function pickGeo(label) { quizState.geo = label; goStep(3); }
+
+  function pickRole(key, label) {
+    quizState.roleKey = key;
+    quizState.roleLabel = label;
+    if (key === 'self' || key === 'partner') {
+      quizState.revenueKey = 'skipped';
+      quizState.revenueLabel = 'Пропущен';
+      goStep(5);
+    } else {
+      goStep(4);
+    }
+  }
+
+  function pickRevenue(key, label) {
+    quizState.revenueKey = key;
+    quizState.revenueLabel = label;
+    goStep(5);
+  }
+
+  function backFromStep5() {
+    goStep((quizState.roleKey === 'self' || quizState.roleKey === 'partner') ? 3 : 4);
+  }
+
+  function submitQuiz() {
+    const name = document.getElementById('q-name').value.trim();
+    const contact = document.getElementById('q-contact').value.trim();
+    const consent = document.getElementById('q-consent').checked;
+    if (!name || !contact) { showError('Заполните имя и контакт для отправки 3 слайдов.'); return; }
+    if (!consent) { showError('Поставьте галочку согласия на обработку данных.'); return; }
+
+    showError('');
+    quizState.name = name;
+    quizState.contact = contact;
+
+    let route = 'ab';
+    if (quizState.roleKey === 'partner') route = 'partner';
+    else if (quizState.roleKey === 'self' || quizState.revenueKey === 'under300') route = 'c';
+
+    window.__lastQuizPayload = {
+      route: route,
+      source_page: window.location.pathname,
+      utm: window.location.search,
+      selected_format: quizState.selectedFormat,
+      link: quizState.link,
+      geo: quizState.geo,
+      role: quizState.roleLabel,
+      revenue: quizState.revenueLabel,
+      name: quizState.name,
+      contact: quizState.contact,
+      consent_152fz: true
+    };
+
+    ['q-step-1', 'q-step-2', 'q-step-3', 'q-step-4', 'q-step-5'].forEach(function (id) {
+      document.getElementById(id).classList.remove('active');
+    });
+    document.getElementById('q-result').classList.add('active');
+    document.getElementById('quiz-step-label').textContent = 'Готово';
+    document.getElementById('quiz-step-percent').textContent = '100%';
+    document.getElementById('quiz-progress').style.width = '100%';
+
+    const badge = document.getElementById('q-result-badge');
+    const title = document.getElementById('q-result-title');
+    const text = document.getElementById('q-result-text');
+    const btn = document.getElementById('q-result-btn');
+
+    if (route === 'ab') {
+      badge.textContent = 'Принято в работу';
+      title.textContent = 'Ссылку получили!';
+      text.textContent = 'В течение рабочего дня пришлём 3 слайда разбора в Telegram и предложим время на 10-15 мин онлайн Тест-драйв. Пока ждёте, заберите бесплатную PDF-памятку в боте.';
+      btn.textContent = 'Забрать PDF-памятку в @karpov_razbor_bot';
+      btn.href = 'https://t.me/karpov_razbor_bot?start=site_ab';
+    } else if (route === 'c') {
+      badge.textContent = 'Быстрый старт';
+      title.textContent = 'Спасибо за ответы!';
+      text.textContent = 'На этом этапе выгоднее быстро запустить первые обращения своими силами. Переходите в бота: скачаете бесплатную PDF-памятку и заберёте спецпредложение на 10 готовых сценариев Reels под вашу нишу.';
+      btn.textContent = 'Открыть @karpov_razbor_bot';
+      btn.href = 'https://t.me/karpov_razbor_bot?start=site_c';
+    } else {
+      badge.textContent = 'Партнёрка 15%';
+      title.textContent = 'Условия партнёрки ждут в Telegram';
+      text.textContent = 'В боте сразу откроются условия выплаты 15% с первого оплаченного месяца клиента и прямой контакт Дмитрия.';
+      btn.textContent = 'Открыть условия 15% в боте';
+      btn.href = 'https://t.me/karpov_razbor_bot?start=site_partner';
+    }
+  }
+
+  function resetQuiz() {
+    quizState.link = ''; quizState.geo = ''; quizState.roleKey = ''; quizState.revenueKey = '';
+    document.getElementById('q-link').value = '';
+    document.getElementById('q-name').value = '';
+    document.getElementById('q-contact').value = '';
+    document.getElementById('q-consent').checked = false;
+    goStep(1);
+  }
+
+  /* ---------- Видео 9:16 и Галерея документов ---------- */
   const VIDEO_PACKS = {
-    hero_show: [
-      {
-        label: 'STEP AUTO: 3D-разбор авто (0:37)',
-        src: 'media/v_step_auto_v4.mp4',
-        poster: 'media/posters/v_step_auto_v4.jpg',
-        desc: 'Плотный темп, 3D-карточки сравнения автомобилей, титры и чистая речь без затянутых пауз.'
-      }
+    hero: [
+      { label: 'STEP AUTO · 3D-разбор (0:37)', src: 'media/v_step_auto_v4.mp4', poster: 'media/posters/v_step_auto_v4.jpg', desc: 'Плотный темп, 3D-карточки сравнения автомобилей, титры и чистый студийный звук.' }
     ],
     motion: [
-      {
-        label: 'XT TUNING: живой выезд (1:05)',
-        src: 'media/v_xt_choice.mp4',
-        poster: 'media/posters/v_xt_choice.jpg',
-        desc: 'Живая съёмка на точке клиента: диалог в сервисе и салоне авто с чистым звуком и динамикой.'
-      },
-      {
-        label: 'CHLN: разбор стиля (0:55)',
-        src: 'media/v_chln_nba.mp4',
-        poster: 'media/posters/v_chln_nba.jpg',
-        desc: 'Разговорный ролик в студии с историческими вставками, титрами и бодрым ритмом.'
-      }
+      { label: 'XT TUNING (1:05)', src: 'media/v_xt_choice.mp4', poster: 'media/posters/v_xt_choice.jpg', desc: 'Живая съёмка в техцентре и салоне авто: чистый звук и динамичный монтаж.' },
+      { label: 'CHLN (0:55)', src: 'media/v_chln_nba.mp4', poster: 'media/posters/v_chln_nba.jpg', desc: 'Разговорный ролик в студии с наглядными вставками и титрами.' }
     ],
     before_after: [
-      {
-        label: 'Было → Стало (0:26)',
-        src: 'media/v_step_auto_ba.mp4',
-        poster: 'media/posters/v_step_auto_ba.jpg',
-        desc: 'Один и тот же ролик и одна речь: красное «БЫЛО» без графики против зелёного «СТАЛО» с полным оформлением и чистым звуком 48 кГц.'
-      }
+      { label: 'STEP AUTO · Было - Стало (0:26)', src: 'media/v_step_auto_ba.mp4', poster: 'media/posters/v_step_auto_ba.jpg', desc: 'Один и тот же исходник: сырая запись против нашей упаковки с 3D-графикой и чистым звуком.' }
     ],
     avatar: [
-      {
-        label: 'Мебель: по фото и голосу (0:49)',
-        src: 'media/v_dorofey_ai.mp4',
-        poster: 'media/posters/v_dorofey_ai.jpg',
-        desc: '0 часов съёмок: взяли фото владельца, фото мебели и голосовое из Telegram. Сцена на листе МДФ с пилой сделана полностью без камеры.'
-      },
-      {
-        label: 'Дизайн интерьеров: по фото (0:35)',
-        src: 'media/v_leysan_ai.mp4',
-        poster: 'media/posters/v_leysan_ai.jpg',
-        desc: '0 часов съёмок: из фото дизайнера в Telegram, фото строек и одного голосового получился полноценный экспертный ролик.'
-      }
+      { label: 'Мебель на заказ (0:49)', src: 'media/v_dorofey_ai.mp4', poster: 'media/posters/v_dorofey_ai.jpg', desc: '0 часов перед камерой: ролик собран по фото объектов и образцу голоса.' },
+      { label: 'Дизайн интерьеров (0:35)', src: 'media/v_leysan_ai.mp4', poster: 'media/posters/v_leysan_ai.jpg', desc: '0 часов перед камерой: экспертный ролик по реальным фотографиям проектов.' }
     ],
     brand: [
-      {
-        label: 'CHLN: подбор одежды (0:47)',
-        src: 'media/v_chln_sizes.mp4',
-        poster: 'media/posters/v_chln_sizes.jpg',
-        desc: 'Акцент на деталях товара, примерках, посадке и причинах покупать именно у этого бренда.'
-      },
-      {
-        label: 'CHLN: журнальный дизайн (0:49)',
-        src: 'media/v_chln09.mp4',
-        poster: 'media/posters/v_chln09.jpg',
-        desc: 'Плотная графика, крупная типографика и сторителлинг для товарного бренда.'
-      }
+      { label: 'STEP AUTO 3D (0:37)', src: 'media/v_step_auto_v4.mp4', poster: 'media/posters/v_step_auto_v4.jpg', desc: 'Наглядное 3D-сравнение моделей и понятная графика.' },
+      { label: 'CHLN · Подбор (0:47)', src: 'media/v_chln_sizes.mp4', poster: 'media/posters/v_chln_sizes.jpg', desc: 'Показ деталей товара, посадки и ответы на частые вопросы.' },
+      { label: 'CHLN · Графика (0:49)', src: 'media/v_chln09.mp4', poster: 'media/posters/v_chln09.jpg', desc: 'Плотный монтаж и крупная типографика для товарного бренда.' }
     ]
   };
 
   const GALLERY_PACKS = {
     research: [
-      {
-        label: '1. Таблица цен конкурентов',
-        src: 'media/cases/market_prices.jpg',
-        desc: 'Сравниваем 10-15 прямых игроков вашего города: что входит в базовую цену, где скрытые доплаты и за счёт чего вы продаёте дороже.'
-      },
-      {
-        label: '2. Твёрдые отличия от рынка',
-        src: 'media/cases/market_arguments.jpg',
-        desc: 'Заменяем пустые фразы про «высокое качество» на конкретные факты из отзывов и сильных сторон бизнеса.'
-      }
+      { label: '1. Цены конкурентов', src: 'media/cases/market_prices.jpg', desc: 'Сравнение 10-15 прямых конкурентов: цены, скрытые доплаты и ваши сильные стороны.' },
+      { label: '2. Отличия от рынка', src: 'media/cases/market_arguments.jpg', desc: 'Твёрдые факты из отзывов и условий компании вместо общих фраз.' }
     ],
     funnel: [
-      {
-        label: '1. Путь зрителя до сделки',
-        src: 'media/cases/strat_funnel.jpg',
-        desc: 'Понятная связка без сложных схем: просмотр ролика, доверие в шапке профиля, кодовое слово в личку, созвон и оплата.'
-      },
-      {
-        label: '2. Подарочный PDF-гайд (6 экранов)',
-        src: 'media/cases/lead_magnet_6.jpg',
-        desc: 'Полезный файл, который зритель забирает в обмен на сообщение в личку, сразу открывая диалог про дату и бюджет.'
-      }
+      { label: '1. PDF-памятка (6 экранов)', src: 'media/cases/lead_magnet_6.jpg', desc: 'Полезный файл, который переводит зрителя из ролика к диалогу о заказе.' },
+      { label: '2. Схема пути клиента', src: 'media/cases/strat_funnel.jpg', desc: 'Понятный путь от просмотра Reels до заявки в мессенджере.' }
     ],
     carousel: [
-      {
-        label: 'Было → Стало (референс и результат)',
-        src: 'media/cases/ref_vs_carousel.jpg',
-        desc: 'Клиент прислал спортивные постеры как пример стиля. Мы перенесли ту же подачу, шрифты и контрасты на бизнес видеографа.'
-      },
-      { label: 'Карусель 1/6', src: 'media/carousel/c_01.jpg', desc: 'Обложка карусели: 6 вопросов перед заказом видеографа.' },
-      { label: 'Карусель 2/6', src: 'media/carousel/c_02.jpg', desc: 'Разбираем скрытые доплаты на рынке.' },
-      { label: 'Карусель 3/6', src: 'media/carousel/c_03.jpg', desc: 'Наглядное сравнение записи звука.' },
-      { label: 'Карусель 4/6', src: 'media/carousel/c_04.jpg', desc: 'Ответ на главный страх новичков.' },
-      { label: 'Карусель 5/6', src: 'media/carousel/c_05.jpg', desc: 'Сроки и расписание работы.' },
-      { label: 'Карусель 6/6', src: 'media/carousel/c_06.jpg', desc: 'Финальный слайд с призывом написать в личку.' },
-      { label: 'Истории: целиком (4 кадра)', src: 'media/cases/stories_sheet.jpg', desc: 'Серия из 4 Историй в том же стиле: живые отзывы и перевод в диалог.' }
+      { label: 'Пример и результат', src: 'media/cases/ref_vs_carousel.jpg', desc: 'Перенесли стиль понравившегося примера на оформление бизнеса клиента.' },
+      { label: 'Слайд 1/6', src: 'media/carousel/c_01.jpg', desc: 'Обложка экспертной карусели.' },
+      { label: 'Слайд 2/6', src: 'media/carousel/c_02.jpg', desc: 'Разбор скрытых доплат.' },
+      { label: 'Слайд 3/6', src: 'media/carousel/c_03.jpg', desc: 'Сравнение качества работы.' },
+      { label: 'Слайд 4/6', src: 'media/carousel/c_04.jpg', desc: 'Ответ на главный страх заказчика.' },
+      { label: 'Слайд 5/6', src: 'media/carousel/c_05.jpg', desc: 'Сроки и расписание.' },
+      { label: 'Слайд 6/6', src: 'media/carousel/c_06.jpg', desc: 'Финальный слайд с приглашением написать.' },
+      { label: 'Серия Stories', src: 'media/cases/stories_sheet.jpg', desc: 'Серия Stories в том же фирменном стиле.' }
     ]
   };
 
-  let curMediaMode = 'video';
-  let curMediaItems = [];
-  let curMediaIndex = 0;
+  let modalMode = 'video';
+  let modalItems = [];
+  let modalIdx = 0;
 
-  function openCasePack(packKey, idx) {
-    curMediaMode = 'video';
-    curMediaItems = VIDEO_PACKS[packKey] || [];
-    curMediaIndex = idx || 0;
-    document.getElementById('mmodal-title').textContent = 'Видео-примеры работ';
-    renderMediaModal();
+  function stopVideo() {
+    const v = document.getElementById('active-modal-video');
+    if (v) { v.pause(); v.removeAttribute('src'); v.load(); }
+  }
+
+  function openVideoModal(pack, idx) {
+    modalMode = 'video';
+    modalItems = VIDEO_PACKS[pack] || [];
+    modalIdx = idx || 0;
+    document.getElementById('mmodal-title').textContent = 'Видео 9:16 со звуком';
+    renderModal();
     document.getElementById('media-modal').classList.add('open');
   }
 
-  function openGalleryPack(packKey, idx) {
-    curMediaMode = 'image';
-    curMediaItems = GALLERY_PACKS[packKey] || [];
-    curMediaIndex = idx || 0;
-    document.getElementById('mmodal-title').textContent = 'Материалы маркетинга и оформления';
-    renderMediaModal();
+  function openGalleryModal(pack, idx) {
+    modalMode = 'image';
+    modalItems = GALLERY_PACKS[pack] || [];
+    modalIdx = idx || 0;
+    document.getElementById('mmodal-title').textContent = 'Примеры файлов и дизайна';
+    renderModal();
     document.getElementById('media-modal').classList.add('open');
   }
 
-  function renderMediaModal() {
-    const item = curMediaItems[curMediaIndex];
+  function openArticlesNote(e) {
+    e.preventDefault();
+    stopVideo();
+    modalMode = 'note';
+    modalItems = [];
+    document.getElementById('mmodal-title').textContent = 'Раздел статей для бизнеса';
+    document.getElementById('mmodal-tabs').innerHTML = '';
+    document.getElementById('mmodal-stage').innerHTML = '<div style="padding:28px; text-align:center; max-width:460px; color:#DCE2EB;">Раздел коммерческих статей для поиска Яндекса подключаем на следующем этапе запуска сайта.</div>';
+    document.getElementById('mmodal-desc').textContent = 'Полезные разборы и PDF-памятка уже доступны в @karpov_razbor_bot.';
+    document.getElementById('mmodal-nav').style.display = 'none';
+    document.getElementById('media-modal').classList.add('open');
+  }
+
+  function renderModal() {
+    const item = modalItems[modalIdx];
     if (!item) return;
 
-    const tabsEl = document.getElementById('mmodal-tabs');
-    tabsEl.innerHTML = '';
-    if (curMediaItems.length > 1) {
-      curMediaItems.forEach((it, i) => {
+    const tabs = document.getElementById('mmodal-tabs');
+    tabs.innerHTML = '';
+    if (modalItems.length > 1) {
+      modalItems.forEach(function (it, i) {
         const b = document.createElement('button');
         b.type = 'button';
-        b.className = 'media-tab-btn' + (i === curMediaIndex ? ' active' : '');
+        b.className = 'media-tab' + (i === modalIdx ? ' active' : '');
         b.textContent = it.label;
-        b.onclick = () => {
-          stopActiveVideo();
-          curMediaIndex = i;
-          renderMediaModal();
-        };
-        tabsEl.appendChild(b);
+        b.onclick = function () { stopVideo(); modalIdx = i; renderModal(); };
+        tabs.appendChild(b);
       });
     }
 
-    const stageEl = document.getElementById('mmodal-stage');
-    stageEl.innerHTML = '';
-    if (curMediaMode === 'video') {
+    const stage = document.getElementById('mmodal-stage');
+    stage.innerHTML = '';
+    if (modalMode === 'video') {
       const v = document.createElement('video');
       v.id = 'active-modal-video';
       v.controls = true;
       v.playsInline = true;
       v.autoplay = true;
       v.preload = 'metadata';
-      v.poster = resolveMedia(item.poster);
-      v.src = resolveMedia(item.src);
-      stageEl.appendChild(v);
-      document.getElementById('mmodal-nav').style.display = curMediaItems.length > 1 ? 'flex' : 'none';
+      v.poster = item.poster;
+      v.src = item.src;
+      stage.appendChild(v);
     } else {
       const img = document.createElement('img');
-      img.src = resolveMedia(item.src);
+      img.src = item.src;
       img.alt = item.label;
-      stageEl.appendChild(img);
-      document.getElementById('mmodal-nav').style.display = curMediaItems.length > 1 ? 'flex' : 'none';
+      stage.appendChild(img);
     }
-
-    document.getElementById('mmodal-desc').textContent = item.desc;
+    document.getElementById('mmodal-desc').textContent = item.desc || '';
+    document.getElementById('mmodal-nav').style.display = modalItems.length > 1 ? 'flex' : 'none';
   }
 
   function stepMedia(delta) {
-    if (curMediaItems.length < 2) return;
-    stopActiveVideo();
-    curMediaIndex = (curMediaIndex + delta + curMediaItems.length) % curMediaItems.length;
-    renderMediaModal();
-  }
-
-  function stopActiveVideo() {
-    const v = document.getElementById('active-modal-video');
-    if (v) {
-      try {
-        v.pause();
-        v.currentTime = 0;
-      } catch (e) {}
-    }
+    if (modalItems.length <= 1) return;
+    stopVideo();
+    modalIdx = (modalIdx + delta + modalItems.length) % modalItems.length;
+    renderModal();
   }
 
   function closeMediaModal() {
-    stopActiveVideo();
-    document.getElementById('mmodal-stage').innerHTML = '';
+    stopVideo();
     document.getElementById('media-modal').classList.remove('open');
   }
 
-  // Закрытие модалок по фону
-  document.getElementById('media-modal').addEventListener('click', (e) => {
-    if (e.target.id === 'media-modal') closeMediaModal();
+  document.addEventListener('keydown', function (e) {
+    const open = document.getElementById('media-modal').classList.contains('open');
+    if (!open) return;
+    if (e.key === 'Escape') closeMediaModal();
+    if (e.key === 'ArrowRight') stepMedia(1);
+    if (e.key === 'ArrowLeft') stepMedia(-1);
   });
-  document.getElementById('lead-modal').addEventListener('click', (e) => {
-    if (e.target.id === 'lead-modal') closeModal();
-  });
 
-  function formatRub(n) {
-    return Math.round(n).toLocaleString('ru-RU') + ' ₽';
+  /* ---------- Плавные счётчики и графики при появлении ---------- */
+  function formatSpaced(n) {
+    return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
   }
 
-  const TIERS = {
-    custom: { name: 'Свой набор (без тарифа)', price: 0, reels: 0, carousels: 0, stories: 0, hasStrategy: false, hasMulti1: false },
-    presence: { name: 'Присутствие', price: 29990, reels: 0, carousels: 6, stories: 10, hasStrategy: false, hasMulti1: false },
-    optimal: { name: 'Оптимальный', price: 59990, reels: 10, carousels: 6, stories: 12, hasStrategy: true, hasMulti1: false },
-    max: { name: 'Максимальный', price: 99990, reels: 20, carousels: 10, stories: 20, hasStrategy: true, hasMulti1: true }
-  };
+  function animateCounter(el) {
+    if (el.dataset.animated) return;
+    el.dataset.animated = '1';
+    const target = Number(el.dataset.count);
+    const spaced = el.dataset.space === '1';
+    const duration = target > 100 ? 750 : 450;
+    const start = performance.now();
+    function tick(now) {
+      const p = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const val = Math.max(1, Math.round(target * eased));
+      el.textContent = spaced ? formatSpaced(val) : String(val);
+      if (p < 1) requestAnimationFrame(tick);
+      else el.textContent = spaced ? formatSpaced(target) : String(target);
+    }
+    requestAnimationFrame(tick);
+  }
 
-  const EXTRA_MODES = {
-    full: { name: 'Reels «под ключ»', price: 4900 },
-    basic_montage: { name: 'Базовый монтаж Reels', price: 2900 },
-    motion_montage: { name: 'Сложный монтаж с графикой', price: 4900 },
-    script: { name: 'Сценарии Reels', price: 1900 }
-  };
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('in-view');
+        entry.target.querySelectorAll('[data-count]').forEach(animateCounter);
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.15 });
 
-  const state = {
-    base: 'optimal',
-    extraType: 'full',
-    extraQty: 0,
-    extraCarousels: 0,
-    extraStories: 0,
-    shootMode: 'self',
-    bestOffer: null
-  };
-
-  function setBase(b) {
-    state.base = b;
-    ['custom', 'presence', 'optimal', 'max'].forEach((id) => {
-      const el = document.getElementById('tile-' + id);
-      if (el) el.classList.toggle('active', id === b);
+    document.querySelectorAll('#hero, .anim-chart').forEach(function (el) {
+      io.observe(el);
     });
-    if (TIERS[b].hasStrategy) {
-      document.getElementById('opt-strategy').checked = false;
-      document.getElementById('row-strategy').style.display = 'none';
-    } else {
-      document.getElementById('row-strategy').style.display = 'flex';
-    }
-    document.getElementById('price-multi1').textContent = b === 'max' ? '0 ₽ (бонус в тарифе)' : '+4 900 ₽/мес';
-    recalc();
+  } else {
+    document.querySelectorAll('.anim-chart').forEach(function (el) { el.classList.add('in-view'); });
   }
-
-  function setExtraType(t) {
-    state.extraType = t;
-    ['full', 'basic_montage', 'motion_montage', 'script'].forEach((id) => {
-      const el = document.getElementById('mode-' + id);
-      if (el) el.classList.toggle('active', id === t);
-    });
-    recalc();
-  }
-
-  function setExtraQty(q) {
-    state.extraQty = Math.max(0, q);
-    document.getElementById('extra-qty-val').textContent = state.extraQty;
-    [0, 5, 10, 20, 30].forEach((n) => {
-      const el = document.getElementById('pre-' + n);
-      if (el) el.classList.toggle('active', state.extraQty === n);
-    });
-    recalc();
-  }
-
-  function changeExtraQty(delta) {
-    setExtraQty(state.extraQty + delta);
-  }
-
-  function changeOther(kind, delta) {
-    if (kind === 'carousels') {
-      state.extraCarousels = Math.max(0, state.extraCarousels + delta);
-      document.getElementById('qty-carousels').textContent = state.extraCarousels;
-    } else if (kind === 'stories') {
-      state.extraStories = Math.max(0, state.extraStories + delta);
-      document.getElementById('qty-stories').textContent = state.extraStories;
-    }
-    recalc();
-  }
-
-  function toggleMoreContent() {
-    document.getElementById('more-content-panel').classList.toggle('open');
-  }
-
-  function setShootMode(m) {
-    state.shootMode = m;
-    ['self', 'avatar', 'crew'].forEach((id) => {
-      const el = document.getElementById('shoot-' + id);
-      if (el) el.classList.toggle('active', id === m);
-    });
-    document.getElementById('sub-avatar').classList.toggle('open', m === 'avatar');
-    document.getElementById('sub-crew').classList.toggle('open', m === 'crew');
-    recalc();
-  }
-
-  function toggleMulti(which) {
-    const m1 = document.getElementById('opt-multi1');
-    const m4 = document.getElementById('opt-multi4');
-    if (which === 1 && m1.checked) m4.checked = false;
-    if (which === 4 && m4.checked) m1.checked = false;
-    recalc();
-  }
-
-  function scriptCost(qty) {
-    return qty >= 10 ? qty * 1500 : qty * 1900;
-  }
-
-  function calcBundlePrice(baseKey, extraType, extraQty, extraCarousels, extraStories, wantStrategy, multiMode) {
-    const t = TIERS[baseKey];
-    let extraReelsPrice = 0;
-    if (extraQty > 0) {
-      extraReelsPrice = extraType === 'script' ? scriptCost(extraQty) : extraQty * EXTRA_MODES[extraType].price;
-    }
-    const multiPrice = multiMode === 4 ? 9900 : (multiMode === 1 && !t.hasMulti1 ? 4900 : 0);
-    const monthlyRaw = t.price + extraReelsPrice + extraCarousels * 3000 + extraStories * 2000 + multiPrice;
-    const stratOneTime = (!t.hasStrategy && wantStrategy) ? 29900 : 0;
-    return { monthlyRaw, stratOneTime };
-  }
-
-  function findBestOffer(curMonthlyRaw, curStratOneTime, multiMode, wantStrategy) {
-    if (state.extraType === 'script' && (state.extraQty === 8 || state.extraQty === 9)) {
-      return {
-        kind: 'scripts10',
-        text: 'Пакет из 10 сценариев стоит ровно 15 000 ₽. Это дешевле, чем ' + state.extraQty + ' шт. поштучно (' + formatRub(state.extraQty * 1900) + ')!',
-        btn: 'Взять 10 сценариев за 15 000 ₽',
-        apply: () => setExtraQty(10)
-      };
-    }
-
-    const curT = TIERS[state.base];
-    const curTotalFirst = curMonthlyRaw + curStratOneTime;
-    const targetFullReels = curT.reels + (state.extraType === 'full' ? state.extraQty : 0);
-    const targetAllReels = curT.reels + (state.extraType !== 'script' ? state.extraQty : 0);
-    const targetCarousels = curT.carousels + state.extraCarousels;
-    const targetStories = curT.stories + state.extraStories;
-
-    let best = null;
-
-    ['presence', 'optimal', 'max'].forEach((altKey) => {
-      if (altKey === state.base) return;
-      const alt = TIERS[altKey];
-      if (alt.reels < curT.reels) return;
-
-      let altExtraType = state.extraType;
-      let altExtraQty = state.extraQty;
-
-      if (state.extraType === 'full' || state.extraType === 'motion_montage' || state.extraType === 'basic_montage') {
-        altExtraQty = Math.max(0, targetAllReels - alt.reels);
-      } else if (state.extraType === 'script') {
-        if (state.base === 'custom' && altKey === 'optimal') {
-          altExtraQty = Math.max(0, state.extraQty - alt.reels);
-        }
-      }
-
-      const altExtraCarousels = Math.max(0, targetCarousels - alt.carousels);
-      const altExtraStories = Math.max(0, targetStories - alt.stories);
-
-      const res = calcBundlePrice(altKey, altExtraType, altExtraQty, altExtraCarousels, altExtraStories, wantStrategy, multiMode);
-      const altTotalFirst = res.monthlyRaw + res.stratOneTime;
-      const saveFirst = curTotalFirst - altTotalFirst;
-
-      if (saveFirst >= 0 && (saveFirst > 0 || alt.reels > curT.reels || alt.stories > curT.stories)) {
-        if (altTotalFirst <= curTotalFirst && (altKey !== 'presence' || state.base === 'custom')) {
-          const extrasMsg = [];
-          if (alt.reels > targetFullReels) extrasMsg.push(alt.reels + ' Reels под ключ');
-          if (alt.carousels > targetCarousels) extrasMsg.push(alt.carousels + ' каруселей');
-          if (alt.stories > targetStories) extrasMsg.push(alt.stories + ' серий Историй');
-          if (alt.hasStrategy && !curT.hasStrategy) extrasMsg.push('стратегия в подарок');
-          if (alt.hasMulti1 && !curT.hasMulti1) extrasMsg.push('+1 доп. соцсеть бонусом');
-
-          const savingText = saveFirst > 0 ? 'дешевле на ' + formatRub(saveFirst) : 'за ту же цену';
-          const text = 'Переключите основу на «' + alt.name + '»' + (altExtraQty > 0 ? ' + ' + altExtraQty + ' доп.' : '') +
-            ': выйдет ' + savingText + ' (' + formatRub(altTotalFirst) + ')' +
-            (extrasMsg.length ? ', плюс получите сверху: ' + extrasMsg.join(', ') + '.' : '.');
-
-          if (!best || saveFirst > best.save) {
-            best = {
-              save: saveFirst,
-              text,
-              btn: 'Переключить на «' + alt.name + '»' + (altExtraQty > 0 ? ' + ' + altExtraQty + ' доп.' : ''),
-              apply: () => {
-                state.base = altKey;
-                state.extraQty = altExtraQty;
-                state.extraCarousels = altExtraCarousels;
-                state.extraStories = altExtraStories;
-                document.getElementById('qty-carousels').textContent = altExtraCarousels;
-                document.getElementById('qty-stories').textContent = altExtraStories;
-                setBase(altKey);
-                setExtraQty(altExtraQty);
-              }
-            };
-          }
-        }
-      }
-    });
-
-    return best;
-  }
-
-  function getCalc() {
-    const t = TIERS[state.base];
-    const multiMode = document.getElementById('opt-multi4').checked ? 4 :
-                      document.getElementById('opt-multi1').checked ? 1 : 0;
-    const wantStrategy = document.getElementById('opt-strategy').checked;
-
-    const bundle = calcBundlePrice(state.base, state.extraType, state.extraQty, state.extraCarousels, state.extraStories, wantStrategy, multiMode);
-
-    let shootCost = 0;
-    let shootName = 'Сам / ваши фото и видео';
-    if (state.shootMode === 'avatar') {
-      const avEl = document.querySelector('input[name="avatar_type"]:checked');
-      shootCost = avEl ? Number(avEl.value) : 19900;
-      shootName = shootCost === 49900 ? 'Цифровой двойник (студия МСК)' : 'Цифровой двойник (удалённо)';
-    } else if (state.shootMode === 'crew') {
-      const crEl = document.querySelector('input[name="crew_type"]:checked');
-      shootCost = crEl ? Number(crEl.value) : 14900;
-      shootName = 'Выездная съёмка в Москве';
-    }
-
-    const prepay3 = document.getElementById('opt-prepay3').checked;
-    const credit = document.getElementById('opt-credit').checked;
-    const b2b = document.getElementById('opt-b2b').checked;
-
-    let monthly = bundle.monthlyRaw;
-    if (prepay3) monthly *= 0.90;
-
-    let onetime = shootCost + bundle.stratOneTime;
-    let first = monthly + onetime;
-    if (credit && (state.base === 'optimal' || state.base === 'max')) {
-      first = Math.max(0, first - 14900);
-    }
-
-    if (b2b) {
-      monthly *= 1.10;
-      onetime *= 1.10;
-      first *= 1.10;
-    }
-
-    const totalReels = t.reels + (state.extraType !== 'script' ? state.extraQty : 0);
-    const totalScriptsOnly = state.extraType === 'script' ? state.extraQty : 0;
-    const totalCarousels = t.carousels + state.extraCarousels;
-    const totalStories = t.stories + state.extraStories;
-
-    const offer = findBestOffer(bundle.monthlyRaw, bundle.stratOneTime, multiMode, wantStrategy);
-
-    return {
-      t, multiMode, wantStrategy, shootCost, shootName, prepay3, credit, b2b,
-      monthly, onetime, first, totalReels, totalScriptsOnly, totalCarousels, totalStories,
-      monthlyRaw: bundle.monthlyRaw, offer
-    };
-  }
-
-  function recalc() {
-    const s = getCalc();
-    document.getElementById('calc-monthly').textContent = s.monthly > 0 ? formatRub(s.monthly) + '/мес' : '0 ₽ / мес';
-    document.getElementById('calc-onetime').textContent = formatRub(s.onetime);
-    document.getElementById('calc-first').textContent = formatRub(s.first);
-
-    const lines = [];
-    lines.push('<strong>Основа:</strong> ' + s.t.name);
-    if (state.extraQty > 0) {
-      const uPrice = state.extraType === 'script' && state.extraQty >= 10 ? 1500 : EXTRA_MODES[state.extraType].price;
-      lines.push('<strong>Доп. Reels:</strong> +' + state.extraQty + ' шт. (' + EXTRA_MODES[state.extraType].name + ' × ' + formatRub(uPrice) + ')');
-    }
-    if (state.extraCarousels > 0) lines.push('<strong>Доп. карусели:</strong> +' + state.extraCarousels + ' шт.');
-    if (state.extraStories > 0) lines.push('<strong>Доп. серии Историй:</strong> +' + state.extraStories + ' шт.');
-    if (s.shootCost > 0) lines.push('<strong>Съёмка/Двойник:</strong> ' + s.shootName + ' (' + formatRub(s.shootCost) + ' разово)');
-    if (s.multiMode === 1) lines.push('<strong>Сети:</strong> +1 доп. площадка' + (s.t.hasMulti1 ? ' (бонус в тарифе)' : ''));
-    if (s.multiMode === 4) lines.push('<strong>Сети:</strong> Публикация во все 4 сети');
-
-    const totals = [];
-    if (s.totalReels > 0) totals.push(s.totalReels + ' Reels');
-    if (s.totalScriptsOnly > 0) totals.push(s.totalScriptsOnly + ' сценариев');
-    if (s.totalCarousels > 0) totals.push(s.totalCarousels + ' каруселей');
-    if (s.totalStories > 0) totals.push(s.totalStories + ' серий Историй');
-    lines.push('<div style="margin-top:6px; padding-top:6px; border-top:1px solid #e2e8f0; color:#0f172a;"><strong>Итоговый выход в месяц:</strong> ' + (totals.length ? totals.join(' • ') : 'выберите услуги') + '</div>');
-
-    document.getElementById('calc-breakdown').innerHTML = lines.join('<br>');
-
-    const notes = [];
-    if (s.credit && (state.base === 'optimal' || state.base === 'max')) notes.push('Зачёт старта -14 900 ₽ применён.');
-    if (s.credit && state.base !== 'optimal' && state.base !== 'max') notes.push('Зачёт 14 900 ₽ действует при выборе «Оптимального» или «Максимального».');
-    if (s.prepay3) notes.push('Скидка -10% за 3 мес.');
-    if (s.b2b) notes.push('Счёт ИП/ООО +10%.');
-    document.getElementById('calc-hint').textContent = notes.join(' ');
-
-    const warnEl = document.getElementById('calc-warn');
-    if (state.base === 'custom' && (state.extraQty > 0 || state.extraCarousels > 0 || state.extraStories > 0) && !s.wantStrategy) {
-      warnEl.textContent = 'В поштучный набор без тарифа не входят разбор рынка и стратегия (29 900 ₽), упаковка аккаунта и выкладка.';
-      warnEl.classList.add('open');
-    } else {
-      warnEl.classList.remove('open');
-    }
-
-    const tipEl = document.getElementById('smart-tip');
-    state.bestOffer = s.offer;
-    if (s.offer) {
-      document.getElementById('smart-tip-text').textContent = s.offer.text;
-      document.getElementById('smart-tip-btn').textContent = s.offer.btn;
-      tipEl.classList.add('open');
-    } else {
-      tipEl.classList.remove('open');
-    }
-  }
-
-  function applyBestDeal() {
-    if (state.bestOffer && typeof state.bestOffer.apply === 'function') {
-      state.bestOffer.apply();
-    }
-  }
-
-  function openModal(title, calcNote) {
-    document.getElementById('modal-title').textContent = title;
-    document.getElementById('modal-calc-summary').textContent = calcNote || '';
-    document.getElementById('modal-status').style.display = 'none';
-    document.getElementById('lead-modal').classList.add('open');
-  }
-
-  function openModalWithCalc() {
-    const s = getCalc();
-    let msg = 'Основа: ' + s.t.name;
-    if (state.extraQty > 0) msg += ' + ' + state.extraQty + ' шт. (' + EXTRA_MODES[state.extraType].name + ')';
-    if (s.shootCost > 0) msg += ' + ' + s.shootName;
-    msg += ' • Ежемесячно: ' + formatRub(s.monthly) + ' • За 1-й мес: ' + formatRub(s.first);
-    openModal('Зафиксировать расчёт и забрать разбор', msg);
-  }
-
-  function closeModal() {
-    document.getElementById('lead-modal').classList.remove('open');
-  }
-
-  function submitModalForm(e) {
-    e.preventDefault();
-    const st = document.getElementById('modal-status');
-    st.style.display = 'block';
-    st.textContent = '[Демо превью]: на рабочем сайте заявка сразу уходит вам в Telegram и таблицу.';
-  }
-
-  function submitMainForm(e) {
-    e.preventDefault();
-    const st = document.getElementById('m-status');
-    st.style.display = 'block';
-    st.textContent = '[Демо превью]: на рабочем сайте заявка сразу уходит вам в Telegram и таблицу.';
-  }
-
-  setBase('optimal');
 </script>
-
 </body>
 </html>
