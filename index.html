@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KARPOV PRODUCTION · Ведение соцсетей и Reels для бизнеса под ключ</title>
+<title>KARPOV PRODUCTION | Системные соцсети и Reels для бизнеса под ключ</title>
 <meta name="description" content="Ведение соцсетей и Reels для бизнеса под ключ в Москве и удалённо по всему миру. Строим контент на цифрах конкурентов: 1 день вашего участия в месяц даёт 33 единицы контента на 30 дней.">
 <meta property="og:title" content="KARPOV PRODUCTION · Ведение соцсетей и Reels для бизнеса под ключ">
 <meta property="og:description" content="Строим контент на цифрах конкурентов. 1 день вашего участия в месяц - 33 единицы контента на 30 дней.">
@@ -1642,23 +1642,6 @@
     will-change: transform;
   }
 
-  /* Тонкая световая грань стеклянной панели на стыках секций */
-  section.alt-bg::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 8%;
-    right: 8%;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(200, 255, 46, 0.32), transparent);
-    pointer-events: none;
-    z-index: 3;
-  }
-
-  #pains::before {
-    background: linear-gradient(90deg, transparent, rgba(239, 68, 68, 0.38), transparent);
-  }
-
   /* Маскированное выплывание слов заголовков без обрезки кириллических выносных */
   .bw-mask {
     display: inline-block;
@@ -1797,6 +1780,485 @@
     .scroll-laser { display: none; }
     .bw-mask { overflow: visible; }
   }
+
+  /* ---------- Bark Studio Pinned-Stage Scroll Storytelling Architecture ---------- */
+  :root {
+    --header-h: 62px;
+  }
+
+  .pin-track {
+    padding: 0 !important;
+    position: relative;
+    overflow: visible;
+    border-bottom: 1px solid rgba(40, 48, 59, 0.7);
+  }
+
+  #hero.pin-track {
+    height: 215vh;
+    background: var(--bg);
+  }
+  #cases.pin-track { height: 300vh; }
+  #pains.pin-track { height: 235vh; }
+  #prep.pin-track { height: 300vh; }
+  #videos.pin-track { height: 275vh; }
+  #formats.pin-track { height: 255vh; }
+
+  .pin-stage {
+    position: sticky;
+    top: var(--header-h, 62px);
+    height: calc(100svh - var(--header-h, 62px));
+    width: 100%;
+    overflow: clip;
+    display: flex;
+    align-items: center;
+    padding: 18px 0;
+  }
+
+  #hero .pin-stage {
+    background:
+      radial-gradient(620px 420px at 84% 38%, rgba(200, 255, 46, 0.09), transparent 72%),
+      linear-gradient(to right, rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+      var(--bg);
+    background-size: auto, 48px 48px, 48px 48px, auto;
+  }
+
+  .pin-stage > .container {
+    position: relative;
+    z-index: 4;
+  }
+
+  .pin-stage h2 {
+    margin-bottom: 16px;
+  }
+
+  /* 2-актные сцены в одном окне (пространственный фокус и глубина Apple/Linear) */
+  .pin-acts {
+    display: grid;
+    width: 100%;
+    align-items: center;
+    position: relative;
+  }
+
+  .pin-act {
+    grid-area: 1 / 1;
+    width: 100%;
+    min-width: 0;
+    will-change: transform, opacity;
+  }
+
+  /* Многослойные стеклянно-графитовые панели с тонкой световой гранью сверху */
+  #cases.pin-track,
+  #quiz,
+  #pains.pin-track,
+  #prep.pin-track,
+  #videos.pin-track,
+  #shooting,
+  #formats.pin-track,
+  #magnet {
+    box-shadow: 0 -26px 64px rgba(0, 0, 0, 0.78);
+  }
+
+  section.pin-track:not(#hero)::before,
+  #quiz::before,
+  #shooting::before,
+  #magnet::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 8%;
+    right: 8%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(200, 255, 46, 0.36), transparent);
+    pointer-events: none;
+    z-index: 6;
+  }
+
+  #pains::before {
+    background: linear-gradient(90deg, transparent, rgba(239, 68, 68, 0.44), transparent);
+  }
+
+  /* Тонкий горизонтальный световой импульс в момент смены актов */
+  .morph-beam {
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    top: 50%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(200, 255, 46, 0.78), transparent);
+    box-shadow: 0 0 22px rgba(200, 255, 46, 0.45);
+    transform: scaleX(0);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 12;
+    will-change: transform, opacity;
+  }
+
+  /* Мягкая фоновая подсветка видеосцены без тёмных столбиков */
+  #videos .pin-stage {
+    background:
+      radial-gradient(560px 360px at 50% 52%, rgba(200, 255, 46, 0.075), transparent 72%),
+      var(--bg-alt);
+  }
+
+  /* Индикатор прогресса текущей закреплённой сцены */
+  .stage-hud {
+    position: absolute;
+    top: 14px;
+    right: 22px;
+    z-index: 16;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(16, 18, 21, 0.8);
+    border: 1px solid var(--border-strong);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  .stage-hud-track {
+    display: block;
+    width: 44px;
+    height: 4px;
+    border-radius: 999px;
+    background: #232A35;
+    overflow: hidden;
+  }
+
+  .stage-hud-fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--lime);
+    transform-origin: left center;
+    transform: scaleX(0);
+    will-change: transform;
+  }
+
+  #pains .stage-hud-fill {
+    background: var(--danger);
+  }
+
+  /* Живая полоса заполнения недели в Акте 1 Блока 02 */
+  .week-progress-bar {
+    width: 100%;
+    height: 4px;
+    border-radius: 999px;
+    background: #222933;
+    overflow: hidden;
+    margin-top: 14px;
+  }
+
+  .week-progress-fill {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--lime), #9AE61A);
+    transform-origin: left center;
+    transform: scaleX(0);
+    will-change: transform;
+  }
+
+  /* Подсветка активного счётчика на 1-м экране при прокрутке на месте */
+  .counter-box.pin-lit {
+    border-color: var(--lime);
+    box-shadow: 0 0 24px rgba(200, 255, 46, 0.22);
+    background: linear-gradient(155deg, rgba(200, 255, 46, 0.16), rgba(24, 28, 34, 0.96) 68%);
+  }
+
+  /* Безопасная подгонка высоты карточек внутри десктопного 900px экрана */
+  @media (min-width: 961px) {
+    #videos .pin-stage .grid-4 {
+      margin-bottom: 16px;
+    }
+    #videos .pin-stage .video-card {
+      max-height: calc(100svh - 265px);
+    }
+    #formats .pin-stage .card {
+      padding: 18px 20px;
+      gap: 10px;
+    }
+    #formats .pin-stage .clean-list {
+      gap: 6px;
+      font-size: 14px;
+    }
+    #formats .pin-stage .tags-bar {
+      margin-top: 14px;
+    }
+    #prep .pin-stage .sub-section-head {
+      margin: 0 0 14px;
+    }
+  }
+
+  /* Адаптация закреплённых сцен под мобилку 390x844 (над липкой нижней плашкой) */
+  @media (max-width: 960px) {
+    :root {
+      --header-h: 54px;
+    }
+    #hero.pin-track { height: 185vh; }
+    #cases.pin-track { height: 280vh; }
+    #pains.pin-track { height: 230vh; }
+    #prep.pin-track { height: 285vh; }
+    #videos.pin-track { height: 275vh; }
+    #formats.pin-track { height: 265vh; }
+
+    .pin-stage {
+      padding: 12px 0 64px;
+      align-items: center;
+    }
+
+    .stage-hud {
+      top: 8px;
+      right: 12px;
+      padding: 4px 8px;
+      font-size: 9.5px;
+    }
+
+    .stage-hud-track {
+      width: 30px;
+    }
+
+    /* Компактный Hero на 390px, чтобы поместились и заголовки, и живой смартфон 9:16 */
+    #hero .pin-stage .grid-hero {
+      gap: 14px;
+    }
+    #hero .pin-stage .geo-pill {
+      padding: 5px 10px;
+      font-size: 11px;
+      margin-bottom: 10px;
+    }
+    #hero .pin-stage h1 {
+      font-size: 21px;
+      line-height: 1.14;
+      margin-bottom: 8px;
+    }
+    #hero .pin-stage .sub-line {
+      font-size: 13.5px;
+      margin-bottom: 11px;
+      padding-left: 10px;
+    }
+    #hero .pin-stage .counter-row {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 11px;
+    }
+    #hero .pin-stage .counter-box {
+      padding: 9px 7px;
+      border-radius: 12px;
+    }
+    #hero .pin-stage .counter-num {
+      font-size: 12.5px;
+      margin-bottom: 3px;
+    }
+    #hero .pin-stage .counter-label {
+      font-size: 10px;
+      line-height: 1.22;
+    }
+    #hero .pin-stage .btn-row {
+      flex-wrap: nowrap;
+      gap: 8px;
+    }
+    #hero .pin-stage .btn-row .btn {
+      padding: 10px 10px;
+      font-size: 12px;
+      width: auto;
+      flex: 1;
+    }
+    #hero .pin-stage .phone-frame {
+      max-width: 178px;
+      aspect-ratio: 9 / 15.2;
+      border-radius: 26px;
+      padding: 6px;
+    }
+    #hero .pin-stage .phone-screen {
+      border-radius: 20px;
+      padding: 9px;
+    }
+    #hero .pin-stage .play-orb {
+      width: 46px;
+      height: 46px;
+    }
+    #hero .pin-stage .phone-title {
+      font-size: 11px;
+    }
+    #hero .pin-stage .phone-sub {
+      font-size: 9.5px;
+    }
+    #hero .pin-stage .phone-pill {
+      font-size: 9px;
+      padding: 3px 6px;
+    }
+    #hero .pin-stage .spin-seal {
+      width: 58px;
+      height: 58px;
+      right: calc(50% - 118px);
+      left: auto;
+      bottom: 72px;
+    }
+
+    /* Компактные кейсы и боли внутри 730px мобильной сцены */
+    #cases .pin-stage .eyebrow,
+    #pains .pin-stage .eyebrow,
+    #prep .pin-stage .eyebrow,
+    #videos .pin-stage .eyebrow,
+    #formats .pin-stage .eyebrow {
+      margin-bottom: 6px;
+      font-size: 10.5px;
+    }
+    #cases .pin-stage h2,
+    #pains .pin-stage h2,
+    #prep .pin-stage h2,
+    #videos .pin-stage h2,
+    #formats .pin-stage h2 {
+      font-size: 19px;
+      margin-bottom: 10px;
+      line-height: 1.18;
+    }
+    #cases .pin-stage .week-strip {
+      padding: 14px;
+      margin-bottom: 0;
+    }
+    #cases .pin-stage .week-strip-title {
+      font-size: 14.5px;
+    }
+    #cases .pin-stage .week-strip-meta {
+      font-size: 11px;
+    }
+    #cases .pin-stage .day-card {
+      padding: 9px 6px;
+    }
+    #cases .pin-stage .grid-2 {
+      gap: 9px;
+    }
+    #cases .pin-stage .card {
+      padding: 12px 14px;
+      gap: 5px;
+      border-radius: 14px;
+    }
+    #cases .pin-stage .giant-num {
+      font-size: 21px;
+      margin-bottom: 3px;
+    }
+    #cases .pin-stage .case-title-big {
+      font-size: 15px;
+      margin-bottom: 3px;
+    }
+    #cases .pin-stage h3 {
+      font-size: 14px;
+    }
+    #cases .pin-stage .muted {
+      font-size: 12px;
+      line-height: 1.3;
+    }
+    #cases .pin-stage .mini-chart {
+      height: 42px;
+      padding: 4px 6px;
+    }
+
+    #pains .pin-stage .grid-2 {
+      gap: 9px;
+    }
+    #pains .pin-stage .pain-card {
+      padding: 13px 15px;
+      gap: 8px;
+      border-radius: 14px;
+    }
+    #pains .pin-stage h3 {
+      font-size: 15px;
+    }
+
+    #prep .pin-stage .grid-4 {
+      gap: 9px;
+    }
+    #prep .pin-stage .grid-4 .card {
+      padding: 13px 14px;
+      gap: 7px;
+      border-radius: 14px;
+    }
+    #prep .pin-stage .grid-4 h3 {
+      font-size: 15px;
+    }
+    #prep .pin-stage .sub-section-head {
+      font-size: 14px;
+      margin: 0 0 10px;
+    }
+
+    /* Горизонтальные скролл-рельсы внутри закреплённых мобильных сцен (0 обрезки и 0 overflow) */
+    .pin-rail-wrap {
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .pin-rail {
+      display: flex !important;
+      flex-wrap: nowrap;
+      gap: 14px;
+      width: max-content;
+      will-change: transform;
+    }
+
+    #prep .pin-rail .doc-card {
+      width: min(306px, 82vw);
+      flex-shrink: 0;
+    }
+
+    #videos .pin-rail .video-card {
+      width: min(238px, 66vw);
+      max-width: none;
+      margin: 0;
+      aspect-ratio: 9 / 14;
+      max-height: 52svh;
+      flex-shrink: 0;
+    }
+
+    #videos .pin-stage .btn-lime {
+      margin-top: 12px;
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 13px;
+    }
+
+    #formats .pin-stage .muted {
+      font-size: 12.5px;
+      margin: -4px 0 10px !important;
+    }
+
+    #formats .pin-rail .card {
+      width: min(302px, 81vw);
+      flex-shrink: 0;
+      padding: 15px 16px;
+      gap: 9px;
+    }
+
+    #formats .pin-rail .clean-list {
+      gap: 6px;
+      font-size: 13px;
+    }
+
+    #formats .pin-stage .tags-bar {
+      margin-top: 10px;
+      gap: 6px;
+      font-size: 12px;
+    }
+    #formats .pin-stage .tag-chip {
+      padding: 4px 9px;
+      font-size: 11.5px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pin-track { height: auto !important; padding: 54px 0 !important; }
+    .pin-stage { position: relative !important; top: 0 !important; height: auto !important; display: block !important; }
+    .pin-acts { display: flex; flex-direction: column; gap: 18px; }
+    .morph-beam, .stage-hud { display: none !important; }
+  }
+
 </style>
 </head>
 <body>
@@ -1828,9 +2290,11 @@
   <div class="scroll-laser" id="scroll-laser" aria-hidden="true"></div>
 </header>
 
-<!-- 01. ГЛАВНЫЙ ЭКРАН -->
-<section id="hero">
-  <div class="container">
+<!-- 01. ГЛАВНЫЙ ЭКРАН (ЗАКРЕПЛЁННАЯ СЦЕНА) -->
+<section id="hero" class="pin-track">
+  <div class="pin-stage">
+    <div class="stage-hud" aria-hidden="true"><span>01 / ЭКРАН</span><span class="stage-hud-track"><span class="stage-hud-fill"></span></span></div>
+    <div class="container">
     <div class="grid-hero">
       <div>
         <div class="geo-pill">
@@ -1897,53 +2361,62 @@
         </div>
       </div>
     </div>
+    </div>
   </div>
 </section>
 
-<!-- 02. КАЛЕНДАРЬ НЕДЕЛИ И РЕАЛЬНЫЕ КЕЙСЫ -->
-<section id="cases" class="alt-bg">
-  <div class="container">
-    <div class="eyebrow">Цифры и реальные проекты</div>
-    <h2>1-2 заявки окупают месяц работы при чеке от 50 000 ₽</h2>
+<!-- 02. КАЛЕНДАРЬ НЕДЕЛИ И РЕАЛЬНЫЕ КЕЙСЫ (2 АКТА НА ОДНОМ ЭКРАНЕ) -->
+<section id="cases" class="alt-bg pin-track">
+  <div class="pin-stage">
+    <div class="stage-hud" aria-hidden="true"><span>02 / ЦИФРЫ</span><span class="stage-hud-track"><span class="stage-hud-fill"></span></span></div>
+    <div class="container">
+      <div class="eyebrow">Цифры и реальные проекты</div>
+      <h2>1-2 заявки окупают месяц работы при чеке от 50 000 ₽</h2>
 
-    <div class="week-strip">
-      <div class="week-strip-head">
-        <div class="week-strip-title">Пример вашей недели: профиль живой каждый день</div>
-        <div class="week-strip-meta">За месяц: 15 Reels • 6 каруселей • 12 серий Stories</div>
-      </div>
-      <div class="week-grid">
-        <div class="day-card active">
-          <div class="day-name">Пн</div>
-          <div class="day-val">Reels</div>
+      <div class="pin-acts">
+        <div class="morph-beam" aria-hidden="true"></div>
+        <div class="pin-act act-1">
+          <div class="week-strip">
+            <div class="week-strip-head">
+              <div class="week-strip-title">Пример вашей недели: профиль живой каждый день</div>
+              <div class="week-strip-meta">За месяц: 15 Reels • 6 каруселей • 12 серий Stories</div>
+            </div>
+            <div class="week-grid">
+              <div class="day-card active">
+                <div class="day-name">Пн</div>
+                <div class="day-val">Reels</div>
+              </div>
+              <div class="day-card">
+                <div class="day-name">Вт</div>
+                <div class="day-val">Stories</div>
+              </div>
+              <div class="day-card active">
+                <div class="day-name">Ср</div>
+                <div class="day-val">Reels</div>
+              </div>
+              <div class="day-card">
+                <div class="day-name">Чт</div>
+                <div class="day-val">Карусель</div>
+              </div>
+              <div class="day-card active">
+                <div class="day-name">Пт</div>
+                <div class="day-val">Reels</div>
+              </div>
+              <div class="day-card">
+                <div class="day-name">Сб</div>
+                <div class="day-val">Stories</div>
+              </div>
+              <div class="day-card">
+                <div class="day-name">Вс</div>
+                <div class="day-val">Карусель + Stories</div>
+              </div>
+            </div>
+            <div class="week-progress-bar" aria-hidden="true"><div class="week-progress-fill"></div></div>
+          </div>
         </div>
-        <div class="day-card">
-          <div class="day-name">Вт</div>
-          <div class="day-val">Stories</div>
-        </div>
-        <div class="day-card active">
-          <div class="day-name">Ср</div>
-          <div class="day-val">Reels</div>
-        </div>
-        <div class="day-card">
-          <div class="day-name">Чт</div>
-          <div class="day-val">Карусель</div>
-        </div>
-        <div class="day-card active">
-          <div class="day-name">Пт</div>
-          <div class="day-val">Reels</div>
-        </div>
-        <div class="day-card">
-          <div class="day-name">Сб</div>
-          <div class="day-val">Stories</div>
-        </div>
-        <div class="day-card">
-          <div class="day-name">Вс</div>
-          <div class="day-val">Карусель + Stories</div>
-        </div>
-      </div>
-    </div>
 
-    <div class="grid-2">
+        <div class="pin-act act-2">
+          <div class="grid-2">
       <div class="card anim-chart">
         <div class="case-row">
           <div>
@@ -1988,6 +2461,9 @@
           <div class="case-title-big">Опыт крупных объектов</div>
           <h3>Застройщик Capital Group, заводы SISECAM и RUSCAM, университет МАИ</h3>
           <div class="muted" style="margin-top:6px;">Снимаем на производствах и стройках строго по правилам объекта</div>
+        </div>
+      </div>
+          </div>
         </div>
       </div>
     </div>
@@ -2111,9 +2587,11 @@
   </div>
 </section>
 
-<!-- 04. ПОТЕРИ БЮДЖЕТА (КОРАЛЛОВО-КРАСНЫЙ АКЦЕНТ) -->
-<section id="pains" class="alt-bg">
-  <div class="container">
+<!-- 04. ПОТЕРИ БЮДЖЕТА (ЗАКРЕПЛЁННАЯ СЦЕНА) -->
+<section id="pains" class="alt-bg pin-track">
+  <div class="pin-stage">
+    <div class="stage-hud" aria-hidden="true"><span>04 / ПОТЕРИ</span><span class="stage-hud-track"><span class="stage-hud-fill"></span></span></div>
+    <div class="container">
     <div class="eyebrow danger">Потери бюджета</div>
     <h2>Почему бюджет на контент уходит впустую</h2>
 
@@ -2158,37 +2636,45 @@
         <h3>Профиль молчит неделями - клиенты уходят</h3>
       </div>
     </div>
+    </div>
   </div>
 </section>
 
-<!-- 05. ДО СЪЁМОК + РЕАЛЬНЫЕ СКРИНШОТЫ ДОКУМЕНТОВ -->
-<section id="prep">
-  <div class="container">
-    <div class="eyebrow">Подготовка до съёмок</div>
-    <h2>До съёмок разбираем 10-15 конкурентов</h2>
+<!-- 05. ДО СЪЁМОК + РЕАЛЬНЫЕ СКРИНШОТЫ ДОКУМЕНТОВ (2 АКТА + ВЕЕР КАРТ) -->
+<section id="prep" class="pin-track">
+  <div class="pin-stage">
+    <div class="stage-hud" aria-hidden="true"><span>05 / ДО СЪЁМОК</span><span class="stage-hud-track"><span class="stage-hud-fill"></span></span></div>
+    <div class="container">
+      <div class="eyebrow">Подготовка до съёмок</div>
+      <h2>До съёмок разбираем 10-15 конкурентов</h2>
 
-    <div class="grid-4">
-      <div class="card">
-        <span class="step-pill">01</span>
-        <h3>Срез цен и доплат конкурентов</h3>
-      </div>
-      <div class="card">
-        <span class="step-pill">02</span>
-        <h3>Вопросы и страхи покупателей</h3>
-      </div>
-      <div class="card">
-        <span class="step-pill">03</span>
-        <h3>Отбор уже залетевших тем</h3>
-      </div>
-      <div class="card">
-        <span class="step-pill">04</span>
-        <h3>Упаковка шапки, закрепов и памятки</h3>
-      </div>
-    </div>
+      <div class="pin-acts">
+        <div class="morph-beam" aria-hidden="true"></div>
+        <div class="pin-act act-1">
+          <div class="grid-4">
+            <div class="card">
+              <span class="step-pill">01</span>
+              <h3>Срез цен и доплат конкурентов</h3>
+            </div>
+            <div class="card">
+              <span class="step-pill">02</span>
+              <h3>Вопросы и страхи покупателей</h3>
+            </div>
+            <div class="card">
+              <span class="step-pill">03</span>
+              <h3>Отбор уже залетевших тем</h3>
+            </div>
+            <div class="card">
+              <span class="step-pill">04</span>
+              <h3>Упаковка шапки, закрепов и памятки</h3>
+            </div>
+          </div>
+        </div>
 
-    <div class="sub-section-head">Что вы получаете на руки до съёмок (нажмите, чтобы полистать):</div>
-
-    <div class="grid-3">
+        <div class="pin-act act-2">
+          <div class="sub-section-head">Что вы получаете на руки до съёмок (нажмите, чтобы полистать):</div>
+          <div class="pin-rail-wrap">
+            <div class="grid-3 pin-rail">
       <button type="button" class="doc-card" onclick="openGalleryModal('research', 0)">
         <div class="doc-thumb">
           <img src="media/cases/market_prices.jpg?v=2" alt="Таблица разбора цен и условий конкурентов">
@@ -2218,17 +2704,24 @@
           <h3>Дизайн каруселей и Stories под ваш стиль</h3>
         </div>
       </button>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- 06. ПРИМЕРЫ ВИДЕО 9:16 СО ЗВУКОМ -->
-<section id="videos" class="alt-bg">
-  <div class="container">
-    <div class="eyebrow">Реальные работы 9:16</div>
-    <h2>Живые примеры роликов со звуком</h2>
+<!-- 06. ПРИМЕРЫ ВИДЕО 9:16 СО ЗВУКОМ (РАСКРЫТИЕ ИЗ ГЛУБИНЫ НА ЭКРАНЕ) -->
+<section id="videos" class="alt-bg pin-track">
+  <div class="pin-stage">
+    <div class="stage-hud" aria-hidden="true"><span>06 / ВИДЕО 9:16</span><span class="stage-hud-track"><span class="stage-hud-fill"></span></span></div>
+    <div class="container">
+      <div class="eyebrow">Реальные работы 9:16</div>
+      <h2>Живые примеры роликов со звуком</h2>
 
-    <div class="grid-4" style="margin-bottom:24px;">
+      <div class="pin-rail-wrap">
+        <div class="grid-4 pin-rail" style="margin-bottom:24px;">
       <button type="button" class="video-card" onclick="openVideoModal('motion', 0)">
         <img src="media/posters/v_xt_choice.jpg" alt="Живая съёмка на объекте XT TUNING">
         <div class="video-shade"></div>
@@ -2280,9 +2773,11 @@
           <div class="video-meta-sub">STEP AUTO 3D • CHLN</div>
         </div>
       </button>
-    </div>
+        </div>
+      </div>
 
-    <button type="button" class="btn btn-lime" onclick="goToQuiz()">Хочу такой же уровень - получить разбор</button>
+      <button type="button" class="btn btn-lime videos-cta" onclick="goToQuiz()">Хочу такой же уровень - получить разбор</button>
+    </div>
   </div>
 </section>
 
@@ -2320,14 +2815,17 @@
   </div>
 </section>
 
-<!-- 08. 3 ФОРМАТА РАБОТЫ НА 30 ДНЕЙ -->
-<section id="formats" class="alt-bg">
-  <div class="container">
-    <div class="eyebrow">Состав работ на месяц</div>
-    <h2>3 формата работы на 30 дней</h2>
-    <p class="muted" style="margin:-10px 0 22px;">Точную смету открываем на 10-15 мин онлайн Тест-драйве.</p>
+<!-- 08. 3 ФОРМАТА РАБОТЫ НА 30 ДНЕЙ (ВЕЕР КАРТОЧЕК НА ЭКРАНЕ) -->
+<section id="formats" class="alt-bg pin-track">
+  <div class="pin-stage">
+    <div class="stage-hud" aria-hidden="true"><span>08 / ФОРМАТЫ</span><span class="stage-hud-track"><span class="stage-hud-fill"></span></span></div>
+    <div class="container">
+      <div class="eyebrow">Состав работ на месяц</div>
+      <h2>3 формата работы на 30 дней</h2>
+      <p class="muted" style="margin:-10px 0 18px;">Точную смету открываем на 10-15 мин онлайн Тест-драйве.</p>
 
-    <div class="grid-3">
+      <div class="pin-rail-wrap">
+        <div class="grid-3 pin-rail">
       <div class="card">
         <div style="display:flex; flex-direction:column; gap:12px;">
           <span class="pill-tag">Формат 01</span>
@@ -2376,15 +2874,17 @@
         </div>
         <button type="button" class="btn btn-ghost btn-full" onclick="goToQuiz('«Максимальный»')">Обсудить формат</button>
       </div>
-    </div>
+        </div>
+      </div>
 
-    <div class="tags-bar">
+      <div class="tags-bar">
       <span>Доп. опции:</span>
       <span class="tag-chip">5-6 соцсетей</span>
       <span class="tag-chip">Threads</span>
       <span class="tag-chip">Яндекс Дзен</span>
       <span class="tag-chip">Автовыдача в Telegram</span>
       <span class="tag-chip">Цифровой образ</span>
+      </div>
     </div>
   </div>
 </section>
@@ -2539,8 +3039,18 @@
 
   function smoothScrollToTarget(target) {
     if (!target) return;
+    let dest = target;
+    if (target.id === 'hero') {
+      dest = 0;
+    } else if (target.classList && target.classList.contains('pin-track')) {
+      const top = target.getBoundingClientRect().top + window.scrollY;
+      const travel = Math.max(0, target.offsetHeight - window.innerHeight);
+      dest = Math.round(top + travel * 0.84);
+    }
     if (window.__lenis) {
-      window.__lenis.scrollTo(target, { offset: -72, duration: 1.0 });
+      window.__lenis.scrollTo(dest, { offset: typeof dest === 'number' ? 0 : -72, duration: 1.05 });
+    } else if (typeof dest === 'number') {
+      window.scrollTo({ top: dest, behavior: 'smooth' });
     } else {
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -2628,6 +3138,38 @@
     goStep((quizState.roleKey === 'self' || quizState.roleKey === 'partner') ? 3 : 4);
   }
 
+  const QUIZ_INTAKE_URL = 'https://script.google.com/macros/s/AKfycbyQJ8IwEZovfZQjeA4BCibVESKQpTgjDiZAU8yXAS_WV8MQ-GYxDrtE4y9c4xGSOZ9E/exec';
+
+  function sendQuizPayload(payload) {
+    const bodyText = JSON.stringify(payload);
+    const attempt = function () {
+      return fetch(QUIZ_INTAKE_URL, {
+        method: 'POST',
+        mode: 'cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: bodyText,
+        keepalive: true
+      }).then(function (resp) {
+        return resp.json().catch(function () { return { ok: resp.ok }; });
+      });
+    };
+    return attempt().catch(function () {
+      return new Promise(function (resolve) {
+        setTimeout(function () {
+          attempt().then(resolve).catch(function () {
+            try {
+              if (navigator.sendBeacon) {
+                const blob = new Blob([bodyText], { type: 'text/plain;charset=utf-8' });
+                navigator.sendBeacon(QUIZ_INTAKE_URL, blob);
+              }
+            } catch (e) {}
+            resolve({ ok: false, fallback: 'beacon' });
+          });
+        }, 900);
+      });
+    });
+  }
+
   function submitQuiz() {
     const name = document.getElementById('q-name').value.trim();
     const contact = document.getElementById('q-contact').value.trim();
@@ -2643,10 +3185,20 @@
     if (quizState.roleKey === 'partner') route = 'partner';
     else if (quizState.roleKey === 'self' || quizState.revenueKey === 'under300') route = 'c';
 
-    window.__lastQuizPayload = {
+    const grade = route === 'partner'
+      ? 'PARTNER'
+      : (route === 'c' ? 'C' : (quizState.revenueKey === 'over1m' ? 'A' : 'B'));
+
+    const leadId = 'sq_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+    const payload = {
+      lead_id: leadId,
       route: route,
+      grade: grade,
+      role_key: quizState.roleKey,
+      revenue_key: quizState.revenueKey,
       source_page: window.location.pathname,
       utm: window.location.search,
+      referrer: document.referrer || '',
       selected_format: quizState.selectedFormat,
       link: quizState.link,
       geo: quizState.geo,
@@ -2654,8 +3206,13 @@
       revenue: quizState.revenueLabel,
       name: quizState.name,
       contact: quizState.contact,
-      consent_152fz: true
+      consent_152fz: true,
+      is_test: name.indexOf('[ТЕСТ САЙТА]') !== -1
     };
+
+    window.__lastQuizPayload = payload;
+    window.__lastQuizRedirectTarget = '';
+    window.__lastQuizPromise = sendQuizPayload(payload);
 
     ['q-step-1', 'q-step-2', 'q-step-3', 'q-step-4', 'q-step-5'].forEach(function (id) {
       document.getElementById(id).classList.remove('active');
@@ -2679,11 +3236,18 @@
       btn.textContent = 'Забрать PDF-памятку в @karpov_razbor_bot';
       btn.href = 'https://t.me/karpov_razbor_bot?start=site_ab';
     } else if (route === 'c') {
+      const botUrl = 'https://t.me/karpov_razbor_bot?start=site_c';
       badge.textContent = 'Быстрый старт';
-      title.textContent = 'Спасибо за ответы!';
-      text.textContent = 'На этом этапе выгоднее быстро запустить первые обращения своими силами. Переходите в бота: скачаете бесплатную PDF-памятку и заберёте спецпредложение на 10 готовых сценариев Reels под вашу нишу.';
+      title.textContent = 'Открываем Telegram-бот';
+      text.textContent = 'Сейчас автоматически откроем нашего бота в Telegram: там сразу скачаете бесплатную PDF-памятку и увидите спецпредложение на 10 готовых сценариев Reels под вашу нишу. Если бот не открылся сам, нажмите кнопку ниже.';
       btn.textContent = 'Открыть @karpov_razbor_bot';
-      btn.href = 'https://t.me/karpov_razbor_bot?start=site_c';
+      btn.href = botUrl;
+      window.__lastQuizRedirectTarget = botUrl;
+      setTimeout(function () {
+        if (!window.__disableAutoRedirectForTest) {
+          window.location.assign(botUrl);
+        }
+      }, 1100);
     } else {
       badge.textContent = 'Партнёрка 15%';
       title.textContent = 'Условия партнёрки ждут в Telegram';
@@ -2888,7 +3452,7 @@
     }
   }
 
-  (function initBarkMotionEngine() {
+  (function initBarkPinnedEngine() {
     const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced || typeof window.gsap === 'undefined' || typeof window.ScrollTrigger === 'undefined') {
       initFallbackObserver();
@@ -2899,10 +3463,17 @@
     const ScrollTrigger = window.ScrollTrigger;
     gsap.registerPlugin(ScrollTrigger);
 
-    /* 1. Lenis инерционный скролл, синхронизированный с ScrollTrigger */
+    function syncHeaderHeight() {
+      const h = document.querySelector('header');
+      if (h) document.documentElement.style.setProperty('--header-h', h.offsetHeight + 'px');
+    }
+    syncHeaderHeight();
+    window.addEventListener('resize', syncHeaderHeight);
+
+    /* 1. Lenis инерционный скролл + ScrollTrigger */
     if (typeof window.Lenis !== 'undefined') {
       const lenis = new window.Lenis({
-        duration: 1.05,
+        duration: 1.08,
         wheelMultiplier: 0.9,
         smoothWheel: true,
         smoothTouch: false,
@@ -2915,7 +3486,6 @@
       });
       gsap.ticker.lagSmoothing(0);
 
-      /* Якорные ссылки ведут через Lenis */
       document.querySelectorAll('a[href^="#"]').forEach(function (link) {
         link.addEventListener('click', function (e) {
           const href = link.getAttribute('href');
@@ -2928,7 +3498,7 @@
       });
     }
 
-    /* 2. Лаймовая линия прогресса прокрутки внизу шапки */
+    /* 2. Лаймовый прогресс под шапкой + индикаторы сцен */
     const laser = document.getElementById('scroll-laser');
     if (laser) {
       gsap.to(laser, {
@@ -2943,7 +3513,22 @@
       });
     }
 
-    /* 3. Непрерывное вращение круглой печати рядом со смартфоном */
+    document.querySelectorAll('.pin-track').forEach(function (track) {
+      const fill = track.querySelector('.stage-hud-fill');
+      if (!fill) return;
+      gsap.to(fill, {
+        scaleX: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: track,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.3
+        }
+      });
+    });
+
+    /* 3. Непрерывное вращение круглой печати */
     if (document.querySelector('.spin-seal-svg')) {
       gsap.to('.spin-seal-svg', {
         rotation: 360,
@@ -2985,224 +3570,78 @@
 
     const heroH1Words = splitHeadingWords(document.querySelector('#hero h1'));
 
-    /* 5. Вводная хореография первого экрана (быстрая, ~0.95с) */
-    const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    heroTl
-      .from('header', { yPercent: -100, duration: 0.5, clearProps: 'transform' }, 0)
-      .from('#hero .geo-pill', { scale: 0.85, autoAlpha: 0, duration: 0.42, ease: 'back.out(1.8)', clearProps: 'transform,opacity,visibility' }, 0.08);
-
+    /* 5. Вводная анимация первого экрана (0.9с) */
+    const heroIntro = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    heroIntro
+      .from('header', { yPercent: -100, duration: 0.48, clearProps: 'transform' }, 0)
+      .from('#hero .geo-pill', { scale: 0.85, autoAlpha: 0, duration: 0.4, ease: 'back.out(1.8)', clearProps: 'transform,opacity,visibility' }, 0.08);
     if (heroH1Words.length) {
-      heroTl.from(heroH1Words, {
+      heroIntro.from(heroH1Words, {
         yPercent: 112,
-        duration: 0.56,
-        stagger: 0.038,
+        duration: 0.54,
+        stagger: 0.036,
         ease: 'power4.out',
         clearProps: 'transform'
       }, 0.14);
     }
-
-    heroTl
-      .from('#hero .sub-line', { x: -18, autoAlpha: 0, duration: 0.42, clearProps: 'transform,opacity,visibility' }, 0.34)
+    heroIntro
+      .from('#hero .sub-line', { x: -16, autoAlpha: 0, duration: 0.38, clearProps: 'transform,opacity,visibility' }, 0.3)
       .from('#hero .counter-box', {
-        y: 24,
-        scale: 0.93,
-        autoAlpha: 0,
-        duration: 0.48,
-        stagger: 0.075,
-        ease: 'back.out(1.55)',
+        y: 20, scale: 0.93, autoAlpha: 0, duration: 0.44, stagger: 0.07, ease: 'back.out(1.55)',
         clearProps: 'transform,opacity,visibility',
-        onStart: function () {
-          document.querySelectorAll('#hero [data-count]').forEach(animateCounter);
-        }
-      }, 0.42)
-      .from('#hero .btn-row > *', {
-        y: 16,
-        autoAlpha: 0,
-        duration: 0.4,
-        stagger: 0.07,
-        clearProps: 'transform,opacity,visibility'
-      }, 0.58)
-      .from('#hero .phone-frame', {
-        rotation: -6.5,
-        scale: 0.9,
-        y: 26,
-        autoAlpha: 0,
-        duration: 0.7,
-        ease: 'back.out(1.35)',
-        clearProps: 'transform,opacity,visibility'
-      }, 0.2)
-      .from('.spin-seal', {
-        scale: 0,
-        autoAlpha: 0,
-        duration: 0.48,
-        ease: 'back.out(2.1)',
-        clearProps: 'transform,opacity,visibility'
-      }, 0.58);
+        onStart: function () { document.querySelectorAll('#hero [data-count]').forEach(animateCounter); }
+      }, 0.38)
+      .from('#hero .btn-row > *', { y: 14, autoAlpha: 0, duration: 0.38, stagger: 0.06, clearProps: 'transform,opacity,visibility' }, 0.52)
+      .from('#hero .phone-frame', { rotation: -6, scale: 0.9, y: 24, autoAlpha: 0, duration: 0.65, ease: 'back.out(1.35)', clearProps: 'transform,opacity,visibility' }, 0.18)
+      .from('.spin-seal', { scale: 0, autoAlpha: 0, duration: 0.45, ease: 'back.out(2.1)', clearProps: 'transform,opacity,visibility' }, 0.52);
 
-    /* 6. Тонкое свечение заголовков при входе в секцию */
-
-    /* 7. Маскированное выплывание заголовков H2 и надзаголовков в каждой секции */
+    /* 6. Маскированные заголовки во всех остальных секциях */
     document.querySelectorAll('section:not(#hero)').forEach(function (sec) {
       const eyebrow = sec.querySelector('.eyebrow');
       const h2 = sec.querySelector('h2');
       const h2Words = h2 ? splitHeadingWords(h2) : [];
-
       if (eyebrow) {
         gsap.from(eyebrow, {
-          scale: 0.86,
-          autoAlpha: 0,
-          y: 10,
-          duration: 0.42,
-          ease: 'back.out(1.7)',
+          scale: 0.86, autoAlpha: 0, y: 8, duration: 0.38, ease: 'back.out(1.7)',
           clearProps: 'transform,opacity,visibility',
-          scrollTrigger: {
-            trigger: sec,
-            start: 'top 86%',
-            once: true
-          }
+          scrollTrigger: { trigger: sec, start: 'top 84%', once: true }
         });
       }
-
       if (h2Words.length) {
         gsap.from(h2Words, {
-          yPercent: 112,
-          duration: 0.56,
-          stagger: 0.032,
-          ease: 'power3.out',
+          yPercent: 112, duration: 0.54, stagger: 0.03, ease: 'power3.out',
           clearProps: 'transform',
-          scrollTrigger: {
-            trigger: h2,
-            start: 'top 88%',
-            once: true
-          }
+          scrollTrigger: { trigger: sec, start: 'top 84%', once: true }
         });
       }
     });
 
-    /* 8. Календарь недели (волна по 7 дням) и графики кейсов */
-    const weekStrip = document.querySelector('.week-strip');
-    if (weekStrip) {
-      const days = weekStrip.querySelectorAll('.day-card');
-      gsap.from(days, {
-        y: 18,
-        scale: 0.92,
-        autoAlpha: 0,
-        duration: 0.44,
-        stagger: 0.055,
-        ease: 'back.out(1.7)',
-        clearProps: 'transform,opacity,visibility',
-        scrollTrigger: {
-          trigger: weekStrip,
-          start: 'top 86%',
-          once: true,
-          onEnter: function () {
-            days.forEach(function (d, idx) {
-              setTimeout(function () {
-                d.classList.add('wave-lit');
-                setTimeout(function () { d.classList.remove('wave-lit'); }, 320);
-              }, 260 + idx * 95);
-            });
-          }
-        }
-      });
-    }
-
-    document.querySelectorAll('.anim-chart').forEach(function (card) {
-      ScrollTrigger.create({
-        trigger: card,
-        start: 'top 86%',
-        once: true,
-        onEnter: function () {
-          card.classList.add('in-view');
-          card.querySelectorAll('[data-count]').forEach(animateCounter);
-        }
-      });
+    /* 7. Простые не-закреплённые секции (Опрос, Съёмка, Памятка, FAQ) */
+    gsap.from('#quiz .steps-list li', {
+      x: -22, autoAlpha: 0, duration: 0.44, stagger: 0.08, ease: 'power3.out',
+      clearProps: 'transform,opacity,visibility',
+      scrollTrigger: { trigger: '#quiz .steps-list', start: 'top 86%', once: true }
     });
-
-    /* 9. Опрос (шаги слева + карточка квиза) */
-    const quizSection = document.getElementById('quiz');
-    if (quizSection) {
-      gsap.from('#quiz .steps-list li', {
-        x: -22,
-        autoAlpha: 0,
-        duration: 0.46,
-        stagger: 0.08,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity,visibility',
-        scrollTrigger: { trigger: '#quiz .steps-list', start: 'top 86%', once: true }
-      });
-      gsap.from('#quiz-card', {
-        y: 26,
-        scale: 0.97,
-        autoAlpha: 0,
-        duration: 0.56,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity,visibility',
-        scrollTrigger: { trigger: '#quiz-card', start: 'top 86%', once: true }
-      });
-    }
-
-    /* 10. Блок 04: падение красных полос бюджета */
-    const painsSection = document.getElementById('pains');
-    if (painsSection) {
-      gsap.from('#pains .pain-card', {
-        y: 28,
-        autoAlpha: 0,
-        duration: 0.48,
-        stagger: 0.08,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity,visibility',
-        scrollTrigger: { trigger: '#pains .grid-2', start: 'top 86%', once: true }
-      });
-
-      painsSection.querySelectorAll('.pain-card').forEach(function (card) {
-        const bars = card.querySelectorAll('.drop-bars span');
-        gsap.fromTo(bars,
-          { scaleY: 2.2, transformOrigin: 'bottom center' },
-          {
-            scaleY: 1,
-            duration: 0.65,
-            stagger: 0.07,
-            ease: 'bounce.out',
-            clearProps: 'transform',
-            scrollTrigger: { trigger: card, start: 'top 86%', once: true }
-          }
-        );
-      });
-    }
-
-    /* 11. Блоки 09-11: полосы, теги, основатель и FAQ */
+    gsap.from('#quiz-card', {
+      y: 26, scale: 0.97, autoAlpha: 0, duration: 0.54, ease: 'power3.out',
+      clearProps: 'transform,opacity,visibility',
+      scrollTrigger: { trigger: '#quiz-card', start: 'top 86%', once: true }
+    });
+    gsap.from('#shooting .card', {
+      y: 28, autoAlpha: 0, duration: 0.48, stagger: 0.1, ease: 'power3.out',
+      clearProps: 'transform,opacity,visibility',
+      scrollTrigger: { trigger: '#shooting .grid-2', start: 'top 86%', once: true }
+    });
     document.querySelectorAll('.strip-bar').forEach(function (bar) {
       gsap.from(bar, {
-        y: 24,
-        autoAlpha: 0,
-        duration: 0.52,
-        ease: 'power3.out',
+        y: 22, autoAlpha: 0, duration: 0.48, ease: 'power3.out',
         clearProps: 'transform,opacity,visibility',
         scrollTrigger: { trigger: bar, start: 'top 88%', once: true }
       });
     });
-
-    const tagsBar = document.querySelector('.tags-bar');
-    if (tagsBar) {
-      gsap.from('.tags-bar .tag-chip', {
-        scale: 0.85,
-        autoAlpha: 0,
-        duration: 0.36,
-        stagger: 0.05,
-        ease: 'back.out(1.7)',
-        clearProps: 'transform,opacity,visibility',
-        scrollTrigger: { trigger: tagsBar, start: 'top 90%', once: true }
-      });
-    }
-
     if (document.querySelector('#faq .faq-item')) {
       gsap.from('#faq .faq-item', {
-        y: 18,
-        autoAlpha: 0,
-        duration: 0.42,
-        stagger: 0.06,
-        ease: 'power3.out',
+        y: 16, autoAlpha: 0, duration: 0.4, stagger: 0.06, ease: 'power3.out',
         clearProps: 'transform,opacity,visibility',
         scrollTrigger: { trigger: '#faq .faq-list', start: 'top 88%', once: true }
       });
@@ -3210,91 +3649,332 @@
         det.addEventListener('toggle', function () {
           if (!det.open) return;
           const body = det.querySelector('.faq-body');
-          if (body) {
-            gsap.fromTo(body,
-              { autoAlpha: 0, y: -6 },
-              { autoAlpha: 1, y: 0, duration: 0.25, ease: 'power2.out', clearProps: 'transform,opacity,visibility' }
-            );
-          }
+          if (body) gsap.fromTo(body, { autoAlpha: 0, y: -6 }, { autoAlpha: 1, y: 0, duration: 0.25, ease: 'power2.out', clearProps: 'transform,opacity,visibility' });
         });
       });
     }
 
-    /* 12. Адаптивная хореография карточек (Desktop scrub-веер vs Mobile чистый stagger) */
+    /* 8. ЗАКРЕПЛЁННЫЕ СЦЕНЫ НА МЕСТЕ (matchMedia Desktop vs Mobile) */
     const mm = gsap.matchMedia();
 
-    mm.add('(min-width: 961px)', function () {
-      /* Скролл-наклон смартфона при уходе с Hero */
-      gsap.to('#hero .phone-wrap', {
-        yPercent: -7,
-        rotation: -4,
-        scale: 0.96,
-        ease: 'none',
+    function buildSharedStages(isDesktop) {
+      /* СЦЕНА 1: HERO - прокрутка на месте (подсветка 3 счётчиков + укрупнение смартфона + плавный уход в глубину) */
+      const heroCounters = Array.from(document.querySelectorAll('#hero .counter-box'));
+      const heroContainer = document.querySelector('#hero .pin-stage > .container');
+      const heroScrollTl = gsap.timeline({
         scrollTrigger: {
           trigger: '#hero',
           start: 'top top',
-          end: 'bottom top',
-          scrub: 0.8
+          end: 'bottom bottom',
+          scrub: 0.6,
+          onUpdate: function (self) {
+            const p = self.progress;
+            heroCounters.forEach(function (box, idx) {
+              const active = p > (0.08 + idx * 0.17) && p < (0.30 + idx * 0.17);
+              box.classList.toggle('pin-lit', active);
+            });
+            if (isDesktop && heroContainer && p <= 0.60) {
+              heroContainer.style.filter = 'none';
+            }
+          }
         }
       });
 
-      /* Веерный выход карточек с выравниванием строго в 0deg */
-      const cardGrids = [
-        '#cases .grid-2',
-        '#prep .grid-4',
-        '#prep .grid-3',
-        '#videos .grid-4',
-        '#shooting .grid-2',
-        '#formats .grid-3'
-      ];
-      cardGrids.forEach(function (gridSel) {
-        const grid = document.querySelector(gridSel);
-        if (!grid) return;
-        const items = Array.from(grid.children);
-        if (!items.length) return;
-        gsap.fromTo(items,
+      if (isDesktop) {
+        heroScrollTl
+          .to('#hero .grid-hero > div:first-child', { yPercent: -4, scale: 0.97, duration: 0.56, ease: 'none' }, 0.04)
+          .to('#hero .phone-wrap', { scale: 1.07, rotation: -3, x: -14, duration: 0.58, ease: 'none' }, 0.02)
+          .to('#hero .spin-seal', { rotation: 150, scale: 1.08, duration: 0.58, ease: 'none' }, 0.02)
+          .fromTo(heroContainer,
+            { scale: 1, y: 0, autoAlpha: 1, filter: 'blur(0px)' },
+            { scale: 0.93, y: -32, autoAlpha: 0.16, filter: 'blur(7px)', duration: 0.36, ease: 'power2.inOut' },
+            0.62
+          );
+      } else {
+        heroScrollTl
+          .to('#hero .phone-wrap', { scale: 1.04, y: -6, duration: 0.56, ease: 'none' }, 0.04)
+          .to('#hero .spin-seal', { rotation: 140, duration: 0.56, ease: 'none' }, 0.04)
+          .to(heroContainer, { scale: 0.94, y: -22, autoAlpha: 0.22, duration: 0.36, ease: 'power2.inOut' }, 0.62);
+      }
+
+      /* СЦЕНА 2: CASES - 2 акта на одном экране через пространственный фокус-переход и тонкий луч */
+      const casesAct1 = document.querySelector('#cases .act-1');
+      const casesAct2 = document.querySelector('#cases .act-2');
+      const casesBeam = document.querySelector('#cases .morph-beam');
+      const casesContainer = document.querySelector('#cases .pin-stage > .container');
+      const dayCards = document.querySelectorAll('#cases .day-card');
+      const caseCards = document.querySelectorAll('#cases .act-2 .card');
+      let casesAct2Counted = false;
+
+      gsap.set(casesAct2, { autoAlpha: 0 });
+      const casesTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: '#cases',
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.6,
+          onUpdate: function (self) {
+            if (self.progress >= 0.54 && !casesAct2Counted) {
+              casesAct2Counted = true;
+              document.querySelectorAll('#cases .anim-chart').forEach(function (c) {
+                c.classList.add('in-view');
+                c.querySelectorAll('[data-count]').forEach(animateCounter);
+              });
+            }
+            if (isDesktop && casesAct2 && self.progress >= 0.78 && self.progress <= 0.91) {
+              casesAct2.style.filter = 'none';
+            }
+          }
+        }
+      });
+
+      casesTl
+        .fromTo(dayCards,
+          { y: 26, scale: 0.85, autoAlpha: 0.18 },
+          { y: 0, scale: 1, autoAlpha: 1, stagger: 0.04, duration: 0.24, ease: 'back.out(1.4)' },
+          0.02
+        )
+        .fromTo('#cases .week-progress-fill', { scaleX: 0 }, { scaleX: 1, duration: 0.34, ease: 'none' }, 0.02)
+        /* Оптический кросс-морф Акт 1 -> Акт 2 без столбиков */
+        .fromTo(casesAct1,
+          isDesktop ? { scale: 1, y: 0, autoAlpha: 1, filter: 'blur(0px)' } : { scale: 1, y: 0, autoAlpha: 1 },
+          isDesktop ? { scale: 0.93, y: -26, autoAlpha: 0, filter: 'blur(7px)', duration: 0.14, ease: 'power2.in' } : { scale: 0.93, y: -22, autoAlpha: 0, duration: 0.14, ease: 'power2.in' },
+          0.38
+        )
+        .fromTo(casesBeam,
+          { scaleX: 0, opacity: 0 },
+          { scaleX: 1, opacity: 0.92, duration: 0.08, ease: 'power2.out' },
+          0.41
+        )
+        .to(casesBeam, { scaleX: 0.2, opacity: 0, duration: 0.1, ease: 'power2.in' }, 0.49)
+        .fromTo(casesAct2,
+          isDesktop ? { autoAlpha: 0, scale: 0.95, y: 26, filter: 'blur(7px)' } : { autoAlpha: 0, scale: 0.96, y: 20 },
+          isDesktop ? { autoAlpha: 1, scale: 1, y: 0, filter: 'blur(0px)', duration: 0.2, ease: 'power2.out' } : { autoAlpha: 1, scale: 1, y: 0, duration: 0.2, ease: 'power2.out' },
+          0.47
+        )
+        .set(casesAct2, { filter: 'none' }, 0.72)
+        .fromTo(caseCards,
           {
-            y: 54,
-            scale: 0.94,
-            autoAlpha: 0.2,
-            rotation: function (i) { return i % 2 === 0 ? -3.2 : 3.2; }
+            y: isDesktop ? 42 : 24,
+            scale: 0.93,
+            autoAlpha: 0,
+            rotation: isDesktop ? function (i) { return i % 2 === 0 ? -3 : 3; } : 0
           },
           {
-            y: 0,
-            scale: 1,
-            autoAlpha: 1,
-            rotation: 0,
-            stagger: 0.08,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: grid,
-              start: 'top 92%',
-              end: 'top 58%',
-              scrub: 0.65
-            }
-          }
-        );
-      });
+            y: 0, scale: 1, autoAlpha: 1, rotation: 0,
+            stagger: 0.05, duration: 0.22, ease: 'power2.out'
+          },
+          0.51
+        )
+        .to(casesContainer, { scale: 0.96, autoAlpha: 0.55, duration: 0.09, ease: 'power1.in' }, 0.91);
 
-      /* Внутренний параллакс превью документов и постеров видео */
-      document.querySelectorAll('.doc-thumb img, .video-card img').forEach(function (img) {
-        gsap.fromTo(img,
-          { scale: 1.07, yPercent: -4 },
+      /* СЦЕНА 3: PAINS - поочерёдная раздача 4 карточек потерь + обвал красных полос */
+      const painCards = document.querySelectorAll('#pains .pain-card');
+      const painsContainer = document.querySelector('#pains .pin-stage > .container');
+      const painsTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: '#pains',
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.6
+        }
+      });
+      painCards.forEach(function (card, idx) {
+        const at = 0.04 + idx * 0.19;
+        const bars = card.querySelectorAll('.drop-bars span');
+        painsTl.fromTo(card,
           {
-            scale: 1.07,
-            yPercent: 4,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: img.closest('.doc-card, .video-card'),
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 0.8
-            }
-          }
+            y: isDesktop ? 62 : 30,
+            scale: 0.91,
+            autoAlpha: 0,
+            rotation: isDesktop ? (idx % 2 === 0 ? -3.4 : 3.4) : 0
+          },
+          { y: 0, scale: 1, autoAlpha: 1, rotation: 0, duration: 0.22, ease: 'power2.out' },
+          at
+        );
+        painsTl.fromTo(bars,
+          { scaleY: 2.3, transformOrigin: 'bottom center' },
+          { scaleY: 1, stagger: 0.03, duration: 0.18, ease: 'power2.out' },
+          at + 0.06
         );
       });
+      painsTl.to(painsContainer, { scale: 0.96, autoAlpha: 0.55, duration: 0.09, ease: 'power1.in' }, 0.91);
 
-      /* Лёгкий 3D-наклон смартфона за курсором */
+      /* СЦЕНА 4: PREP - Акт 1 (4 шага) -> оптический переход -> Акт 2 (веер 3 документов / мобильный рельс) */
+      const prepAct1 = document.querySelector('#prep .act-1');
+      const prepAct2 = document.querySelector('#prep .act-2');
+      const prepBeam = document.querySelector('#prep .morph-beam');
+      const prepContainer = document.querySelector('#prep .pin-stage > .container');
+      const prepSteps = document.querySelectorAll('#prep .act-1 .card');
+      const docCards = document.querySelectorAll('#prep .doc-card');
+      gsap.set(prepAct2, { autoAlpha: 0 });
+
+      const prepTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: '#prep',
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.65,
+          onUpdate: function (self) {
+            if (isDesktop && prepAct2 && self.progress >= 0.72 && self.progress <= 0.91) {
+              prepAct2.style.filter = 'none';
+            }
+          }
+        }
+      });
+
+      prepTl
+        .fromTo(prepSteps,
+          { y: 36, scale: 0.9, autoAlpha: 0.18 },
+          { y: 0, scale: 1, autoAlpha: 1, stagger: 0.06, duration: 0.22, ease: 'power2.out' },
+          0.02
+        )
+        .fromTo(prepAct1,
+          isDesktop ? { y: 0, scale: 1, autoAlpha: 1, filter: 'blur(0px)' } : { y: 0, scale: 1, autoAlpha: 1 },
+          isDesktop ? { y: -28, scale: 0.93, autoAlpha: 0, filter: 'blur(6px)', duration: 0.13, ease: 'power2.in' } : { y: -22, scale: 0.93, autoAlpha: 0, duration: 0.13, ease: 'power2.in' },
+          0.37
+        )
+        .fromTo(prepBeam,
+          { scaleX: 0, opacity: 0 },
+          { scaleX: 1, opacity: 0.9, duration: 0.08, ease: 'power2.out' },
+          0.40
+        )
+        .to(prepBeam, { scaleX: 0.2, opacity: 0, duration: 0.1, ease: 'power2.in' }, 0.48)
+        .fromTo(prepAct2,
+          isDesktop ? { autoAlpha: 0, filter: 'blur(6px)' } : { autoAlpha: 0 },
+          isDesktop ? { autoAlpha: 1, filter: 'blur(0px)', duration: 0.16, ease: 'power2.out' } : { autoAlpha: 1, duration: 0.14, ease: 'power2.out' },
+          0.45
+        )
+        .set(prepAct2, { filter: 'none' }, 0.65);
+
+      if (isDesktop) {
+        const angles = [-5.5, 4.5, -3.5];
+        prepTl.fromTo(docCards,
+          {
+            y: 145,
+            scale: 0.88,
+            autoAlpha: 0,
+            rotation: function (i) { return angles[i] || 0; }
+          },
+          {
+            y: 0, scale: 1, autoAlpha: 1, rotation: 0,
+            stagger: 0.1, duration: 0.26, ease: 'power2.out'
+          },
+          0.48
+        );
+      } else {
+        const prepWrap = document.querySelector('#prep .pin-rail-wrap');
+        const prepRail = document.querySelector('#prep .pin-rail');
+        if (prepWrap && prepRail) {
+          prepTl.fromTo(prepRail,
+            { x: 0 },
+            {
+              x: function () { return -Math.max(0, prepRail.scrollWidth - prepWrap.clientWidth); },
+              duration: 0.40,
+              ease: 'none'
+            },
+            0.50
+          );
+        }
+      }
+      prepTl.to(prepContainer, { scale: 0.96, autoAlpha: 0.55, duration: 0.09, ease: 'power1.in' }, 0.91);
+
+      /* СЦЕНА 5: VIDEOS - чистый выход 4 видео 9:16 из глубины без столбиков (или мобильный рельс) */
+      const videoCards = document.querySelectorAll('#videos .video-card');
+      const videosContainer = document.querySelector('#videos .pin-stage > .container');
+      const videosTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: '#videos',
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.65,
+          onUpdate: function (self) {
+            if (isDesktop && self.progress >= 0.74 && self.progress <= 0.91) {
+              videoCards.forEach(function (vc) { vc.style.filter = 'none'; });
+            }
+          }
+        }
+      });
+
+      if (isDesktop) {
+        const vAngles = [-3.2, 2.4, -2.4, 3.2];
+        videosTl
+          .fromTo(videoCards,
+            {
+              y: 84,
+              scale: 0.87,
+              autoAlpha: 0,
+              filter: 'blur(5px)',
+              rotation: function (i) { return vAngles[i] || 0; }
+            },
+            {
+              y: 0, scale: 1, autoAlpha: 1, filter: 'blur(0px)', rotation: 0,
+              stagger: 0.11, duration: 0.34, ease: 'power2.out'
+            },
+            0.04
+          )
+          .set(videoCards, { filter: 'none' }, 0.74)
+          .fromTo('#videos .videos-cta',
+            { y: 30, autoAlpha: 0 },
+            { y: 0, autoAlpha: 1, duration: 0.16, ease: 'power2.out' },
+            0.66
+          )
+          .to(videosContainer, { scale: 0.96, autoAlpha: 0.55, duration: 0.09, ease: 'power1.in' }, 0.91);
+      } else {
+        const vidWrap = document.querySelector('#videos .pin-rail-wrap');
+        const vidRail = document.querySelector('#videos .pin-rail');
+        if (vidWrap && vidRail) {
+          videosTl.fromTo(vidRail,
+            { x: 0 },
+            {
+              x: function () { return -Math.max(0, vidRail.scrollWidth - vidWrap.clientWidth); },
+              duration: 0.82,
+              ease: 'none'
+            },
+            0.06
+          );
+        }
+        videosTl.to(videosContainer, { scale: 0.96, autoAlpha: 0.55, duration: 0.09, ease: 'power1.in' }, 0.91);
+      }
+
+      /* СЦЕНА 6: FORMATS - веер 3 форматов на десктопе или горизонтальный рельс на мобилке */
+      const formatCards = document.querySelectorAll('#formats .pin-rail > .card');
+      const formatsTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: '#formats',
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.65
+        }
+      });
+
+      if (isDesktop && formatCards.length === 3) {
+        formatsTl
+          .fromTo(formatCards[0], { y: 110, x: 36, rotation: -5, autoAlpha: 0 }, { y: 0, x: 0, rotation: 0, autoAlpha: 1, duration: 0.3, ease: 'power2.out' }, 0.04)
+          .fromTo(formatCards[1], { y: 125, scale: 0.87, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, duration: 0.32, ease: 'power2.out' }, 0.22)
+          .fromTo(formatCards[2], { y: 110, x: -36, rotation: 5, autoAlpha: 0 }, { y: 0, x: 0, rotation: 0, autoAlpha: 1, duration: 0.3, ease: 'power2.out' }, 0.40)
+          .fromTo('#formats .tags-bar .tag-chip', { scale: 0.82, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, stagger: 0.04, duration: 0.18, ease: 'back.out(1.6)' }, 0.70);
+      } else {
+        const fmtWrap = document.querySelector('#formats .pin-rail-wrap');
+        const fmtRail = document.querySelector('#formats .pin-rail');
+        if (fmtWrap && fmtRail) {
+          formatsTl.fromTo(fmtRail,
+            { x: 0 },
+            {
+              x: function () { return -Math.max(0, fmtRail.scrollWidth - fmtWrap.clientWidth); },
+              duration: 0.84,
+              ease: 'none'
+            },
+            0.06
+          );
+        }
+      }
+    }
+
+    mm.add('(min-width: 961px)', function () {
+      buildSharedStages(true);
+
+      /* Интерактивный 3D-наклон смартфона за курсором + прожектор карточек + магнитные кнопки */
       const phone = document.querySelector('#hero .phone-frame');
       const phoneWrap = document.querySelector('#hero .phone-wrap');
       if (phone && phoneWrap) {
@@ -3302,18 +3982,12 @@
         const rotY = gsap.quickTo(phone, 'rotationY', { duration: 0.35, ease: 'power3.out' });
         phoneWrap.addEventListener('mousemove', function (e) {
           const r = phoneWrap.getBoundingClientRect();
-          const dx = (e.clientX - r.left) / r.width - 0.5;
-          const dy = (e.clientY - r.top) / r.height - 0.5;
-          rotY(dx * 9);
-          rotX(-dy * 9);
+          rotY(((e.clientX - r.left) / r.width - 0.5) * 9);
+          rotX(-((e.clientY - r.top) / r.height - 0.5) * 9);
         });
-        phoneWrap.addEventListener('mouseleave', function () {
-          rotX(0);
-          rotY(0);
-        });
+        phoneWrap.addEventListener('mouseleave', function () { rotX(0); rotY(0); });
       }
 
-      /* Радиальный прожектор на карточках и лёгкое притяжение главных кнопок */
       document.querySelectorAll('.card, .doc-card, .video-card, .pain-card, .quiz-box').forEach(function (el) {
         el.addEventListener('mousemove', function (e) {
           const r = el.getBoundingClientRect();
@@ -3327,50 +4001,21 @@
         const qy = gsap.quickTo(btn, 'y', { duration: 0.28, ease: 'power3.out' });
         btn.addEventListener('mousemove', function (e) {
           const r = btn.getBoundingClientRect();
-          const dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
-          const dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
-          qx(dx * 4);
-          qy(dy * 3);
+          qx(((e.clientX - (r.left + r.width / 2)) / (r.width / 2)) * 4);
+          qy(((e.clientY - (r.top + r.height / 2)) / (r.height / 2)) * 3);
         });
-        btn.addEventListener('mouseleave', function () {
-          qx(0);
-          qy(0);
-        });
+        btn.addEventListener('mouseleave', function () { qx(0); qy(0); });
       });
     });
 
     mm.add('(max-width: 960px)', function () {
-      const mobileGrids = [
-        '#cases .grid-2',
-        '#prep .grid-4',
-        '#prep .grid-3',
-        '#videos .grid-4',
-        '#shooting .grid-2',
-        '#formats .grid-3'
-      ];
-      mobileGrids.forEach(function (gridSel) {
-        const grid = document.querySelector(gridSel);
-        if (!grid) return;
-        gsap.from(Array.from(grid.children), {
-          y: 24,
-          autoAlpha: 0,
-          duration: 0.44,
-          stagger: 0.06,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity,visibility',
-          scrollTrigger: {
-            trigger: grid,
-            start: 'top 90%',
-            once: true
-          }
-        });
-      });
+      buildSharedStages(false);
     });
 
     if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(function () { ScrollTrigger.refresh(); });
+      document.fonts.ready.then(function () { syncHeaderHeight(); ScrollTrigger.refresh(); });
     }
-    window.addEventListener('load', function () { ScrollTrigger.refresh(); });
+    window.addEventListener('load', function () { syncHeaderHeight(); ScrollTrigger.refresh(); });
   })();
 </script>
 </body>
