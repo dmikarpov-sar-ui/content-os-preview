@@ -1642,35 +1642,6 @@
     will-change: transform;
   }
 
-  /* 5-колоночный шторный переход между блоками */
-  .bark-wipe {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: -22px;
-    height: 22px;
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    pointer-events: none;
-    z-index: 2;
-    overflow: hidden;
-  }
-
-  .bark-wipe span {
-    display: block;
-    width: 100%;
-    height: 100%;
-    background: var(--bg-alt);
-    border-top: 1px solid rgba(200, 255, 46, 0.24);
-    transform-origin: bottom center;
-    transform: scaleY(0);
-    will-change: transform;
-  }
-
-  #pains .bark-wipe span {
-    border-top-color: rgba(239, 68, 68, 0.36);
-  }
-
   /* Маскированное выплывание слов заголовков без обрезки кириллических выносных */
   .bw-mask {
     display: inline-block;
@@ -1806,7 +1777,6 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .bark-wipe { display: none; }
     .scroll-laser { display: none; }
     .bw-mask { overflow: visible; }
   }
@@ -1862,53 +1832,73 @@
     margin-bottom: 16px;
   }
 
-  /* 2-актные сцены в одном окне (как #our-tail и #the-pack в Bark Studio) */
+  /* 2-актные сцены в одном окне (пространственный фокус и глубина Apple/Linear) */
   .pin-acts {
     display: grid;
     width: 100%;
     align-items: center;
+    position: relative;
   }
 
   .pin-act {
     grid-area: 1 / 1;
     width: 100%;
     min-width: 0;
+    will-change: transform, opacity;
   }
 
-  /* Полноэкранная 5-колоночная шторка Bark Studio */
-  .full-wipe {
+  /* Многослойные стеклянно-графитовые панели с тонкой световой гранью сверху */
+  #cases.pin-track,
+  #quiz,
+  #pains.pin-track,
+  #prep.pin-track,
+  #videos.pin-track,
+  #shooting,
+  #formats.pin-track,
+  #magnet {
+    box-shadow: 0 -26px 64px rgba(0, 0, 0, 0.78);
+  }
+
+  section.pin-track:not(#hero)::before,
+  #quiz::before,
+  #shooting::before,
+  #magnet::before {
+    content: "";
     position: absolute;
-    inset: 0;
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    top: 0;
+    left: 8%;
+    right: 8%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(200, 255, 46, 0.36), transparent);
     pointer-events: none;
-    z-index: 22;
+    z-index: 6;
   }
 
-  .full-wipe span {
-    display: block;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(180deg, #1F2632 0%, #151A22 100%);
-    border-right: 1px solid rgba(200, 255, 46, 0.24);
-    box-shadow: inset 0 -2px 0 rgba(200, 255, 46, 0.85), inset 0 2px 0 rgba(200, 255, 46, 0.6);
-    transform: scaleY(0);
-    transform-origin: top center;
-    will-change: transform;
+  #pains::before {
+    background: linear-gradient(90deg, transparent, rgba(239, 68, 68, 0.44), transparent);
   }
 
-  .full-wipe span:last-child {
-    border-right: none;
+  /* Тонкий горизонтальный световой импульс в момент смены актов */
+  .morph-beam {
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    top: 50%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(200, 255, 46, 0.78), transparent);
+    box-shadow: 0 0 22px rgba(200, 255, 46, 0.45);
+    transform: scaleX(0);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 12;
+    will-change: transform, opacity;
   }
 
-  .full-wipe.wipe-open span {
-    transform: scaleY(1);
-    transform-origin: top center;
-  }
-
-  #pains .full-wipe span {
-    box-shadow: inset 0 2px 0 rgba(239, 68, 68, 0.65);
-    border-right-color: rgba(239, 68, 68, 0.16);
+  /* Мягкая фоновая подсветка видеосцены без тёмных столбиков */
+  #videos .pin-stage {
+    background:
+      radial-gradient(560px 360px at 50% 52%, rgba(200, 255, 46, 0.075), transparent 72%),
+      var(--bg-alt);
   }
 
   /* Индикатор прогресса текущей закреплённой сцены */
@@ -2266,7 +2256,7 @@
     .pin-track { height: auto !important; padding: 54px 0 !important; }
     .pin-stage { position: relative !important; top: 0 !important; height: auto !important; display: block !important; }
     .pin-acts { display: flex; flex-direction: column; gap: 18px; }
-    .full-wipe, .stage-hud { display: none !important; }
+    .morph-beam, .stage-hud { display: none !important; }
   }
 
 </style>
@@ -2304,7 +2294,6 @@
 <section id="hero" class="pin-track">
   <div class="pin-stage">
     <div class="stage-hud" aria-hidden="true"><span>01 / ЭКРАН</span><span class="stage-hud-track"><span class="stage-hud-fill"></span></span></div>
-    <div class="full-wipe wipe-exit" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
     <div class="container">
     <div class="grid-hero">
       <div>
@@ -2380,12 +2369,12 @@
 <section id="cases" class="alt-bg pin-track">
   <div class="pin-stage">
     <div class="stage-hud" aria-hidden="true"><span>02 / ЦИФРЫ</span><span class="stage-hud-track"><span class="stage-hud-fill"></span></span></div>
-    <div class="full-wipe wipe-swap" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
     <div class="container">
       <div class="eyebrow">Цифры и реальные проекты</div>
       <h2>1-2 заявки окупают месяц работы при чеке от 50 000 ₽</h2>
 
       <div class="pin-acts">
+        <div class="morph-beam" aria-hidden="true"></div>
         <div class="pin-act act-1">
           <div class="week-strip">
             <div class="week-strip-head">
@@ -2660,6 +2649,7 @@
       <h2>До съёмок разбираем 10-15 конкурентов</h2>
 
       <div class="pin-acts">
+        <div class="morph-beam" aria-hidden="true"></div>
         <div class="pin-act act-1">
           <div class="grid-4">
             <div class="card">
@@ -2722,11 +2712,10 @@
   </div>
 </section>
 
-<!-- 06. ПРИМЕРЫ ВИДЕО 9:16 СО ЗВУКОМ (ШТОРКА + РАСКРЫТИЕ НА ЭКРАНЕ) -->
+<!-- 06. ПРИМЕРЫ ВИДЕО 9:16 СО ЗВУКОМ (РАСКРЫТИЕ ИЗ ГЛУБИНЫ НА ЭКРАНЕ) -->
 <section id="videos" class="alt-bg pin-track">
   <div class="pin-stage">
     <div class="stage-hud" aria-hidden="true"><span>06 / ВИДЕО 9:16</span><span class="stage-hud-track"><span class="stage-hud-fill"></span></span></div>
-    <div class="full-wipe wipe-open" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
     <div class="container">
       <div class="eyebrow">Реальные работы 9:16</div>
       <h2>Живые примеры роликов со звуком</h2>
@@ -3615,8 +3604,9 @@
     const mm = gsap.matchMedia();
 
     function buildSharedStages(isDesktop) {
-      /* СЦЕНА 1: HERO - прокрутка на месте (подсветка 3 счётчиков + укрупнение смартфона + 5-колоночная шторка) */
+      /* СЦЕНА 1: HERO - прокрутка на месте (подсветка 3 счётчиков + укрупнение смартфона + плавный уход в глубину) */
       const heroCounters = Array.from(document.querySelectorAll('#hero .counter-box'));
+      const heroContainer = document.querySelector('#hero .pin-stage > .container');
       const heroScrollTl = gsap.timeline({
         scrollTrigger: {
           trigger: '#hero',
@@ -3629,33 +3619,37 @@
               const active = p > (0.08 + idx * 0.17) && p < (0.30 + idx * 0.17);
               box.classList.toggle('pin-lit', active);
             });
+            if (isDesktop && heroContainer && p <= 0.60) {
+              heroContainer.style.filter = 'none';
+            }
           }
         }
       });
 
       if (isDesktop) {
         heroScrollTl
-          .to('#hero .grid-hero > div:first-child', { yPercent: -5, scale: 0.96, autoAlpha: 0.85, duration: 0.56, ease: 'none' }, 0.04)
-          .to('#hero .phone-wrap', { scale: 1.08, rotation: -3.2, x: -16, duration: 0.58, ease: 'none' }, 0.02)
-          .to('#hero .spin-seal', { rotation: 150, scale: 1.08, duration: 0.58, ease: 'none' }, 0.02);
+          .to('#hero .grid-hero > div:first-child', { yPercent: -4, scale: 0.97, duration: 0.56, ease: 'none' }, 0.04)
+          .to('#hero .phone-wrap', { scale: 1.07, rotation: -3, x: -14, duration: 0.58, ease: 'none' }, 0.02)
+          .to('#hero .spin-seal', { rotation: 150, scale: 1.08, duration: 0.58, ease: 'none' }, 0.02)
+          .fromTo(heroContainer,
+            { scale: 1, y: 0, autoAlpha: 1, filter: 'blur(0px)' },
+            { scale: 0.93, y: -32, autoAlpha: 0.16, filter: 'blur(7px)', duration: 0.36, ease: 'power2.inOut' },
+            0.62
+          );
       } else {
         heroScrollTl
           .to('#hero .phone-wrap', { scale: 1.04, y: -6, duration: 0.56, ease: 'none' }, 0.04)
-          .to('#hero .spin-seal', { rotation: 140, duration: 0.56, ease: 'none' }, 0.04);
+          .to('#hero .spin-seal', { rotation: 140, duration: 0.56, ease: 'none' }, 0.04)
+          .to(heroContainer, { scale: 0.94, y: -22, autoAlpha: 0.22, duration: 0.36, ease: 'power2.inOut' }, 0.62);
       }
 
-      heroScrollTl.fromTo('#hero .wipe-exit span',
-        { scaleY: 0, transformOrigin: 'top center' },
-        { scaleY: 1, stagger: 0.055, duration: 0.34, ease: 'power2.inOut' },
-        0.62
-      );
-
-      /* СЦЕНА 2: CASES - 2 акта на одном экране через полноэкранную 5-колоночную шторку (1-в-1 Bark Studio #our-tail) */
+      /* СЦЕНА 2: CASES - 2 акта на одном экране через пространственный фокус-переход и тонкий луч */
       const casesAct1 = document.querySelector('#cases .act-1');
       const casesAct2 = document.querySelector('#cases .act-2');
+      const casesBeam = document.querySelector('#cases .morph-beam');
+      const casesContainer = document.querySelector('#cases .pin-stage > .container');
       const dayCards = document.querySelectorAll('#cases .day-card');
       const caseCards = document.querySelectorAll('#cases .act-2 .card');
-      const caseWipeBars = document.querySelectorAll('#cases .wipe-swap span');
       let casesAct2Counted = false;
 
       gsap.set(casesAct2, { autoAlpha: 0 });
@@ -3666,12 +3660,15 @@
           end: 'bottom bottom',
           scrub: 0.6,
           onUpdate: function (self) {
-            if (self.progress >= 0.58 && !casesAct2Counted) {
+            if (self.progress >= 0.54 && !casesAct2Counted) {
               casesAct2Counted = true;
               document.querySelectorAll('#cases .anim-chart').forEach(function (c) {
                 c.classList.add('in-view');
                 c.querySelectorAll('[data-count]').forEach(animateCounter);
               });
+            }
+            if (isDesktop && casesAct2 && self.progress >= 0.78 && self.progress <= 0.91) {
+              casesAct2.style.filter = 'none';
             }
           }
         }
@@ -3679,37 +3676,47 @@
 
       casesTl
         .fromTo(dayCards,
-          { y: 28, scale: 0.84, autoAlpha: 0.18 },
+          { y: 26, scale: 0.85, autoAlpha: 0.18 },
           { y: 0, scale: 1, autoAlpha: 1, stagger: 0.04, duration: 0.24, ease: 'back.out(1.4)' },
           0.02
         )
         .fromTo('#cases .week-progress-fill', { scaleX: 0 }, { scaleX: 1, duration: 0.34, ease: 'none' }, 0.02)
-        /* Полноэкранная шторка закрывает Акт 1 и открывает Акт 2 */
-        .fromTo(caseWipeBars,
-          { scaleY: 0, transformOrigin: 'top center' },
-          { scaleY: 1, stagger: 0.025, duration: 0.14, ease: 'power2.in' },
-          0.40
+        /* Оптический кросс-морф Акт 1 -> Акт 2 без столбиков */
+        .fromTo(casesAct1,
+          isDesktop ? { scale: 1, y: 0, autoAlpha: 1, filter: 'blur(0px)' } : { scale: 1, y: 0, autoAlpha: 1 },
+          isDesktop ? { scale: 0.93, y: -26, autoAlpha: 0, filter: 'blur(7px)', duration: 0.14, ease: 'power2.in' } : { scale: 0.93, y: -22, autoAlpha: 0, duration: 0.14, ease: 'power2.in' },
+          0.38
         )
-        .to(casesAct1, { autoAlpha: 0, scale: 0.92, duration: 0.06 }, 0.50)
-        .to(casesAct2, { autoAlpha: 1, duration: 0.04 }, 0.52)
-        .set(caseWipeBars, { transformOrigin: 'bottom center' }, 0.54)
-        .to(caseWipeBars, { scaleY: 0, stagger: 0.025, duration: 0.14, ease: 'power2.out' }, 0.54)
+        .fromTo(casesBeam,
+          { scaleX: 0, opacity: 0 },
+          { scaleX: 1, opacity: 0.92, duration: 0.08, ease: 'power2.out' },
+          0.41
+        )
+        .to(casesBeam, { scaleX: 0.2, opacity: 0, duration: 0.1, ease: 'power2.in' }, 0.49)
+        .fromTo(casesAct2,
+          isDesktop ? { autoAlpha: 0, scale: 0.95, y: 26, filter: 'blur(7px)' } : { autoAlpha: 0, scale: 0.96, y: 20 },
+          isDesktop ? { autoAlpha: 1, scale: 1, y: 0, filter: 'blur(0px)', duration: 0.2, ease: 'power2.out' } : { autoAlpha: 1, scale: 1, y: 0, duration: 0.2, ease: 'power2.out' },
+          0.47
+        )
+        .set(casesAct2, { filter: 'none' }, 0.72)
         .fromTo(caseCards,
           {
-            y: isDesktop ? 50 : 28,
-            scale: 0.92,
+            y: isDesktop ? 42 : 24,
+            scale: 0.93,
             autoAlpha: 0,
-            rotation: isDesktop ? function (i) { return i % 2 === 0 ? -3.5 : 3.5; } : 0
+            rotation: isDesktop ? function (i) { return i % 2 === 0 ? -3 : 3; } : 0
           },
           {
             y: 0, scale: 1, autoAlpha: 1, rotation: 0,
-            stagger: 0.055, duration: 0.24, ease: 'power2.out'
+            stagger: 0.05, duration: 0.22, ease: 'power2.out'
           },
-          0.60
-        );
+          0.51
+        )
+        .to(casesContainer, { scale: 0.96, autoAlpha: 0.55, duration: 0.09, ease: 'power1.in' }, 0.91);
 
       /* СЦЕНА 3: PAINS - поочерёдная раздача 4 карточек потерь + обвал красных полос */
       const painCards = document.querySelectorAll('#pains .pain-card');
+      const painsContainer = document.querySelector('#pains .pin-stage > .container');
       const painsTl = gsap.timeline({
         scrollTrigger: {
           trigger: '#pains',
@@ -3719,14 +3726,14 @@
         }
       });
       painCards.forEach(function (card, idx) {
-        const at = 0.04 + idx * 0.20;
+        const at = 0.04 + idx * 0.19;
         const bars = card.querySelectorAll('.drop-bars span');
         painsTl.fromTo(card,
           {
-            y: isDesktop ? 68 : 34,
-            scale: 0.9,
+            y: isDesktop ? 62 : 30,
+            scale: 0.91,
             autoAlpha: 0,
-            rotation: isDesktop ? (idx % 2 === 0 ? -3.8 : 3.8) : 0
+            rotation: isDesktop ? (idx % 2 === 0 ? -3.4 : 3.4) : 0
           },
           { y: 0, scale: 1, autoAlpha: 1, rotation: 0, duration: 0.22, ease: 'power2.out' },
           at
@@ -3737,10 +3744,13 @@
           at + 0.06
         );
       });
+      painsTl.to(painsContainer, { scale: 0.96, autoAlpha: 0.55, duration: 0.09, ease: 'power1.in' }, 0.91);
 
-      /* СЦЕНА 4: PREP - Акт 1 (4 шага) -> на месте меняется на Акт 2 (веер 3 документов / мобильный рельс) */
+      /* СЦЕНА 4: PREP - Акт 1 (4 шага) -> оптический переход -> Акт 2 (веер 3 документов / мобильный рельс) */
       const prepAct1 = document.querySelector('#prep .act-1');
       const prepAct2 = document.querySelector('#prep .act-2');
+      const prepBeam = document.querySelector('#prep .morph-beam');
+      const prepContainer = document.querySelector('#prep .pin-stage > .container');
       const prepSteps = document.querySelectorAll('#prep .act-1 .card');
       const docCards = document.querySelectorAll('#prep .doc-card');
       gsap.set(prepAct2, { autoAlpha: 0 });
@@ -3750,31 +3760,51 @@
           trigger: '#prep',
           start: 'top top',
           end: 'bottom bottom',
-          scrub: 0.65
+          scrub: 0.65,
+          onUpdate: function (self) {
+            if (isDesktop && prepAct2 && self.progress >= 0.72 && self.progress <= 0.91) {
+              prepAct2.style.filter = 'none';
+            }
+          }
         }
       });
 
       prepTl
         .fromTo(prepSteps,
-          { y: 38, scale: 0.9, autoAlpha: 0.18 },
-          { y: 0, scale: 1, autoAlpha: 1, stagger: 0.065, duration: 0.22, ease: 'power2.out' },
+          { y: 36, scale: 0.9, autoAlpha: 0.18 },
+          { y: 0, scale: 1, autoAlpha: 1, stagger: 0.06, duration: 0.22, ease: 'power2.out' },
           0.02
         )
-        .to(prepAct1, { y: -34, scale: 0.93, autoAlpha: 0, duration: 0.12, ease: 'power2.in' }, 0.38)
-        .to(prepAct2, { autoAlpha: 1, duration: 0.08 }, 0.45);
+        .fromTo(prepAct1,
+          isDesktop ? { y: 0, scale: 1, autoAlpha: 1, filter: 'blur(0px)' } : { y: 0, scale: 1, autoAlpha: 1 },
+          isDesktop ? { y: -28, scale: 0.93, autoAlpha: 0, filter: 'blur(6px)', duration: 0.13, ease: 'power2.in' } : { y: -22, scale: 0.93, autoAlpha: 0, duration: 0.13, ease: 'power2.in' },
+          0.37
+        )
+        .fromTo(prepBeam,
+          { scaleX: 0, opacity: 0 },
+          { scaleX: 1, opacity: 0.9, duration: 0.08, ease: 'power2.out' },
+          0.40
+        )
+        .to(prepBeam, { scaleX: 0.2, opacity: 0, duration: 0.1, ease: 'power2.in' }, 0.48)
+        .fromTo(prepAct2,
+          isDesktop ? { autoAlpha: 0, filter: 'blur(6px)' } : { autoAlpha: 0 },
+          isDesktop ? { autoAlpha: 1, filter: 'blur(0px)', duration: 0.16, ease: 'power2.out' } : { autoAlpha: 1, duration: 0.14, ease: 'power2.out' },
+          0.45
+        )
+        .set(prepAct2, { filter: 'none' }, 0.65);
 
       if (isDesktop) {
-        const angles = [-6, 5, -4];
+        const angles = [-5.5, 4.5, -3.5];
         prepTl.fromTo(docCards,
           {
-            y: 165,
+            y: 145,
             scale: 0.88,
             autoAlpha: 0,
             rotation: function (i) { return angles[i] || 0; }
           },
           {
             y: 0, scale: 1, autoAlpha: 1, rotation: 0,
-            stagger: 0.11, duration: 0.28, ease: 'power2.out'
+            stagger: 0.1, duration: 0.26, ease: 'power2.out'
           },
           0.48
         );
@@ -3786,52 +3816,56 @@
             { x: 0 },
             {
               x: function () { return -Math.max(0, prepRail.scrollWidth - prepWrap.clientWidth); },
-              duration: 0.46,
+              duration: 0.40,
               ease: 'none'
             },
             0.50
           );
         }
       }
+      prepTl.to(prepContainer, { scale: 0.96, autoAlpha: 0.55, duration: 0.09, ease: 'power1.in' }, 0.91);
 
-      /* СЦЕНА 5: VIDEOS - открытие 5-колоночной шторки вверх + раскрытие 4 видео 9:16 (или мобильный рельс) */
+      /* СЦЕНА 5: VIDEOS - чистый выход 4 видео 9:16 из глубины без столбиков (или мобильный рельс) */
       const videoCards = document.querySelectorAll('#videos .video-card');
+      const videosContainer = document.querySelector('#videos .pin-stage > .container');
       const videosTl = gsap.timeline({
         scrollTrigger: {
           trigger: '#videos',
           start: 'top top',
           end: 'bottom bottom',
-          scrub: 0.65
+          scrub: 0.65,
+          onUpdate: function (self) {
+            if (isDesktop && self.progress >= 0.74 && self.progress <= 0.91) {
+              videoCards.forEach(function (vc) { vc.style.filter = 'none'; });
+            }
+          }
         }
       });
 
-      videosTl.fromTo('#videos .wipe-open span',
-        { scaleY: 1, transformOrigin: 'top center' },
-        { scaleY: 0, stagger: 0.04, duration: 0.22, ease: 'power2.inOut' },
-        0.0
-      );
-
       if (isDesktop) {
-        const vAngles = [-4.2, 3.2, -3.2, 4.2];
+        const vAngles = [-3.2, 2.4, -2.4, 3.2];
         videosTl
           .fromTo(videoCards,
             {
-              y: 110,
-              scale: 0.84,
+              y: 84,
+              scale: 0.87,
               autoAlpha: 0,
+              filter: 'blur(5px)',
               rotation: function (i) { return vAngles[i] || 0; }
             },
             {
-              y: 0, scale: 1, autoAlpha: 1, rotation: 0,
+              y: 0, scale: 1, autoAlpha: 1, filter: 'blur(0px)', rotation: 0,
               stagger: 0.11, duration: 0.34, ease: 'power2.out'
             },
-            0.16
+            0.04
           )
+          .set(videoCards, { filter: 'none' }, 0.74)
           .fromTo('#videos .videos-cta',
-            { y: 34, autoAlpha: 0 },
+            { y: 30, autoAlpha: 0 },
             { y: 0, autoAlpha: 1, duration: 0.16, ease: 'power2.out' },
-            0.76
-          );
+            0.66
+          )
+          .to(videosContainer, { scale: 0.96, autoAlpha: 0.55, duration: 0.09, ease: 'power1.in' }, 0.91);
       } else {
         const vidWrap = document.querySelector('#videos .pin-rail-wrap');
         const vidRail = document.querySelector('#videos .pin-rail');
@@ -3840,12 +3874,13 @@
             { x: 0 },
             {
               x: function () { return -Math.max(0, vidRail.scrollWidth - vidWrap.clientWidth); },
-              duration: 0.72,
+              duration: 0.82,
               ease: 'none'
             },
-            0.22
+            0.06
           );
         }
+        videosTl.to(videosContainer, { scale: 0.96, autoAlpha: 0.55, duration: 0.09, ease: 'power1.in' }, 0.91);
       }
 
       /* СЦЕНА 6: FORMATS - веер 3 форматов на десктопе или горизонтальный рельс на мобилке */
@@ -3861,10 +3896,10 @@
 
       if (isDesktop && formatCards.length === 3) {
         formatsTl
-          .fromTo(formatCards[0], { y: 120, x: 40, rotation: -6, autoAlpha: 0 }, { y: 0, x: 0, rotation: 0, autoAlpha: 1, duration: 0.32, ease: 'power2.out' }, 0.04)
-          .fromTo(formatCards[1], { y: 135, scale: 0.86, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, duration: 0.34, ease: 'power2.out' }, 0.22)
-          .fromTo(formatCards[2], { y: 120, x: -40, rotation: 6, autoAlpha: 0 }, { y: 0, x: 0, rotation: 0, autoAlpha: 1, duration: 0.32, ease: 'power2.out' }, 0.40)
-          .fromTo('#formats .tags-bar .tag-chip', { scale: 0.82, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, stagger: 0.04, duration: 0.18, ease: 'back.out(1.6)' }, 0.72);
+          .fromTo(formatCards[0], { y: 110, x: 36, rotation: -5, autoAlpha: 0 }, { y: 0, x: 0, rotation: 0, autoAlpha: 1, duration: 0.3, ease: 'power2.out' }, 0.04)
+          .fromTo(formatCards[1], { y: 125, scale: 0.87, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, duration: 0.32, ease: 'power2.out' }, 0.22)
+          .fromTo(formatCards[2], { y: 110, x: -36, rotation: 5, autoAlpha: 0 }, { y: 0, x: 0, rotation: 0, autoAlpha: 1, duration: 0.3, ease: 'power2.out' }, 0.40)
+          .fromTo('#formats .tags-bar .tag-chip', { scale: 0.82, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, stagger: 0.04, duration: 0.18, ease: 'back.out(1.6)' }, 0.70);
       } else {
         const fmtWrap = document.querySelector('#formats .pin-rail-wrap');
         const fmtRail = document.querySelector('#formats .pin-rail');
@@ -3873,7 +3908,7 @@
             { x: 0 },
             {
               x: function () { return -Math.max(0, fmtRail.scrollWidth - fmtWrap.clientWidth); },
-              duration: 0.86,
+              duration: 0.84,
               ease: 'none'
             },
             0.06

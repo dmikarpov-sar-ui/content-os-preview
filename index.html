@@ -1642,33 +1642,21 @@
     will-change: transform;
   }
 
-  /* 5-колоночный шторный переход между блоками */
-  .bark-wipe {
+  /* Тонкая световая грань стеклянной панели на стыках секций */
+  section.alt-bg::before {
+    content: "";
     position: absolute;
-    left: 0;
-    right: 0;
-    top: -22px;
-    height: 22px;
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    top: 0;
+    left: 8%;
+    right: 8%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(200, 255, 46, 0.32), transparent);
     pointer-events: none;
-    z-index: 2;
-    overflow: hidden;
+    z-index: 3;
   }
 
-  .bark-wipe span {
-    display: block;
-    width: 100%;
-    height: 100%;
-    background: var(--bg-alt);
-    border-top: 1px solid rgba(200, 255, 46, 0.24);
-    transform-origin: bottom center;
-    transform: scaleY(0);
-    will-change: transform;
-  }
-
-  #pains .bark-wipe span {
-    border-top-color: rgba(239, 68, 68, 0.36);
+  #pains::before {
+    background: linear-gradient(90deg, transparent, rgba(239, 68, 68, 0.38), transparent);
   }
 
   /* Маскированное выплывание слов заголовков без обрезки кириллических выносных */
@@ -1806,7 +1794,6 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .bark-wipe { display: none; }
     .scroll-laser { display: none; }
     .bw-mask { overflow: visible; }
   }
@@ -3052,31 +3039,7 @@
         clearProps: 'transform,opacity,visibility'
       }, 0.58);
 
-    /* 6. 5-колоночные шторные переходы между секциями (Bark Studio signature) */
-    ['#cases', '#pains', '#videos', '#formats', '#faq'].forEach(function (sel) {
-      const sec = document.querySelector(sel);
-      if (!sec) return;
-      const wipe = document.createElement('div');
-      wipe.className = 'bark-wipe';
-      wipe.setAttribute('aria-hidden', 'true');
-      for (let i = 0; i < 5; i++) wipe.appendChild(document.createElement('span'));
-      sec.insertBefore(wipe, sec.firstChild);
-
-      gsap.fromTo(wipe.querySelectorAll('span'),
-        { scaleY: 0 },
-        {
-          scaleY: 1,
-          stagger: 0.06,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: sec,
-            start: 'top 95%',
-            end: 'top 58%',
-            scrub: 0.6
-          }
-        }
-      );
-    });
+    /* 6. Тонкое свечение заголовков при входе в секцию */
 
     /* 7. Маскированное выплывание заголовков H2 и надзаголовков в каждой секции */
     document.querySelectorAll('section:not(#hero)').forEach(function (sec) {
