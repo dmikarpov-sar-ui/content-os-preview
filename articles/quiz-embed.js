@@ -76,14 +76,20 @@
       return;
     }
     quizState.link = val;
+    if (window.kpGoal) window.kpGoal('quiz_start');
     goStep(2);
   };
 
-  window.pickGeo = function (label) { quizState.geo = label; goStep(3); };
+  window.pickGeo = function (label) {
+    quizState.geo = label;
+    if (window.kpGoal) window.kpGoal('quiz_step_2', {geo: label});
+    goStep(3);
+  };
 
   window.pickRole = function (key, label) {
     quizState.roleKey = key;
     quizState.roleLabel = label;
+    if (window.kpGoal) window.kpGoal('quiz_step_3', {role: key});
     if (key === 'self' || key === 'partner') {
       quizState.revenueKey = 'skipped';
       quizState.revenueLabel = 'Пропущен';
@@ -96,6 +102,7 @@
   window.pickRevenue = function (key, label) {
     quizState.revenueKey = key;
     quizState.revenueLabel = label;
+    if (window.kpGoal) window.kpGoal('quiz_step_4', {revenue: key});
     goStep(5);
   };
 
@@ -144,6 +151,12 @@
     window.__lastQuizPayload = payload;
     window.__lastQuizRedirectTarget = '';
     window.__lastQuizPromise = sendQuizPayload(payload);
+    if (window.kpGoal) {
+      window.kpGoal(
+        route === 'ab' ? 'quiz_submit_ab' : (route === 'c' ? 'quiz_route_c' : 'quiz_route_partner'),
+        {grade: grade}
+      );
+    }
 
     ['q-step-1', 'q-step-2', 'q-step-3', 'q-step-4', 'q-step-5'].forEach(function (id) {
       const node = document.getElementById(id);

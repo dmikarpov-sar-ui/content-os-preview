@@ -9,7 +9,29 @@
 <meta property="og:description" content="Строим контент на цифрах конкурентов. 1 день вашего участия в месяц - 33 единицы контента на 30 дней.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://karpov-prod.ru/">
+<meta name="yandex-verification" content="95693486d2a21a94">
 <link rel="canonical" href="https://karpov-prod.ru/">
+<script type="text/javascript">
+  (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+  m[i].l=1*new Date();
+  for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+  k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+  (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+  ym(115279764, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true});
+  window.kpGoal = function(name, params) {
+    try { if (typeof window.ym === 'function') window.ym(115279764, 'reachGoal', name, params || {}); } catch (e) {}
+  };
+  document.addEventListener('click', function(e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (href.indexOf('t.me/frankiemoor') !== -1 || href.indexOf('tel:') === 0) {
+      window.kpGoal('tg_direct_click', {href: href});
+    } else if (href.indexOf('t.me/karpov_razbor_bot') !== -1) {
+      window.kpGoal('bot_pdf_click', {href: href});
+    }
+  });
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Manrope:wght@500;600;700;800&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
@@ -3113,14 +3135,20 @@
       return;
     }
     quizState.link = val;
+    if (window.kpGoal) window.kpGoal('quiz_start');
     goStep(2);
   }
 
-  function pickGeo(label) { quizState.geo = label; goStep(3); }
+  function pickGeo(label) {
+    quizState.geo = label;
+    if (window.kpGoal) window.kpGoal('quiz_step_2', {geo: label});
+    goStep(3);
+  }
 
   function pickRole(key, label) {
     quizState.roleKey = key;
     quizState.roleLabel = label;
+    if (window.kpGoal) window.kpGoal('quiz_step_3', {role: key});
     if (key === 'self' || key === 'partner') {
       quizState.revenueKey = 'skipped';
       quizState.revenueLabel = 'Пропущен';
@@ -3133,6 +3161,7 @@
   function pickRevenue(key, label) {
     quizState.revenueKey = key;
     quizState.revenueLabel = label;
+    if (window.kpGoal) window.kpGoal('quiz_step_4', {revenue: key});
     goStep(5);
   }
 
@@ -3215,6 +3244,12 @@
     window.__lastQuizPayload = payload;
     window.__lastQuizRedirectTarget = '';
     window.__lastQuizPromise = sendQuizPayload(payload);
+    if (window.kpGoal) {
+      window.kpGoal(
+        route === 'ab' ? 'quiz_submit_ab' : (route === 'c' ? 'quiz_route_c' : 'quiz_route_partner'),
+        {grade: grade}
+      );
+    }
 
     ['q-step-1', 'q-step-2', 'q-step-3', 'q-step-4', 'q-step-5'].forEach(function (id) {
       document.getElementById(id).classList.remove('active');
@@ -3322,6 +3357,7 @@
   }
 
   function openVideoModal(pack, idx) {
+    if (window.kpGoal) window.kpGoal('video_play', {pack: pack});
     modalMode = 'video';
     modalItems = VIDEO_PACKS[pack] || [];
     modalIdx = idx || 0;
@@ -3332,6 +3368,7 @@
   }
 
   function openGalleryModal(pack, idx) {
+    if (window.kpGoal) window.kpGoal('gallery_open', {pack: pack});
     modalMode = 'image';
     modalItems = GALLERY_PACKS[pack] || [];
     modalIdx = idx || 0;
@@ -4020,5 +4057,6 @@
     window.addEventListener('load', function () { syncHeaderHeight(); ScrollTrigger.refresh(); });
   })();
 </script>
+<noscript><div><img src="https://mc.yandex.ru/watch/115279764" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 </body>
 </html>
